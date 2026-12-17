@@ -18,7 +18,7 @@ class VadolliApi {
   final http.Client _http;
   String? token;
 
-  String? assetUrl(String? path) => path == null ? null : '$baseUrl$path';
+  String? assetUrl(String? path) => path == null ? null : (path.startsWith('data:') ? path : '$baseUrl$path');
 
   Future<dynamic> _send(String method, String path, {Object? body, Map<String, String>? query}) async {
     final uri = Uri.parse('$baseUrl/api$path').replace(queryParameters: query);

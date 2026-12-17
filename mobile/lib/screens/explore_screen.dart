@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import '../data/api.dart';
 import '../data/app_state.dart';
 import '../data/models.dart';
+import '../config.dart';
 import '../theme/tokens.dart';
 import '../utils/geo.dart';
 import '../widgets/common.dart';
@@ -158,6 +159,11 @@ class _ExploreScreenState extends State<ExploreScreen> {
                 Pill(label: 'GPS aktiv', icon: Icons.gps_fixed, background: scheme.primaryContainer, foreground: scheme.onPrimaryContainer),
               ],
             ]),
+            if (kDemoMode) ...[
+              const SizedBox(height: VSpace.s2),
+              const InfoNote('Demo rejimi: server qoşulmayıb, məlumat yalnız bu telefonda saxlanılır və tətbiq bağlananda sıfırlanır. '
+                  'Yeni hesab moderator kimi açılır — elan əlavə edib təsdiqləməyi sınaya bilərsən.', icon: Icons.science_outlined),
+            ],
             const SizedBox(height: VSpace.s2),
             Text('Bu gün nəyə ehtiyacın var?', style: Theme.of(context).textTheme.headlineMedium),
             const SizedBox(height: VSpace.s4),

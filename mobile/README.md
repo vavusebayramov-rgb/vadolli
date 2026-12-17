@@ -19,3 +19,12 @@ lib/
 ```
 
 Qeyd: Flutter 3.50-də Material `package:material_ui/material_ui.dart` paketindən import olunur.
+
+## Demo rejimi (serversiz)
+
+```bash
+flutter build apk --release --dart-define=DEMO=true
+```
+
+API telefonun yaddaşında təqlid olunur (`lib/data/demo_backend.dart`): nümunə kataloq, axtarış, qeydiyyat,
+elan əlavə etmə, moderasiya, şikayət, müqayisə. Yeni hesab moderator kimi açılır. Tətbiq bağlananda məlumat sıfırlanır.

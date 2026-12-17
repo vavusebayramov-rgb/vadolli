@@ -68,6 +68,9 @@ class PhotoOrIcon extends StatelessWidget {
       child: Icon(categoryIcon(icon), size: iconSize, color: scheme.primary),
     );
     if (url == null) return placeholder;
+    if (url!.startsWith('data:')) {
+      return Image.memory(UriData.parse(url!).contentAsBytes(), fit: BoxFit.cover, errorBuilder: (_, _, _) => placeholder);
+    }
     return Image.network(
       url!,
       fit: BoxFit.cover,
