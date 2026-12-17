@@ -1,0 +1,81 @@
+/*
+ * Vadolli dizayn tokenləri. Flutter tətbiqi eyni dəyərləri mobile/lib/theme/tokens.dart-da istifadə edir.
+ * Rənglər WCAG AA kontrastına uyğun seçilib (mətn ≥ 4.5:1, iri mətn/ikon ≥ 3:1).
+ */
+:root {
+  color-scheme: light dark;
+
+  /* Brend */
+  --brand-50: #E8F5F1;
+  --brand-100: #CDEAE1;
+  --brand-500: #0A7D68;   /* əsas: ağ üzərində 5.1:1 */
+  --brand-600: #086A58;
+  --brand-700: #075646;
+  --accent-500: #F2A33A;  /* ən ucuz / vurğu */
+
+  /* Neytral (açıq) */
+  --bg: #F5F7F6;
+  --surface: #FFFFFF;
+  --surface-2: #EEF3F1;
+  --ink: #10241F;
+  --ink-2: #3D524C;
+  --muted: #5B6F69;       /* ağ üzərində 5.3:1 */
+  --border: #DCE5E1;
+  --overlay: rgb(9 24 20 / 0.5);
+
+  /* Status */
+  --success: #137A4B;  --success-bg: #E3F4EA;
+  --warning: #8A5A00;  --warning-bg: #FFF2D6;
+  --danger:  #B3261E;  --danger-bg:  #FCE8E6;
+  --neutral: #4D5B57;  --neutral-bg: #ECEFEE;
+
+  /* Tipoqrafiya — 1.2 nisbətli şkala */
+  --font: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+  --fs-xs: 0.75rem; --fs-sm: 0.875rem; --fs-md: 1rem; --fs-lg: 1.125rem;
+  --fs-xl: 1.375rem; --fs-2xl: 1.75rem; --fs-3xl: 2.25rem;
+
+  /* 4/8pt aralıq şəbəkəsi */
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 20px; --s-6: 24px; --s-8: 32px; --s-10: 40px; --s-12: 48px;
+
+  --r-sm: 8px; --r-md: 12px; --r-lg: 16px; --r-xl: 24px; --r-full: 999px;
+  --shadow-1: 0 1px 2px rgb(16 36 31 / 0.06), 0 1px 3px rgb(16 36 31 / 0.08);
+  --shadow-2: 0 4px 12px rgb(16 36 31 / 0.08), 0 2px 4px rgb(16 36 31 / 0.06);
+  --shadow-3: 0 16px 40px rgb(16 36 31 / 0.18);
+  --focus: 0 0 0 3px rgb(10 125 104 / 0.45);
+
+  --tap: 44px;             /* minimum toxunma sahəsi */
+  --content: 1160px;
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+  --dur: 180ms;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --brand-50: #0F2A24;
+    --brand-100: #154037;
+    --brand-500: #3CC2A4;
+    --brand-600: #5BD3B7;
+    --brand-700: #8BE3CE;
+    --bg: #0E1A17;
+    --surface: #15231F;
+    --surface-2: #1C2E29;
+    --ink: #E8F1EE;
+    --ink-2: #C3D3CE;
+    --muted: #9AB0A9;
+    --border: #2A3E38;
+    --overlay: rgb(0 0 0 / 0.6);
+    --success: #6FD9A1; --success-bg: #173528;
+    --warning: #F5C66B; --warning-bg: #3A2D12;
+    --danger: #FF8A80;  --danger-bg: #3B1A18;
+    --neutral: #B9C6C2; --neutral-bg: #26332F;
+    --shadow-1: 0 1px 2px rgb(0 0 0 / 0.4);
+    --shadow-2: 0 4px 12px rgb(0 0 0 / 0.4);
+    --shadow-3: 0 16px 40px rgb(0 0 0 / 0.55);
+    --focus: 0 0 0 3px rgb(60 194 164 / 0.55);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --dur: 0ms; }
+  *, *::before, *::after { animation-duration: 0ms !important; transition-duration: 0ms !important; }
+}

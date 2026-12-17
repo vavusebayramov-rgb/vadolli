@@ -1,0 +1,71 @@
+import type { Comparison, Meta, Offer, Report, ReviewEntry, Session, User } from './types';
+
+/** Boşdursa eyni mənbə (Nest web/dist-i özü verir və ya Vite proxy). */
+const BASE = (import.meta.env.VITE_API_URL ?? '').replace(/\/$/, '');
+const TOKEN_KEY = 'vadolli.token';
+
+export class ApiError extends Error {
+  constructor(message: string, readonly status: number) { super(message); }
+}
+
+let token: string | null = (() => { try { return localStorage.getItem(TOKEN_KEY); } catch { return null; } })();
+export const setToken = (t: string | null) => {
+  token = t;
+  try { t ? localStorage.setItem(TOKEN_KEY, t) : localStorage.removeItem(TOKEN_KEY); } catch { /* gizli rejim */ }
+};
+export const hasToken = () => !!token;
+
+export const assetUrl = (path: string | null) => (path ? BASE + path : null);
+
+async function request<T>(path: string, init: RequestInit & { json?: unknown } = {}): Promise<T> {
+  const headers: Record<string, string> = {};
+  if (token) headers.Authorization = `Bearer ${token}`;
+  if (init.json !== undefined) headers['Content-Type'] = 'application/json';
+  let res: Response;
+  try {
+    res = await fetch(BASE + '/api' + path, {
+      ...init,
+      headers,
+      body: init.json !== undefined ? JSON.stringify(init.json) : init.body,
+    });
+  } catch {
+    throw new ApiError('Serverə qoşulmaq alınmadı. İnternet bağlantını yoxla.', 0);
+  }
+  if (res.status === 204) return undefined as T;
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) {
+    if (res.status === 401 && token) setToken(null);
+    throw new ApiError(data.error ?? 'Sorğu alınmadı.', res.status);
+  }
+  return data as T;
+}
+
+export interface OfferQuery { q?: string; category?: string; kind?: string; maxPrice?: number; sort?: 'recent' | 'price' }
+
+export const api = {
+  meta: () => request<Meta>('/meta'),
+  me: () => request<User>('/auth/me'),
+  login: (username: string, password: string) => request<Session>('/auth/login', { method: 'POST', json: { username, password } }),
+  register: (username: string, password: string) => request<Session>('/auth/register', { method: 'POST', json: { username, password } }),
+
+  offers: (q: OfferQuery) => {
+    const p = new URLSearchParams();
+    Object.entries(q).forEach(([k, v]) => v !== undefined && v !== '' && p.set(k, String(v)));
+    return request<{ items: Offer[]; total: number }>('/offers?' + p.toString());
+  },
+  offer: (id: string) => request<Offer>(`/offers/${id}`),
+  mine: () => request<Offer[]>('/offers/mine'),
+  compare: (id: string) => request<Comparison>(`/offers/${id}/compare`),
+  createOffer: (body: Record<string, unknown>) => request<Offer>('/offers', { method: 'POST', json: body }),
+  deleteOffer: (id: string) => request<void>(`/offers/${id}`, { method: 'DELETE' }),
+  report: (id: string, category: string, detail: string) =>
+    request<{ status: string }>(`/offers/${id}/reports`, { method: 'POST', json: { category, detail } }),
+
+  queue: () => request<Offer[]>('/moderation/queue'),
+  history: () => request<ReviewEntry[]>('/moderation/history'),
+  decide: (id: string, decision: 'approved' | 'rejected', reason: string) =>
+    request(`/moderation/offers/${id}/decision`, { method: 'POST', json: { decision, reason } }),
+  reports: () => request<Report[]>('/moderation/reports'),
+  decideReport: (id: string, decision: 'dismiss' | 'hide') =>
+    request(`/moderation/reports/${id}/decision`, { method: 'POST', json: { decision } }),
+};
