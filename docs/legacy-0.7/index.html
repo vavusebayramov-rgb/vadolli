@@ -1,0 +1,205 @@
+<!doctype html><html lang="az"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Vadolli — Alpha</title><style> *{box-sizing:border-box}body{margin:0;background:#f4f7f6;color:#17332f;font:16px system-ui}main{max-width:760px;margin:auto;padding:20px}header{display:flex;justify-content:space-between;align-items:center}h1{font-size:34px;letter-spacing:-2px;margin:8px 0}h1 span{color:#07866e}small{color:#60736e}input,select,textarea,button{font:inherit;padding:12px;border:1px solid #d5e2dd;border-radius:12px}input,select,textarea{width:100%;background:white}button{cursor:pointer;background:white;color:#17332f}button.active,.primary{background:#087d68;color:white;border-color:#087d68}.chips{display:flex;gap:8px;overflow:auto;padding:12px 0}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}.card,dialog{background:white;border:1px solid #dce7e2;border-radius:18px;padding:18px}.card h3{margin:8px 0}.price{font-size:23px;font-weight:700}.row{display:flex;gap:8px;align-items:center;justify-content:space-between}dialog{width:min(94%,480px);max-height:85vh;overflow:auto}dialog::backdrop{background:#1238}label{display:block;margin:10px 0}img{width:100%;height:130px;object-fit:cover;border-radius:12px}.notice{background:#e5eee9;padding:12px;border-radius:12px;font-size:13px}footer{margin:24px 0;color:#60736e;font-size:13px}</style><main><header><h1>Vado<span>lli</span></h1><div><button id="moderationButton" hidden>Elan yoxlaması</button> <button id="profile">Sınaq profili</button></div></header><p>📍 İstanbul · Nümayiş kataloqu</p><button id="locate">Məkanımı müəyyən et</button> <button id="clearGeo">Məkanı unut</button><p id="geoStatus" role="status">GPS aktiv deyil.</p><h2>Bu gün nəyə ehtiyacın var?</h2><div class="notice">Qapalı sınaq · İlkin elanlar nümunədir. Sınaq hesabları və əlavə olunan elanlar bu serverdə saxlanılır. Yeni elanlar yalnız admin təsdiqindən sonra başqalarına görünür. GPS icazə ilə işləyir. Google və Apple girişi hələ yoxdur.</div><p><input id="q" type="search" aria-label="Məhsul və ya xidmət axtar" placeholder="Məsələn, şalvar, dönər, təkər zənciri"></p><div class="chips" id="cats"></div><label>Fəaliyyət növü<select id="typeFilter"><option value="">Hamısı</option><option>Sabit</option><option>Səyyar</option><option>Fərdi</option><option>Evdən</option></select></label><label>Maksimum qiymət (TRY)<input id="maxPrice" type="number" min="0" placeholder="Limitsiz"></label><div class="row"><strong id="count"></strong><select id="sort" style="width:auto"><option value="near">Məsafə</option><option value="price">Qiymət</option><option value="recent">Son yenilənmə</option></select></div><p><button class="primary" id="add">＋ Öz xidmətini əlavə et</button> <button id="saved">♡ Seçilmişlər</button></p><p id="status" role="status" hidden></p><section class="cards" id="results"></section><footer>Vadolli 0.7 · Qapalı sınaq · Seçilmişlər bu brauzerdə saxlanılır.</footer></main><dialog id="detail"></dialog><dialog id="compare"></dialog>
+<dialog id="report"><form id="reportForm"><h2>Elandan şikayət</h2>
+<p id="reportTitle"></p><p id="reportStatus" role="status"></p>
+<label for="reportCategory">Səbəb</label><select id="reportCategory" name="category" required><option value="">Seç</option><option>Yanlış məlumat</option><option>Qayda pozuntusu</option><option>Digər</option></select>
+<label>İzahat (istəyə görə)<textarea name="detail" maxlength="500"></textarea></label>
+<button class="primary">Şikayəti göndər</button> <button id="closeReport" type="button">Bağla</button>
+</form></dialog>
+<dialog id="moderation"><div class="row"><h2>Elan yoxlaması</h2><button id="closeModeration" type="button">Bağla</button></div>
+<p id="moderationStatus" role="status"></p><section id="moderationQueue" aria-label="Növbədəki elanlar"></section>
+<details><summary>Son qərarlar</summary><ul id="moderationHistory"></ul></details>
+<h3>Elan şikayətləri</h3><section id="reportQueue" aria-label="Elan şikayətləri"></section></dialog><dialog id="account"><form id="accountForm">
+<h2>Sınaq hesabı</h2><p id="who" role="status"></p>
+<div id="accountFields"><p>Bu yalnız yerli sınaq üçündür. Google və ya başqa hesabının şifrəsini istifadə etmə.</p>
+<label>Hesab adı<input name="name" required minlength="3" maxlength="24" pattern="[a-zA-Z0-9_]+" autocomplete="username"></label>
+<label>Sınaq şifrəsi<input name="password" type="password" required minlength="12" maxlength="128" autocomplete="new-password"></label>
+<button class="primary" value="login">Daxil ol</button> <button value="register">Hesab yarat</button></div>
+<button type="button" id="logout" hidden>Çıxış</button> <button type="button" id="closeAccount">Bağla</button>
+</form></dialog><dialog id="editor"><form id="form"><h2>Yeni elan</h2><label>Obyekt və ya satıcı adı<input name="name" required maxlength="80"></label><label>Kateqoriya<select name="cat" id="catSelect"></select></label><label>Məhsul və ya xidmət<input name="service" required maxlength="120"></label><label>Qiymət (TRY)<input name="price" type="number" min="0" step="0.01" required></label><label for="listingUnit">Qiymət vahidi (müqayisə üçün)</label>
+<select name="unit" id="listingUnit"><option value="">Göstərilməyib</option><option>porsiya</option><option>ədəd</option><option>kq</option><option>litr</option><option>xidmət</option></select>
+<label>Ünvan və ya satış ərazisi<input name="area" required></label><p>İstəyə görə yalnız ictimai satış nöqtəsinin koordinatlarını paylaş. Ev ünvanını paylaşma.</p><label>Enlik<input name="lat" type="number" step="any" min="-90" max="90"></label><label>Uzunluq<input name="lon" type="number" step="any" min="-180" max="180"></label><button type="button" id="sellerGeo">İctimai satış nöqtəsinin GPS-i</button><label>Fəaliyyət növü<select name="type"><option>Sabit</option><option>Səyyar</option><option>Fərdi</option><option>Evdən</option></select></label><label>İş saatları<input name="hours" maxlength="100" placeholder="09:00–21:00"></label><label>Əlavə məlumat<textarea name="notes" maxlength="500"></textarea></label><label>Şəkil (məcburi, maksimum 1 MB)<input name="photo" type="file" accept="image/png,image/jpeg,image/gif,image/webp" required></label><div class="row"><button type="button" id="cancel">Bağla</button><button class="primary">Saxla</button></div></form></dialog><script>
+const categories=['Hamısı','Yemək','Bərbər','Aptek','Market','Dərzi','Avtomobil'];const demoData=[
+  ['Beşiktaş dönərçisi','Yemək','Toyuq dönər',79,250,'Beşiktaş','porsiya','11:00–22:00','Sabit'],
+  ['Kadıköy dönərçisi','Yemək','Toyuq dönər',95,550,'Kadıköy','porsiya','12:00–23:00','Sabit'],
+  ['Məhəllə dərzisi','Dərzi','Şalvar qısaltma',90,350,'Beşiktaş','xidmət','09:00–19:00','Sabit'],
+  ['Bərbər studiyası','Bərbər','Saç kəsimi',200,400,'Şişli','xidmət','10:00–20:00','Sabit'],
+  ['Səyyar qutabçı','Yemək','Qutab',45,500,'Kadıköy','ədəd','12:00–18:00','Səyyar'],
+  ['Avto mağaza','Avtomobil','Təkər zənciri',850,900,'Fatih','ədəd','10:00–19:00','Sabit'],
+  ['Məhəllə marketi','Market','Su 1 litr',15,180,'Beyoğlu','ədəd','08:00–22:00','Sabit'],
+  ['Aptek nümunəsi','Aptek','Termometr',120,600,'Şişli','ədəd','09:00–19:00','Sabit']
+];
+const seed=demoData.map(([name,cat,service,price,distance,area,unit,hours,type],i)=>({
+  id:'demo'+i,name,cat,service,price,distance,area,unit,hours,type,demo:true
+}));
+let local=[],fav=[],me=null,moderator=false;try{fav=JSON.parse(localStorage.getItem('vadolli.fav')||'[]');if(!Array.isArray(fav))fav=[]}catch{}let cat='Hamısı',only=false;const stateLabel={pending:'Yoxlama gözləyir',approved:'Təsdiqlənib',rejected:'Rədd edilib',hidden:'Yayımdan gizlədilib'};const $=id=>document.getElementById(id);const el=(tag,t)=>{let e=document.createElement(tag);if(t!==undefined)e.textContent=t;return e};const button=(t,fn)=>{let b=el('button',t);b.onclick=fn;return b};function searchWords(value){
+  const aliases={sh:'s',ch:'c',kh:'x',gh:'g'};
+  return value.toLocaleLowerCase('az').normalize('NFKD').replace(/\p{M}/gu,'')
+    .replace(/[əı]/g,c=>c==='ə'?'e':'i').split(/[^\p{L}\p{N}]+/u).filter(Boolean)
+    .map(word=>word.replace(/sh|ch|kh|gh/g,k=>aliases[k]));
+}
+function priceLabel(x){return x.price+' TRY'+(x.unit?' / '+x.unit:'');}
+function showComparison(x){
+  $('detail').close();
+  const dialog=$('compare');
+  const serviceKey=value=>searchWords(value).join(' ');
+  const offers=(x.demo?seed:local).filter(o=>o.unit===x.unit&&o.cat===x.cat&&
+    (x.demo||o.state==='approved')&&serviceKey(o.service)===serviceKey(x.service)).sort((a,b)=>a.price-b.price);
+  dialog.replaceChildren(el('h2','Eyni vahid üzrə qiymətlər'),
+    el('p',x.service+' · TRY / '+x.unit),
+    el('p',x.demo?'Yalnız İstanbul üzrə nümunələr göstərilir.':'Yalnız təsdiqlənmiş elanlar göstərilir.'));
+  if(offers.length<2)dialog.append(el('p','Bu vahid üzrə ikinci təklif hələ yoxdur.'));
+  const rows=el('ol');rows.setAttribute('aria-label','Qiymətlər');
+  for(const o of offers){
+    const row=el('li');
+    row.append(el('strong',priceLabel(o)),el('p',o.name+' · '+o.area),
+      el('small','İş saatı: '+(o.hours||'Göstərilməyib')+' · '+(o.demo?'Nümunə':(o.updated?'Yenilənib: '+new Date(o.updated).toLocaleDateString('az'):'Tarix göstərilməyib'))),
+      el('p'),button('Profilə bax',()=>{dialog.close();show(o)}));
+    rows.append(row);
+  }
+  dialog.append(rows,button('Bağla',()=>dialog.close()));
+  dialog.showModal();
+}
+function matchesListing(x,terms){
+  if(!terms.length)return true;
+  const words=searchWords([x.name,x.service,x.cat,x.area,x.type].join(' '));
+  return terms.every(term=>words.some(word=>word.startsWith(term)));
+}
+let position=null,geoGeneration=0;
+function distanceMeters(a,b){const rad=x=>x*Math.PI/180;const dlat=rad(b.lat-a.lat),dlon=rad(b.lon-a.lon);const h=Math.sin(dlat/2)**2+Math.cos(rad(a.lat))*Math.cos(rad(b.lat))*Math.sin(dlon/2)**2;return Math.round(6371000*2*Math.asin(Math.sqrt(Math.min(1,h))));}
+function hasGeo(x){return Number.isFinite(x.lat)&&Number.isFinite(x.lon);}
+function distanceFor(x){return position&&hasGeo(x)?distanceMeters(position,x):(!position&&x.demo?x.distance:Infinity);}
+function distanceText(x){const d=distanceFor(x);return Number.isFinite(d)?' · '+(d>=1000?(d/1000).toFixed(1)+' km':d+' m')+(x.demo?' (şərti)':' (düz xətt)'):'';}
+function getGeo(ok,fail){if(!navigator.geolocation)return fail('GPS dəstəklənmir.');navigator.geolocation.getCurrentPosition(p=>ok({lat:p.coords.latitude,lon:p.coords.longitude}),()=>fail('GPS alınmadı. İcazəni və təhlükəsiz bağlantını yoxla.'),{timeout:15000,maximumAge:0});}
+$('locate').onclick=()=>{const g=++geoGeneration;$('geoStatus').textContent='Məkan axtarılır…';getGeo(p=>{if(g!==geoGeneration)return;position=p;$('geoStatus').textContent='GPS aktivdir. Məkan serverə göndərilmir.';render()},m=>{if(g===geoGeneration)$('geoStatus').textContent=m})};
+$('clearGeo').onclick=()=>{geoGeneration++;position=null;$('geoStatus').textContent='GPS aktiv deyil.';render()};
+$('sellerGeo').onclick=()=>{if(!confirm('Bu ictimai satış nöqtəsinin koordinatları elanda görünəcək. Davam edilsin?'))return;getGeo(p=>{if(!$('editor').open)return;$('form').elements.lat.value=p.lat;$('form').elements.lon.value=p.lon},m=>alert(m))};
+function render(){const q=searchWords($('q').value);let items=[...seed,...local].filter(x=>(cat==='Hamısı'||x.cat===cat)&&(!only||fav.includes(x.id))&&(!$('typeFilter').value||x.type===$('typeFilter').value)&&(!$('maxPrice').value||x.price<=Number($('maxPrice').value))&&matchesListing(x,q));items.sort((a,b)=>$('sort').value==='price'?a.price-b.price:$('sort').value==='recent'?(b.updated||0)-(a.updated||0):distanceFor(a)-distanceFor(b));$('count').textContent=items.length+' nəticə';$('results').replaceChildren();for(let x of items){let c=el('article');c.className='card';if(x.photo){let im=el('img');im.src=x.photo;im.alt=x.name;c.append(im)}c.append(el('small',x.cat+' · '+x.type),el('h3',x.name),el('p',x.service));if(x.mine&&x.state)c.append(el('small',stateLabel[x.state]));let p=el('p',priceLabel(x));p.className='price';c.append(p,el('small',x.area+distanceText(x)),el('p'));let r=el('div');r.className='row';r.append(button('Ətraflı',()=>show(x)),button(fav.includes(x.id)?'♥':'♡',()=>{fav=fav.includes(x.id)?fav.filter(i=>i!==x.id):[...fav,x.id];try{localStorage.setItem('vadolli.fav',JSON.stringify(fav))}catch{}render()}));c.append(r);$('results').append(c)}}function show(x){let d=$('detail');d.replaceChildren(el('h2',x.name),el('p',x.service),el('p',priceLabel(x)),el('p',x.area),el('p','Fəaliyyət: '+x.type),el('p','İş saatları: '+(x.hours||'Göstərilməyib')),el('p',x.notes||''),el('small',x.updated?'Yenilənib: '+new Date(x.updated).toLocaleString('az'):'Nümunə məlumat'),el('small','Real ziyarət və rəy təsdiqi bu versiyada aktiv deyil.'),el('p'),button('Bağla',()=>d.close()));if(hasGeo(x)){const a=el('a','Xəritədə aç');a.href='https://www.openstreetmap.org/?mlat='+x.lat+'&mlon='+x.lon+'#map=17/'+x.lat+'/'+x.lon;a.target='_blank';a.rel='noopener noreferrer';d.append(a);}if(x.demo)d.append(el('p','Nümunə satıcı profili. Qiymətlər və saatlar real deyil.'));
+if(x.unit&&(x.demo||x.state==='approved'))d.append(button('Qiymətləri müqayisə et',()=>showComparison(x)));
+if(x.mine){d.append(el('p','Vəziyyət: '+stateLabel[x.state]));d.append(button('Elanı sil',async()=>{if(!confirm('Elan silinsin?'))return;try{await api('/api/offers/'+x.id,'DELETE');local=local.filter(i=>i.id!==x.id);d.close();render()}catch(e){notice(e.message)}}))}else if(x.state==='approved'){d.append(button('Şikayət et',()=>startReport(x)))}d.showModal()}for(let c of categories){let b=button(c,()=>{cat=c;for(let x of $('cats').children)x.classList.toggle('active',x===b);render()});if(c===cat)b.className='active';$('cats').append(b);if(c!=='Hamısı')$('catSelect').append(new Option(c,c))}$('q').oninput=render;$('typeFilter').onchange=render;$('maxPrice').oninput=render;$('sort').onchange=render;$('saved').onclick=()=>{only=!only;$('saved').classList.toggle('active',only);render()};$('add').onclick=()=>me?$('editor').showModal():$('account').showModal();$('cancel').onclick=()=>$('editor').close();$('profile').onclick=()=>$('account').showModal();
+$('closeAccount').onclick=()=>$('account').close();
+function notice(message){$('status').hidden=!message;$('status').textContent=message||''}
+async function api(path,method='GET',data){
+  let res=await fetch(path,{method,credentials:'same-origin',...(data?{headers:{'Content-Type':'application/json'},body:JSON.stringify(data)}:{})});
+  let info=await res.json();
+  if(!res.ok)throw new Error(info.error||'Server sorğusu alınmadı.');
+  return info;
+}
+function accountState(){
+  $('profile').textContent=me||'Sınaq profili';
+  $('who').textContent=me?'Daxil olmusan: '+me:'Daxil ol və ya sınaq hesabı yarat.';
+  $('accountFields').hidden=!!me;$('logout').hidden=!me;$('moderationButton').hidden=!moderator;
+}
+async function refresh(){
+  local=await api('/api/offers');
+  accountState();render();
+}
+$('accountForm').onsubmit=async e=>{
+  e.preventDefault();
+  let form=e.target,f=new FormData(form);
+  const action=e.submitter?.value==='register'?'register':'login';
+  try{
+    me=(await api('/api/'+action,'POST',{name:f.get('name'),password:f.get('password')})).name;
+    moderator=(await api('/api/session')).moderator;form.reset();accountState();$('account').close();await refresh();notice('');
+  }catch(err){if($('account').open)$('who').textContent=err.message;else notice(err.message)}
+};
+$('logout').onclick=async()=>{
+  try{await api('/api/logout','POST');me=null;moderator=false;accountState();$('account').close();local=local.map(x=>({...x,mine:false}));render();await refresh()}
+  catch(err){notice(err.message)}
+};
+$('form').onsubmit=async e=>{
+  e.preventDefault();
+  const f=new FormData(e.target),file=f.get('photo');
+  if(file.size>1048576||!['image/png','image/jpeg','image/gif','image/webp'].includes(file.type))return alert('1 MB-dan böyük olmayan PNG, JPEG, GIF və ya WebP şəkli seç.');
+  const submit=e.submitter;if(submit)submit.disabled=true;
+  try{
+    const photo=await new Promise((resolve,reject)=>{let r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=()=>reject(new Error('Şəkil oxunmadı.'));r.readAsDataURL(file)});
+    const data=Object.fromEntries(f);data.photo=photo;
+    const x=await api('/api/offers','POST',data);local=[x,...local];
+    e.target.reset();$('editor').close();cat='Hamısı';only=false;
+    $('q').value='';$('typeFilter').value='';$('maxPrice').value='';
+    $('saved').classList.remove('active');for(let b of $('cats').children)b.classList.toggle('active',b.textContent===cat);
+    render();notice('Elan göndərildi. Admin təsdiqindən sonra başqalarına görünəcək.');
+  }catch(err){alert(err.message)}finally{if(submit)submit.disabled=false}
+};
+let currentReport=null;
+function startReport(offer){
+  $('detail').close();
+  if(!me){$('account').showModal();$('who').textContent='Şikayət göndərmək üçün daxil ol.';return;}
+  currentReport=offer;
+  $('reportForm').reset();$('reportStatus').textContent='';
+  $('reportTitle').textContent=offer.name;
+  $('report').showModal();
+}
+$('closeReport').onclick=()=>$('report').close();
+$('reportForm').onsubmit=async e=>{
+  e.preventDefault();
+  if(!currentReport)return;
+  const submit=e.submitter;if(submit)submit.disabled=true;
+  try{
+    await api('/api/offers/'+currentReport.id+'/report','POST',Object.fromEntries(new FormData(e.target)));
+    $('report').close();currentReport=null;notice('Şikayət göndərildi.');
+  }catch(err){$('reportStatus').textContent=err.message}
+  finally{if(submit)submit.disabled=false}
+};
+$('closeModeration').onclick=()=>$('moderation').close();
+$('moderationButton').onclick=async()=>{
+  $('moderationStatus').textContent='';
+  $('moderation').showModal();
+  try{await reviewList()}catch(err){$('moderationStatus').textContent=err.message}
+};
+async function reviewList(){
+  const {pending,history}=await api('/api/moderation');
+  const queue=$('moderationQueue');queue.replaceChildren();
+  if(!pending.length)queue.append(el('p','Yoxlama gözləyən elan yoxdur.'));
+  for(const x of pending){
+    const a=el('article');a.className='card';
+    const photo=el('img');photo.src=x.photo;photo.alt=x.name;
+    a.append(el('h3',x.name),photo,el('p',x.service+' · '+x.price+' TRY'),
+      el('p',x.cat+' · '+x.type+' · '+x.area),el('p',x.hours||''),el('p',x.notes||''));
+    const label=el('label','İmtina səbəbi (təsdiq üçün lazım deyil)');
+    const reason=el('textarea');reason.maxLength=250;label.append(reason);a.append(label);
+    const controls=el('div');controls.className='row';
+    async function decide(decision){
+      for(const b of controls.children)b.disabled=true;
+      try{
+        await api('/api/moderation/'+x.id,'POST',{decision,reason:reason.value});
+        $('moderationStatus').textContent=stateLabel[decision]+'.';
+        await reviewList();await refresh();
+      }catch(err){$('moderationStatus').textContent=err.message;for(const b of controls.children)b.disabled=false}
+    }
+    controls.append(button('Təsdiqlə',()=>decide('approved')),button('Rədd et',()=>decide('rejected')));
+    a.append(controls);queue.append(a);
+  }
+  const log=$('moderationHistory');log.replaceChildren();
+  for(const x of history)log.append(el('li',stateLabel[x.decision]+' · '+new Date(x.reviewed_at).toLocaleString('az')+(x.reason?' · '+x.reason:'')));
+  const reports=await api('/api/moderation/reports');
+  const node=$('reportQueue');node.replaceChildren();
+  if(!reports.length)node.append(el('p','Şikayət yoxdur.'));
+  const labels={open:'Açıq',dismissed:'Bağlandı',hidden:'Elan gizlədildi',withdrawn:'Elan silinib'};
+  for(const report of reports){
+    const a=el('article');a.className='card';
+    a.append(el('h4',report.offer_title),el('p',report.offer_service),el('p',report.category),el('p',report.detail),
+      el('small',labels[report.status]+' · '+new Date(report.resolved_at||report.created_at).toLocaleString('az')));
+    if(report.status==='open'){
+      const controls=el('div');controls.className='row';
+      async function resolve(decision){
+        if(decision==='hide'&&!confirm('Elan hamı üçün yayımdan gizlədilsin?'))return;
+        for(const b of controls.children)b.disabled=true;
+        try{
+          await api('/api/moderation/reports/'+report.id,'POST',{decision});
+          $('moderationStatus').textContent=decision==='hide'?'Elan gizlədildi.':'Şikayət bağlandı.';
+          await reviewList();await refresh();
+        }catch(err){$('moderationStatus').textContent=err.message;for(const b of controls.children)b.disabled=false}
+      }
+      controls.append(button('Şikayəti bağla',()=>resolve('dismiss')),button('Elanı gizlət',()=>resolve('hide')));
+      a.append(controls);
+    }
+    node.append(a);
+  }
+}
+render();
+(async()=>{
+  try{const session=await api('/api/session');me=session.name;moderator=session.moderator;await refresh()}
+  catch{notice('Sınaq serverinə qoşulmadı. README.txt faylındakı başlatma qaydasına bax.')}
+})();
+</script></html>

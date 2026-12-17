@@ -4,7 +4,7 @@ import { ServeStaticModule } from '@nestjs/serve-static';
 import { ThrottlerGuard, ThrottlerModule } from '@nestjs/throttler';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { existsSync } from 'node:fs';
-import { readConfig } from './config/env';
+import { webDistPath } from './config/env';
 import { dataSourceOptions } from './database/data-source';
 import { AuthModule } from './modules/auth/auth.module';
 import { HealthModule } from './modules/health/health.module';
@@ -16,7 +16,7 @@ import { UsersModule } from './modules/users/users.module';
 
 /** Veb tətbiqin build-i (web/dist) varsa, eyni serverdən verilir: bir deploy kifayətdir. */
 function webApp(): DynamicModule[] {
-  const { webDist } = readConfig();
+  const webDist = webDistPath();
   if (!existsSync(webDist)) return [];
   return [ServeStaticModule.forRoot({ rootPath: webDist, exclude: ['/api/{*path}'] })];
 }

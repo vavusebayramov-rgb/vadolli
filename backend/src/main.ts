@@ -2,8 +2,10 @@ import { Logger } from '@nestjs/common';
 import { NestFactory } from '@nestjs/core';
 import { AppModule } from './app.module';
 import { configureApp } from './bootstrap';
+import { readConfig } from './config/env';
 
 async function main() {
+  readConfig(); // konfiqurasiya xətasını Nest başlamazdan əvvəl aydın mesajla göstər
   const app = await NestFactory.create(AppModule, { bodyParser: false });
   const config = configureApp(app);
   app.enableShutdownHooks();

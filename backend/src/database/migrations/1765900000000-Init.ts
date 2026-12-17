@@ -30,7 +30,6 @@ export class Init1765900000000 implements MigrationInterface {
   name = 'Init1765900000000';
 
   async up(q: QueryRunner): Promise<void> {
-    await q.query(`CREATE EXTENSION IF NOT EXISTS pgcrypto`);
     await q.query(`
       CREATE TABLE app_settings(
         key text PRIMARY KEY,

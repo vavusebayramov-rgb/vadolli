@@ -1,0 +1,112 @@
+/* Optional browser acceptance test: needs Playwright and Chromium. */
+const {chromium}=require('playwright');
+const assert=require('node:assert/strict');
+const png=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jP1sAAAAASUVORK5CYII=','base64');
+(async()=>{
+ const base=process.env.VADOLLI_URL || 'http://127.0.0.1:8364';
+ if(!process.env.VADOLLI_DB)throw new Error('Set VADOLLI_DB to the disposable test database used by the server.');
+ const browser=await chromium.launch({executablePath:process.env.CHROMIUM || undefined});
+ const errors=[];
+ const [width,height]=(process.env.VADOLLI_VIEWPORT||'390x844').split('x').map(Number);
+ try{
+  const make=async()=>{
+   const context=await browser.newContext({viewport:{width,height}});
+   const page=await context.newPage();
+   page.on('pageerror',e=>errors.push(e.message));
+   await page.goto(base);return page;
+  };
+  const seller=await make(), reader=await make(), admin=await make();
+  const register=async(page,name)=>{
+   await page.getByRole('button',{name:'Sınaq profili',exact:true}).click();
+   await page.getByLabel('Hesab adı').fill(name);
+   await page.getByLabel('Sınaq şifrəsi').fill('pilot-no-real-secret-04');
+   await page.getByRole('button',{name:'Hesab yarat'}).click();
+   await page.getByRole('button',{name,exact:true}).waitFor();
+  };
+  const search=reader.getByRole('searchbox',{name:'Məhsul və ya xidmət axtar'});
+  for(const query of ['shalvar qisaltma','QISALTMA SHALVAR','şalvar qısaltma']){
+    await search.fill(query);
+    await reader.getByRole('heading',{name:'Məhəllə dərzisi',exact:true}).waitFor();
+    assert.equal(await reader.getByRole('article').count(),1);
+  }
+  await reader.getByLabel('Maksimum qiymət (TRY)').fill('89');
+  await reader.getByText('0 nəticə',{exact:true}).waitFor();
+  await reader.getByLabel('Maksimum qiymət (TRY)').fill('');
+  await search.fill('qutab seyyar');
+  await reader.getByRole('heading',{name:'Səyyar qutabçı',exact:true}).waitFor();
+  assert.equal(await reader.getByRole('article').count(),1);
+  await search.fill('toyuq doner');
+  await reader.getByRole('heading',{name:'Beşiktaş dönərçisi',exact:true}).waitFor();
+  assert.equal(await reader.getByRole('article').count(),2);
+  await reader.getByRole('article').filter({hasText:'Beşiktaş dönərçisi'}).getByRole('button',{name:'Ətraflı'}).click();
+  await reader.getByRole('button',{name:'Qiymətləri müqayisə et'}).click();
+  const list=reader.getByRole('list',{name:'Qiymətlər'});
+  assert.deepEqual(await list.locator('strong').allTextContents(),['79 TRY / porsiya','95 TRY / porsiya']);
+  await list.getByRole('button',{name:'Profilə bax'}).first().click();
+  await reader.getByText('İş saatları: 11:00–22:00',{exact:true}).waitFor();
+  await reader.getByRole('button',{name:'Bağla',exact:true}).click();
+  await search.fill('');
+  await register(seller,'pilot_seller');
+  await register(admin,'pilot_moderator');
+  require('node:child_process').execFileSync('python3',['server.py','--db',process.env.VADOLLI_DB,'--grant-moderator','pilot_moderator']);
+  await admin.reload();
+  const listing=async(title)=>{
+   await seller.getByRole('button',{name:'Öz xidmətini əlavə et'}).click();
+   await seller.getByLabel('Obyekt və ya satıcı adı').fill(title);
+   await seller.getByLabel('Məhsul və ya xidmət',{exact:true}).fill('Alma');
+   await seller.getByLabel('Qiymət (TRY)',{exact:true}).fill('12');
+   await seller.getByLabel('Ünvan və ya satış ərazisi').fill('Nümunə');
+   await seller.getByLabel('Qiymət vahidi (müqayisə üçün)').selectOption('kq');
+   await seller.getByLabel('Şəkil (məcburi, maksimum 1 MB)').setInputFiles({name:'pilot.png',mimeType:'image/png',buffer:png});
+   await seller.getByRole('button',{name:'Saxla',exact:true}).click();
+   const card=seller.getByRole('article').filter({hasText:title});
+   await card.getByText('Yoxlama gözləyir',{exact:true}).waitFor();
+   return card;
+  };
+  const invis=async title=>{
+   await reader.reload();
+   await reader.getByRole('heading',{name:'Beşiktaş dönərçisi'}).waitFor();
+   assert.equal(await reader.getByRole('heading',{name:title,exact:true}).count(),0);
+  };
+  await admin.getByRole('button',{name:'Elan yoxlaması'}).waitFor();
+  await listing('Pilot təsdiq');
+  await invis('Pilot təsdiq');
+  await admin.getByRole('button',{name:'Elan yoxlaması'}).click();
+  const first=admin.getByRole('article').filter({hasText:'Pilot təsdiq'});
+  await first.getByRole('button',{name:'Təsdiqlə'}).click();
+  await admin.getByText('Təsdiqlənib.',{exact:true}).waitFor();
+  await reader.reload();
+  await reader.getByRole('heading',{name:'Pilot təsdiq',exact:true}).waitFor();
+  const second=await listing('Pilot imtina');
+  await admin.getByRole('button',{name:'Bağla',exact:true}).click();
+  await admin.getByRole('button',{name:'Elan yoxlaması'}).click();
+  const reject=admin.getByRole('article').filter({hasText:'Pilot imtina'});
+  await reject.getByLabel('İmtina səbəbi').fill('Sınaq səbəbi');
+  await reject.getByRole('button',{name:'Rədd et'}).click();
+  await admin.getByText('Rədd edilib.',{exact:true}).waitFor();
+  await invis('Pilot imtina');
+  await seller.reload();
+  await second.getByText('Rədd edilib',{exact:true}).waitFor();
+  await register(reader,'pilot_reporter');
+  await search.fill('alma');
+  await reader.getByRole('heading',{name:'Pilot təsdiq',exact:true}).waitFor();
+  assert.equal(await reader.getByRole('article').count(),1);
+  await reader.getByRole('article').filter({hasText:'Pilot təsdiq'}).getByRole('button',{name:'Ətraflı'}).click();
+  await reader.getByRole('button',{name:'Şikayət et'}).click();
+  await reader.getByLabel('Səbəb',{exact:true}).selectOption('Yanlış məlumat');
+  await reader.getByLabel('İzahat (istəyə görə)').fill('Yerli sınaq qeydi');
+  await reader.getByRole('button',{name:'Şikayəti göndər'}).click();
+  await reader.getByText('Şikayət göndərildi.',{exact:true}).waitFor();
+  await admin.getByRole('button',{name:'Bağla',exact:true}).click();
+  await admin.getByRole('button',{name:'Elan yoxlaması'}).click();
+  const report=admin.getByRole('region',{name:'Elan şikayətləri'}).getByRole('article').filter({hasText:'Pilot təsdiq'});
+  admin.once('dialog',dialog=>dialog.accept());
+  await report.getByRole('button',{name:'Elanı gizlət'}).click();
+  await admin.getByText('Elan gizlədildi.',{exact:true}).waitFor();
+  await invis('Pilot təsdiq');
+  await seller.reload();
+  await seller.getByRole('article').filter({hasText:'Pilot təsdiq'}).getByText('Yayımdan gizlədilib',{exact:true}).waitFor();
+  assert.deepEqual(errors,[]);
+  console.log('PASS: Chromium '+width+'×'+height+'; same-unit prices, profile, search, price filter, queue, approve, reject, report, hide and visibility.');
+ }finally{await browser.close()}
+})().catch(error=>{console.error(error);process.exitCode=1});

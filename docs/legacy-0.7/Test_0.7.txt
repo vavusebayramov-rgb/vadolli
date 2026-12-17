@@ -1,0 +1,12 @@
+test_coordinates (test_pilot.Pilot.test_coordinates) ... ok
+test_duplicate_signup_and_incorrect_password (test_pilot.Pilot.test_duplicate_signup_and_incorrect_password) ... ok
+test_end_to_end_shared_persistent_owner_only (test_pilot.Pilot.test_end_to_end_shared_persistent_owner_only) ... ok
+test_invalid_offers_and_cross_origin_rejected (test_pilot.Pilot.test_invalid_offers_and_cross_origin_rejected) ... ok
+test_previous_database_migrates_without_publication (test_pilot.Pilot.test_previous_database_migrates_without_publication) ... ok
+test_reject_and_revoke_and_self_review (test_pilot.Pilot.test_reject_and_revoke_and_self_review) ... ok
+test_reports_privacy_permissions_and_hide (test_pilot.Pilot.test_reports_privacy_permissions_and_hide) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 5.068s
+
+OK

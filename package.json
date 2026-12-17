@@ -1,0 +1,13 @@
+{
+  "name": "vadolli",
+  "private": true,
+  "description": "Vadolli monorepo: backend (NestJS), web (React), mobile (Flutter)",
+  "scripts": {
+    "setup": "npm --prefix backend install && npm --prefix web install",
+    "build": "npm --prefix web run build && npm --prefix backend run build",
+    "start": "npm --prefix backend start",
+    "dev:api": "npm --prefix backend run start:dev",
+    "dev:web": "npm --prefix web run dev",
+    "test": "npm --prefix backend test"
+  }
+}

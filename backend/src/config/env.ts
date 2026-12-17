@@ -36,6 +36,12 @@ function sslFor(url: string): boolean {
   }
 }
 
+/** Veb build-in yolu (DATABASE_URL tələb etmir). */
+export function webDistPath(): string {
+  loadEnv();
+  return process.env.WEB_DIST?.trim() || resolve(__dirname, '..', '..', '..', 'web', 'dist');
+}
+
 export function readConfig(): AppConfig {
   loadEnv();
   const databaseUrl = (process.env.DATABASE_URL ?? '').trim();
@@ -54,7 +60,7 @@ export function readConfig(): AppConfig {
     port: Number(process.env.PORT) || 3000,
     jwtSecret: process.env.JWT_SECRET?.trim() || undefined,
     corsOrigins: origins === '*' || !origins ? '*' : origins.split(',').map((o) => o.trim()).filter(Boolean),
-    webDist: process.env.WEB_DIST?.trim() || resolve(__dirname, '..', '..', '..', 'web', 'dist'),
+    webDist: webDistPath(),
     isProduction: process.env.NODE_ENV === 'production',
   };
 }

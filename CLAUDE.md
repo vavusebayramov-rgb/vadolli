@@ -1,0 +1,78 @@
+# CLAUDE.md — Vadolli
+
+Yaxınlıqdakı məhsul/xidmət axtarışı və qiymət müqayisəsi. Monorepo: `backend/` (NestJS), `web/` (React), `mobile/` (Flutter).
+İstifadəçi interfeysi, xəta mesajları və sənədlər **Azərbaycan dilindədir** — yeni mətnləri də belə yaz.
+
+## Komandalar
+
+```bash
+# Backend (backend/)
+npm run build                 # nest build → dist/
+npm start                     # dist/main.js (web/dist varsa onu da verir)
+npm run start:dev
+npm test                      # build + node:test unit (test/unit/*.test.mts)
+TEST_DATABASE_URL=postgresql://vadolli:vadolli@localhost:5432/vadolli_test npm run test:e2e   # public sxemini SİLİR
+npm run typecheck
+npm run moderator:grant -- <username>
+
+# Web (web/)
+npm run dev                   # :5173, /api → :3000 proxy
+npm run build                 # tsc -b && vite build
+npm run typecheck
+
+# Mobile (mobile/)
+flutter analyze && flutter test
+flutter run --dart-define=API_URL=http://10.0.2.2:3000
+```
+
+Dəyişiklikdən sonra: backend → `npm run typecheck && npm test && npm run test:e2e`; web → `npm run build`;
+mobile → `flutter analyze && flutter test`. Hamısı yaşıl olmalıdır.
+
+## Arxitektura
+
+- **Konfiqurasiya:** `backend/src/config/env.ts`. Yeganə məcburi dəyişən `DATABASE_URL`. JWT açarı yoxdursa
+  `app_settings` cədvəlində yaradılır (`SettingsService.jwtSecret`). Yeni env dəyişəni əlavə etsən, standart dəyər ver.
+- **Baza:** TypeORM, `synchronize: false`, `migrationsRun: true`. Sxem dəyişikliyi = yeni migrasiya faylı
+  `backend/src/database/migrations/<timestamp>-<Ad>.ts` + `data-source.ts`-də `MIGRATIONS` siyahısına əlavə.
+  Mövcud migrasiyanı dəyişmə. Yeni cədvəldə `ENABLE ROW LEVEL SECURITY` yaz (Supabase PostgREST-dən qorunma).
+  Supabase-də extension yaratma icazəsinə güvənmə (`installExtensions: false`; `gen_random_uuid()` nüvədədir).
+- **Modullar:** `backend/src/modules/<ad>/` — entity, dto, service, controller, module. `app.module.ts`-ə əlavə et.
+  - `auth` — qlobal `AuthGuard` Bearer tokeni oxuyur (qonaq da keçir). Qorunan marşrut: `@Authenticated()`,
+    rol: `@Roles('moderator')`. Rol hər sorğuda bazadan oxunur.
+  - `offers` — siyahı/axtarış/müqayisə/şəkil/yaratma/silmə/şikayət. Şəkil baytları `offer_photos`-da;
+    ictimai olmayan elanın şəkli 1 saatlıq imzalı `?t=` linki ilə verilir.
+  - `moderation` — növbə, qərar, şikayət həlli. Moderator öz elanına qərar verə bilməz (SQL şərtində).
+  - `meta` — kateqoriyalar (bazada, `categories`), növlər, vahidlər — müştərilər lüğətləri buradan alır.
+- **Axtarış:** `common/search.ts` `searchWords()` — veb prototipindəki eyni normallaşdırma. `offers.search_text`
+  yazılarkən hesablanır; sorğu hər söz üçün `search_text ~ '(^| )söz'`. Normallaşdırmanı dəyişsən mövcud sətirləri
+  yeniləyən migrasiya lazımdır.
+- **Məxfilik qaydaları (pozma):** alıcının GPS mövqeyi serverə göndərilmir (yaxınlıq sıralaması müştəridə);
+  şikayətçinin kimliyi API cavablarında yoxdur; görünməyən elan üçün 404 (403 yox).
+- **Xətalar:** `{ statusCode, error }` formatı (`common/http-exception.filter.ts`). DTO mesajları Azərbaycanca.
+- **API müqaviləsi:** `backend/src/modules/offers/offer.view.ts` ↔ `web/src/lib/types.ts` ↔ `mobile/lib/data/models.dart`.
+  Sahə əlavə edəndə üçünü də yenilə.
+
+## Texniki qeydlər / tələlər
+
+- **NestJS 12 paketləri ESM-dir**, backend CommonJS-ə kompilyasiya olunur və Node-un `require(esm)` dəstəyi ilə işləyir
+  (Node ≥ 22.12). Jest ESM Nest-i yükləyə bilmir → testlər `node:test` ilə, **kompilyasiya olunmuş `dist/`** üzərində
+  (`test/*.mts`). `@nestjs/testing` istifadə edilmir; e2e `NestFactory.create(AppModule)` ilə qurulur.
+- TypeORM 1.x: `EntityManager.query()` strukturlaşdırılmış nəticə vermir; `affected` lazımdırsa `m.queryRunner!.query(sql, params, true)`.
+- Test rejimində (`NODE_ENV=test`) rate limit söndürülür.
+- **Flutter 3.50-də Material ayrı paketdir:** `import 'package:material_ui/material_ui.dart';`
+  (`package:flutter/material.dart` deyil).
+- Flutter-də `toUpperCase()` Azərbaycan `i → İ` qaydasını bilmir — `utils/format.dart` `azUpper()` istifadə et.
+- Veb `Intl` `az-AZ` ay adları bəzi brauzerlərdə yoxdur — `web/src/lib/format.ts` `formatDate()` istifadə et.
+
+## Dizayn
+
+`docs/DESIGN.md`. Tokenlər: `web/src/styles/tokens.css` ↔ `mobile/lib/theme/tokens.dart` (sinxron saxla).
+Toxunma sahəsi ≥ 44px/48dp, WCAG AA kontrast, hər asinxron ekranda yükləmə + boş + xəta vəziyyəti,
+geri qaytarılmayan əməldən əvvəl təsdiq. Veb komponentləri hazır kitabxanasızdır (yalnız `lucide-react` ikonları).
+
+## Etmə
+
+- Real istifadəçi məlumatı, şifrə, `.env` və açarları repoya yazma (`.env` gitignore-dadır).
+- `synchronize: true` yandırma. Mövcud migrasiyanı redaktə etmə.
+- e2e testlərini Supabase-in əsas bazasına qarşı işlətmə (sxemi silir).
+- `docs/legacy-0.7/` — yalnız istinad; dəyişmə.

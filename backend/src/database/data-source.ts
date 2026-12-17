@@ -25,6 +25,7 @@ export function dataSourceOptions(): DataSourceOptions {
     migrationsTableName: 'vadolli_migrations',
     migrationsRun: true,
     synchronize: false,
+    installExtensions: false, // gen_random_uuid() PostgreSQL 13+ nüvəsindədir; Supabase-də extension icazəsi lazım deyil
     extra: { max: Number(process.env.DATABASE_POOL_MAX) || 10, connectionTimeoutMillis: 15000 },
   };
 }
