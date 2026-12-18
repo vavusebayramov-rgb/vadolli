@@ -8,6 +8,7 @@ import { after, before, describe, it } from 'node:test';
 import pg from 'pg';
 import request from 'supertest';
 import { NestFactory } from '@nestjs/core';
+import { SignJWT, createLocalJWKSet, exportJWK, generateKeyPair } from 'jose';
 
 const { Client } = pg;
 
@@ -60,6 +61,7 @@ describe('Vadolli API (e2e)', { skip: !TEST_DB && 'TEST_DATABASE_URL verilməyib
     process.env.DATABASE_URL = TEST_DB;
     process.env.WEB_DIST = '/nonexistent';
     process.env.NODE_ENV = 'test';
+    process.env.GOOGLE_CLIENT_IDS = 'web-client.apps.googleusercontent.com,android-client.apps.googleusercontent.com';
     const { AppModule } = await import('../dist/app.module.js');
     const { configureApp } = await import('../dist/bootstrap.js');
     app = await NestFactory.create(AppModule, { bodyParser: false, logger: ['error'] });
@@ -76,19 +78,21 @@ describe('Vadolli API (e2e)', { skip: !TEST_DB && 'TEST_DATABASE_URL verilməyib
     const meta = await http.get('/api/meta').expect(200);
     expect(meta.body.categories.map((c: { slug: string }) => c.slug)).toContain('yemek');
     const list = await http.get('/api/offers').expect(200);
-    expect(list.body.total).toBe(8);
+    expect(list.body.total).toBeGreaterThan(300);
     expect(list.body.items.every((o: { isDemo: boolean }) => o.isDemo)).toBe(true);
   });
 
   it('searches with Azerbaijani letters, transliteration and any word order', async () => {
-    for (const q of ['shalvar qisaltma', 'qısaltma şalvar', 'qutab seyyar', 'toyuq doner']) {
+    for (const q of ['shalvar qisaltma', 'qısaltma şalvar', 'qutab', 'iskender', 'simit seyyar', 'toyuq doner', 'hostel taksim']) {
       const res = await http.get('/api/offers').query({ q }).expect(200);
       expect(res.body.total).toBeGreaterThan(0);
     }
     const none = await http.get('/api/offers').query({ q: 'toyuq bərbər' }).expect(200);
     expect(none.body.total).toBe(0);
     const cheap = await http.get('/api/offers').query({ category: 'yemek', maxPrice: 80, sort: 'price' }).expect(200);
-    expect(cheap.body.items.map((o: { price: number }) => o.price)).toEqual([45, 79]);
+    const prices = cheap.body.items.map((o: { price: number }) => o.price);
+    expect(prices.length).toBeGreaterThan(3);
+    assert.ok(prices.every((p: number, i: number) => p <= 80 && (i === 0 || prices[i - 1] <= p)), 'qiymət sırası');
   });
 
   it('rejects duplicate signup, wrong password and weak credentials', async () => {
@@ -227,7 +231,9 @@ describe('Vadolli API (e2e)', { skip: !TEST_DB && 'TEST_DATABASE_URL verilməyib
 
     const demo = (await http.get('/api/offers').query({ q: 'toyuq doner' })).body.items.find((o: { isDemo: boolean }) => o.isDemo);
     const demoCmp = await http.get(`/api/offers/${demo.id}/compare`).expect(200);
-    expect(demoCmp.body.items.map((o: { price: number }) => o.price)).toEqual([79, 95]);
+    const demoPrices = demoCmp.body.items.map((o: { price: number }) => o.price);
+    expect(demoPrices).toHaveLength(2);
+    assert.ok(demoPrices[0] <= demoPrices[1]);
 
     await http.post(`/api/offers/${x.body.id}/reports`).set(auth(buyer)).send({ category: 'Digər' }).expect(201);
     await http.delete(`/api/offers/${x.body.id}`).set(auth(b)).expect(404);
@@ -235,5 +241,56 @@ describe('Vadolli API (e2e)', { skip: !TEST_DB && 'TEST_DATABASE_URL verilməyib
     const reports = await http.get('/api/moderation/reports').set(auth(mod)).expect(200);
     expect(reports.body.find((r: { offerId: string }) => r.offerId === x.body.id)).toMatchObject({ status: 'withdrawn', offerName: 'Silinmiş elan' });
     await http.get('/api/offers/not-a-uuid').expect(404);
+  });
+
+  it('exposes the Istanbul catalog and filters by sub-group', async () => {
+    const meta = await http.get('/api/meta').expect(200);
+    const food = meta.body.catalog.find((c: { slug: string }) => c.slug === 'yemek');
+    const doner = food.groups.find((g: { slug: string }) => g.slug === 'doner');
+    expect(doner.items.map((i: { name: string }) => i.name)).toContain('İskender kabab (ət dönərdən)');
+    expect(meta.body.units).toContain('gecə');
+    expect(meta.body.auth).toEqual({ googleClientId: 'web-client.apps.googleusercontent.com', apple: false });
+    expect(meta.body.categories.map((c: { slug: string }) => c.slug)).not.toContain('derzi');
+    for (const slug of ['qalma', 'neqliyyat', 'tur', 'bilet', 'hamam', 'rabite', 'suvenir', 'geyim']) {
+      expect(meta.body.categories.map((c: { slug: string }) => c.slug)).toContain(slug);
+    }
+    const list = await http.get('/api/offers').query({ category: 'yemek', sub: 'doner', limit: 500 }).expect(200);
+    expect(list.body.total).toBeGreaterThan(20);
+    assert.ok(list.body.items.every((o: { sub: string }) => o.sub === 'doner'));
+
+    const t = await signup('sub_seller');
+    await http.post('/api/offers').set(auth(t)).send(offer({ sub: 'hostel' })).expect(400);
+    const ok = await http.post('/api/offers').set(auth(t)).send(offer({ sub: 'doner', service: 'İskender kabab', unit: 'porsiya' })).expect(201);
+    expect(ok.body.sub).toBe('doner');
+    await http.post('/api/offers').set(auth(t)).send(offer({ unit: 'gecə', category: 'qalma', sub: 'hostel' })).expect(201);
+  });
+
+  it('signs in with a Google ID token: verifies signature and audience, creates the account once', async () => {
+    const { publicKey, privateKey } = await generateKeyPair('RS256');
+    const jwk = { ...(await exportJWK(publicKey)), kid: 'k1', alg: 'RS256' };
+    const { SocialTokenVerifier } = await import('../dist/modules/auth/social.js');
+    app.get(SocialTokenVerifier).setKeySet('google', createLocalJWKSet({ keys: [jwk] }));
+    const token = (claims: Record<string, unknown>, aud = 'android-client.apps.googleusercontent.com') =>
+      new SignJWT({ email: 'Ali.Veli@example.com', email_verified: true, name: 'Əli Vəli', ...claims })
+        .setProtectedHeader({ alg: 'RS256', kid: 'k1' }).setIssuer('https://accounts.google.com')
+        .setAudience(aud).setSubject('google-123').setIssuedAt().setExpirationTime('5m').sign(privateKey);
+
+    const first = await http.post('/api/auth/google').send({ idToken: await token({}) }).expect(200);
+    expect(first.body.created).toBe(true);
+    assert.match(first.body.user.username, /^ali_veli_\d{4}$/);
+    const again = await http.post('/api/auth/google').send({ idToken: await token({}) }).expect(200);
+    expect(again.body.created).toBe(false);
+    expect(again.body.user.id).toBe(first.body.user.id);
+    const me = await http.get('/api/auth/me').set(auth(again.body.accessToken)).expect(200);
+    expect(me.body.username).toBe(first.body.user.username);
+
+    await http.post('/api/auth/google').send({ idToken: await token({}, 'someone-else') }).expect(401);
+    const other = await generateKeyPair('RS256');
+    const forged = await new SignJWT({}).setProtectedHeader({ alg: 'RS256', kid: 'k1' }).setIssuer('https://accounts.google.com')
+      .setAudience('web-client.apps.googleusercontent.com').setSubject('x').setExpirationTime('5m').sign(other.privateKey);
+    await http.post('/api/auth/google').send({ idToken: forged }).expect(401);
+    await http.post('/api/auth/apple').send({ idToken: await token({}) }).expect(503);
+    // Sosial hesabın şifrəsi yoxdur: şifrə ilə daxil olmaq alınmır.
+    await http.post('/api/auth/login').send({ username: first.body.user.username, password: 'uzun-sinaq-sifresi' }).expect(401);
   });
 });

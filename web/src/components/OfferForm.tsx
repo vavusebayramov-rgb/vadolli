@@ -3,12 +3,13 @@ import { useEffect, useRef, useState } from 'react';
 import { api } from '../lib/api';
 import { currentPosition } from '../lib/geo';
 import type { Meta, Offer } from '../lib/types';
+import { groupsOf, itemFor, money, priceVerdict, verdictText } from '../lib/catalog';
 import { CategoryIcon } from './icons';
 import { Sheet } from './Sheet';
 
 interface Props { open: boolean; meta: Meta; onClose: () => void; onCreated: (o: Offer) => void }
 
-const empty = { name: '', category: '', service: '', price: '', unit: '', area: '', kind: 'Sabit', hours: '', notes: '', lat: '', lon: '' };
+const empty = { name: '', category: '', sub: '', service: '', price: '', unit: '', area: '', kind: 'Sabit', hours: '', notes: '', lat: '', lon: '' };
 type Form = typeof empty;
 const TYPES = ['image/png', 'image/jpeg', 'image/gif', 'image/webp'];
 
@@ -73,6 +74,11 @@ export function OfferForm({ open, meta, onClose, onCreated }: Props) {
     } catch (err) { setErrors({ form: (err as Error).message }); } finally { setBusy(false); }
   }
 
+  const groups = groupsOf(meta, f.category);
+  const group = groups.find((g) => g.slug === f.sub);
+  const item = f.category ? itemFor(meta, { category: f.category, sub: f.sub, service: f.service, unit: f.unit }) : undefined;
+  const priceNum = Number(f.price);
+
   const err = (k: keyof typeof errors) => errors[k] && <span className="err" id={`err-${k}`}>{errors[k]}</span>;
 
   return (
@@ -113,13 +119,38 @@ export function OfferForm({ open, meta, onClose, onCreated }: Props) {
             <div className="chips" role="group" aria-labelledby="cat-label" style={{ flexWrap: 'wrap', paddingTop: 0 }}>
               {meta.categories.map((c) => (
                 <button type="button" key={c.slug} className="chip" aria-pressed={f.category === c.slug}
-                  onClick={() => { setF({ ...f, category: c.slug }); setErrors({ ...errors, category: undefined }); }}>
+                  onClick={() => { setF({ ...f, category: c.slug, sub: '' }); setErrors({ ...errors, category: undefined }); }}>
                   <CategoryIcon icon={c.icon} /> {c.name}
                 </button>
               ))}
             </div>
             {err('category')}
           </div>
+          {groups.length > 0 && (
+            <div className="field">
+              <span className="label" id="sub-label">Qrup <span className="hint">(istəyə görə)</span></span>
+              <div className="chips" role="group" aria-labelledby="sub-label" style={{ flexWrap: 'wrap', paddingTop: 0 }}>
+                {groups.map((g) => (
+                  <button type="button" key={g.slug} className="chip" aria-pressed={f.sub === g.slug}
+                    onClick={() => setF({ ...f, sub: f.sub === g.slug ? '' : g.slug })}>{g.name}</button>
+                ))}
+              </div>
+            </div>
+          )}
+          {group && (
+            <div className="field">
+              <span className="label" id="item-label">Nümunələrdən seç</span>
+              <div className="suggest" role="group" aria-labelledby="item-label">
+                {group.items.map((it) => (
+                  <button type="button" key={it.name} className="chip" aria-pressed={f.service === it.name}
+                    onClick={() => { setF({ ...f, service: it.name, unit: it.unit }); setErrors({ ...errors, service: undefined }); }}>
+                    {it.name} <small>{money(it.min)}–{money(it.max)}</small>
+                  </button>
+                ))}
+              </div>
+              <span className="hint">Seçim xidmət adını və vahidi doldurur; istəsən dəyişə bilərsən.</span>
+            </div>
+          )}
           <div className="field">
             <label htmlFor="of-name">Obyekt və ya satıcı adı</label>
             <input id="of-name" className="input" maxLength={80} value={f.name} onChange={set('name')} aria-invalid={!!errors.name} aria-describedby="err-name" />
@@ -145,6 +176,14 @@ export function OfferForm({ open, meta, onClose, onCreated }: Props) {
               <span className="hint">Qiymət müqayisəsi üçün lazımdır</span>
             </div>
           </div>
+          {item && (
+            <p className="price-range" aria-live="polite">
+              İstanbulda adi qiymət: <b>{money(item.min)} – {money(item.max)}</b> {item.unit && `/ ${item.unit}`}
+              {f.price !== '' && Number.isFinite(priceNum) && (
+                <span className={'verdict ' + priceVerdict(priceNum, item)}>{verdictText[priceVerdict(priceNum, item)]}</span>
+              )}
+            </p>
+          )}
         </section>
 
         <section className="form-section">

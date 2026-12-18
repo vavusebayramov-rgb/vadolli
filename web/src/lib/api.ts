@@ -40,12 +40,13 @@ async function request<T>(path: string, init: RequestInit & { json?: unknown } =
   return data as T;
 }
 
-export interface OfferQuery { q?: string; category?: string; kind?: string; maxPrice?: number; sort?: 'recent' | 'price' }
+export interface OfferQuery { q?: string; category?: string; sub?: string; kind?: string; maxPrice?: number; sort?: 'recent' | 'price'; limit?: number }
 
 export const api = {
   meta: () => request<Meta>('/meta'),
   me: () => request<User>('/auth/me'),
   login: (username: string, password: string) => request<Session>('/auth/login', { method: 'POST', json: { username, password } }),
+  google: (idToken: string) => request<Session>('/auth/google', { method: 'POST', json: { idToken } }),
   register: (username: string, password: string) => request<Session>('/auth/register', { method: 'POST', json: { username, password } }),
 
   offers: (q: OfferQuery) => {

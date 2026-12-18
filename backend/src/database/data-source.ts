@@ -9,10 +9,11 @@ import { OfferPhoto } from '../modules/offers/offer-photo.entity';
 import { Review } from '../modules/moderation/review.entity';
 import { Report } from '../modules/reports/report.entity';
 import { Init1765900000000 } from './migrations/1765900000000-Init';
+import { CatalogMapSocial1766000000000 } from './migrations/1766000000000-CatalogMapSocial';
 
 export const ENTITIES = [User, AppSetting, Category, Offer, OfferPhoto, Review, Report];
 /** Yeni migrasiya: migrations/ qovluğuna əlavə et və bu siyahıya yaz. */
-export const MIGRATIONS = [Init1765900000000];
+export const MIGRATIONS = [Init1765900000000, CatalogMapSocial1766000000000];
 
 export function dataSourceOptions(): DataSourceOptions {
   const config = readConfig();

@@ -1,15 +1,28 @@
 import {
-  Car, Scissors, Pill, ShoppingBasket, Shirt, UtensilsCrossed, Store, type LucideIcon,
+  BedDouble, BusFront, Car, Coffee, Gift, Landmark, Luggage, Map as MapIcon, Pill, Scissors, ShoppingBasket, Shirt,
+  Smartphone, Sparkles, Stethoscope, Store, Ticket, UtensilsCrossed, Banknote, type LucideIcon,
 } from 'lucide-react';
 
 /** Backend kateqoriya ikon açarları (Material adları) → veb ikonları. Flutter eyni açarları Icons.* ilə xəritələyir. */
 const CATEGORY_ICONS: Record<string, LucideIcon> = {
   restaurant: UtensilsCrossed,
+  cafe: Coffee,
+  hotel: BedDouble,
+  directions_bus: BusFront,
+  tour: MapIcon,
+  museum: Landmark,
+  spa: Sparkles,
   content_cut: Scissors,
+  medical_services: Stethoscope,
   local_pharmacy: Pill,
-  shopping_basket: ShoppingBasket,
+  sim_card: Smartphone,
+  currency_exchange: Banknote,
+  redeem: Gift,
   checkroom: Shirt,
+  shopping_basket: ShoppingBasket,
+  luggage: Luggage,
   directions_car: Car,
+  ticket: Ticket,
 };
 
 export function CategoryIcon({ icon, ...rest }: { icon?: string } & React.SVGProps<SVGSVGElement>) {

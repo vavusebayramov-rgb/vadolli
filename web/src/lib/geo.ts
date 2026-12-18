@@ -25,3 +25,15 @@ export function currentPosition(): Promise<Point> {
 
 export const mapUrl = (lat: number, lon: number) =>
   `https://www.openstreetmap.org/?mlat=${lat}&mlon=${lon}#map=17/${lat}/${lon}`;
+
+/** Marşrut: Google Maps tətbiqi/saytı. Başlanğıc nöqtəsini xəritə tətbiqi özü (cihazda) müəyyən edir. */
+export const directionsUrl = (lat: number, lon: number, mode: 'walking' | 'driving' | 'transit' = 'walking') =>
+  `https://www.google.com/maps/dir/?api=1&destination=${lat},${lon}&travelmode=${mode}`;
+
+/** Piyada təxmini vaxt (~4,8 km/saat, düz xətt × 1,3 əyrilik əmsalı). */
+export function walkMinutes(m: number): number {
+  return Math.max(1, Math.round((m * 1.3) / 80));
+}
+
+export const RADII_KM = [0.5, 1, 2, 5, 10, 25] as const;
+export const radiusLabel = (km: number) => (km < 1 ? `${km * 1000} m` : `${km} km`);

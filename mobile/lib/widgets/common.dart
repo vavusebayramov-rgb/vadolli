@@ -6,10 +6,21 @@ import '../utils/format.dart';
 /// Backend ikon açarı → Material ikon (veb tərəf eyni açarları lucide ilə xəritələyir).
 IconData categoryIcon(String? key) => switch (key) {
       'restaurant' => Icons.restaurant_rounded,
+      'cafe' => Icons.local_cafe_rounded,
+      'hotel' => Icons.hotel_rounded,
+      'directions_bus' => Icons.directions_bus_rounded,
+      'tour' => Icons.tour_rounded,
+      'museum' => Icons.museum_rounded,
+      'spa' => Icons.spa_rounded,
       'content_cut' => Icons.content_cut_rounded,
+      'medical_services' => Icons.medical_services_rounded,
       'local_pharmacy' => Icons.local_pharmacy_rounded,
-      'shopping_basket' => Icons.shopping_basket_rounded,
+      'sim_card' => Icons.sim_card_rounded,
+      'currency_exchange' => Icons.currency_exchange_rounded,
+      'redeem' => Icons.redeem_rounded,
       'checkroom' => Icons.checkroom_rounded,
+      'shopping_basket' => Icons.shopping_basket_rounded,
+      'luggage' => Icons.luggage_rounded,
       'directions_car' => Icons.directions_car_rounded,
       _ => Icons.storefront_rounded,
     };
@@ -138,4 +149,41 @@ void showMessage(BuildContext context, String text, {bool error = false}) {
       content: Text(text),
       backgroundColor: error ? Theme.of(context).colorScheme.error : null,
     ));
+}
+
+/// "İstanbulda adi qiymət: 200–350 ₺" və elanın qiymətinin bu aralığa nisbəti.
+class PriceRangeNote extends StatelessWidget {
+  const PriceRangeNote({super.key, required this.item, this.price});
+  final CatalogItem item;
+  final double? price;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    final v = price == null ? null : item.verdict(price!);
+    final (label, bg, fg) = switch (v) {
+      -1 => ('Adi aralıqdan ucuzdur', VColors.successBg, VColors.success),
+      1 => ('Adi aralıqdan bahadır', VColors.warningBg, VColors.warning),
+      0 => ('Adi aralıqdadır', scheme.surface, scheme.onSurfaceVariant),
+      _ => ('', scheme.surface, scheme.onSurfaceVariant),
+    };
+    return Container(
+      padding: const EdgeInsets.all(VSpace.s3),
+      decoration: BoxDecoration(color: scheme.surfaceContainerHighest, borderRadius: BorderRadius.circular(VRadius.md)),
+      child: Wrap(spacing: VSpace.s2, runSpacing: VSpace.s1, crossAxisAlignment: WrapCrossAlignment.center, children: [
+        Icon(Icons.insights_rounded, size: 18, color: scheme.primary),
+        Text.rich(TextSpan(children: [
+          const TextSpan(text: 'İstanbulda adi qiymət: '),
+          TextSpan(text: '${formatPrice(item.min, 'TRY')} – ${formatPrice(item.max, 'TRY')}', style: const TextStyle(fontWeight: FontWeight.w800)),
+          if (item.unit.isNotEmpty) TextSpan(text: ' / ${item.unit}'),
+        ])),
+        if (label.isNotEmpty)
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: VSpace.s2, vertical: 2),
+            decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(VRadius.full)),
+            child: Text(label, style: TextStyle(color: fg, fontWeight: FontWeight.w700, fontSize: 12)),
+          ),
+      ]),
+    );
+  }
 }

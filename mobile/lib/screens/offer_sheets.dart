@@ -34,6 +34,8 @@ class _OfferDetail extends StatelessWidget {
     final distance = app.distanceTo(offer);
     final fav = app.isFavorite(offer.id);
     final canCompare = offer.unit.isNotEmpty && offer.state == OfferState.approved;
+    final item = app.meta?.itemFor(offer.category, offer.sub, offer.service, offer.unit);
+    final group = offer.sub.isEmpty ? null : app.meta?.group(offer.category, offer.sub);
 
     Widget fact(IconData icon, String label, String value) => ListTile(
           dense: true,
@@ -70,15 +72,16 @@ class _OfferDetail extends StatelessWidget {
               TextSpan(text: formatPrice(offer.price, offer.currency), style: const TextStyle(fontSize: 26, fontWeight: FontWeight.w800)),
               TextSpan(text: ' ${unitLabel(offer.unit)}', style: TextStyle(color: scheme.onSurfaceVariant)),
             ])),
+            if (item != null) ...[const SizedBox(height: VSpace.s3), PriceRangeNote(item: item, price: offer.price)],
             const SizedBox(height: VSpace.s4),
             Card(
               child: Column(children: [
-                fact(Icons.sell_outlined, 'Kateqoriya', cat?.name ?? offer.category),
+                fact(Icons.sell_outlined, 'Kateqoriya', [cat?.name ?? offer.category, ?group?.name].join(' · ')),
                 const Divider(),
                 fact(Icons.storefront_outlined, 'Fəaliyyət', offer.kind),
                 const Divider(),
                 fact(Icons.place_outlined, 'Ərazi', '${offer.area}, ${offer.city}'),
-                if (distance != null) ...[const Divider(), fact(Icons.near_me_outlined, 'Məsafə (düz xətt)', formatDistance(distance))],
+                if (distance != null) ...[const Divider(), fact(Icons.near_me_outlined, 'Məsafə (düz xətt)', '${formatDistance(distance)} · ~${walkMinutes(distance)} dəq piyada')],
                 const Divider(),
                 fact(Icons.schedule_rounded, 'İş saatları', offer.hours.isEmpty ? 'Göstərilməyib' : offer.hours),
               ]),
@@ -86,6 +89,12 @@ class _OfferDetail extends StatelessWidget {
             if (offer.notes.isNotEmpty) ...[const SizedBox(height: VSpace.s4), Text(offer.notes)],
             const SizedBox(height: VSpace.s4),
             Wrap(spacing: VSpace.s2, runSpacing: VSpace.s2, children: [
+              if (offer.hasLocation)
+                FilledButton.tonalIcon(
+                  onPressed: () => launchUrl(directionsUri(offer.lat!, offer.lon!), mode: LaunchMode.externalApplication),
+                  icon: const Icon(Icons.directions_walk_rounded),
+                  label: const Text('Yol göstər'),
+                ),
               if (offer.hasLocation)
                 OutlinedButton.icon(
                   onPressed: () => launchUrl(mapUri(offer.lat!, offer.lon!), mode: LaunchMode.externalApplication),
@@ -113,7 +122,7 @@ class _OfferDetail extends StatelessWidget {
             ]),
             const SizedBox(height: VSpace.s4),
             InfoNote(offer.isDemo
-                ? 'Nümunə məlumat: qiymət və saatlar real deyil.'
+                ? 'Nümunə elan: real satıcı deyil. Qiymət İstanbul üçün təxmini aralıqdan götürülüb.'
                 : 'Yenilənib: ${formatDate(offer.updatedAt)}. Məlumatın düzgünlüyünə satıcı cavabdehdir.'),
           ]),
         ),

@@ -12,3 +12,10 @@ export class CredentialsDto {
   @Length(12, 128, { message: 'Şifrə ən azı 12 simvol olmalıdır.' })
   password: string;
 }
+
+export class SocialLoginDto {
+  @ApiProperty({ description: 'Google və ya Apple-dan alınmış OpenID Connect ID token (JWT)' })
+  @IsString({ message: 'Giriş token-i tələb olunur.' })
+  @Length(20, 8192, { message: 'Giriş token-i yanlışdır.' })
+  idToken: string;
+}

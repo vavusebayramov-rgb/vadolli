@@ -1,7 +1,7 @@
 # Vadolli
 
 Yaxınlıqdakı məhsul və xidmətləri tapmaq, qiymətləri müqayisə etmək üçün platforma
-(dönərçi, dərzi, bərbər, aptek, səyyar satıcılar…). İlk bazar: İstanbul.
+(dönərçi, hostel, hamam, eSIM, Boğaz turu, dərzi, aptek, səyyar satıcılar…). İlk bazar: İstanbul — turist üçün.
 
 | Hissə | Texnologiya | Qovluq |
 |---|---|---|
@@ -15,11 +15,13 @@ Yaxınlıqdakı məhsul və xidmətləri tapmaq, qiymətləri müqayisə etmək 
 <img src="docs/screenshots/web-desktop.png" width="560" alt="Veb, desktop">
 <img src="docs/screenshots/web-mobile.png" width="180" alt="Veb, mobil">
 <img src="docs/screenshots/flutter-explore.png" width="180" alt="Flutter tətbiqi">
+<img src="docs/screenshots/mobile-catalog.png" width="180" alt="Kataloq: Yemək → Dönər">
+<img src="docs/screenshots/mobile-map-radius.png" width="180" alt="Xəritə: radius və məsafə">
 </p>
 
 ## 📱 Telefonda sına (Android, demo)
 
-**[⬇️ Vadolli-1.0-demo.apk endir](https://github.com/vavusebayramov-rgb/vadolli/raw/main/releases/Vadolli-1.0-demo.apk)** — 19 MB, Android 7.0+ (64-bit)
+**[⬇️ Vadolli-1.1-demo.apk endir](https://github.com/vavusebayramov-rgb/vadolli/raw/main/releases/Vadolli-1.1-demo.apk)** — Android 7.0+ (64-bit)
 
 Demo rejimi: server lazım deyil, məlumat telefonda saxlanılır və tətbiq bağlananda sıfırlanır.
 Yeni hesab moderator kimi açılır. Quraşdırma: faylı aç → “Bu mənbəyə icazə ver” → **Quraşdır**
@@ -35,7 +37,15 @@ Yeni hesab moderator kimi açılır. Quraşdırma: faylı aç → “Bu mənbəy
 - **Elan əlavə etmə** (şəkil məcburi, ≤ 1 MB) → moderator təsdiqi → hamıya görünür
 - **Şikayət** (bir istifadəçi = bir açıq şikayət; şikayətçi gizli) → moderator bağlayır və ya elanı gizlədir
 - **Moderasiya paneli:** növbə, şikayətlər, qərar jurnalı. Moderator öz elanına qərar verə bilmir
-- İstanbul nümunə kataloqu (8 elan) avtomatik yüklənir
+- **İstanbul turist kataloqu:** 17 kateqoriya → 40 qrup → 234 növ, hər növ üçün 2026-cı ilin təxmini qiymət aralığı
+  (məs. *Yemək → Dönər → İskender, dürüm, zurna, pilav üstü, yaprak, cağ kabab…*; qalacaq yer, transfer, Boğaz turu,
+  muzey biletləri, hamam, eSIM, valyuta, suvenir, sağlamlıq turizmi, baqaj saxlama…). Elan formasında nümunədən seçmək
+  bir toxunuşdur; elanın qiyməti “adi aralıqdadır / ucuzdur / bahadır” kimi göstərilir. 323 nümunə elan avtomatik yüklənir.
+- **İnteraktiv xəritə** (Flutter: `flutter_map`, veb: Leaflet; CARTO/OpenStreetMap plitələri): sənin mövqeyin,
+  **radius** dairəsi (500 m – 25 km), seçilmiş elana qədər xətt, **məsafə və piyada vaxtı**, “Yol göstər” (Google Maps).
+  GPS yoxdursa xəritəyə uzun bas — mövqe həmin nöqtə sayılır. Mövqe yenə də **yalnız cihazda** qalır.
+- **Google ilə giriş** (Android, iOS, veb) və **Apple ilə giriş** (iOS) — server ID token-i provayderin açarları ilə yoxlayır.
+  Qurulması: aşağıda “Google və Apple ilə giriş”.
 
 ---
 
@@ -113,10 +123,32 @@ flutter build apk --release --dart-define=API_URL=https://api.senin-domenin.com
 - Eyni Wi-Fi-da lokal sınaq üçün: `--dart-define=API_URL=http://KOMPYUTERIN_IP:3000` və
   `android/app/src/main/res/xml/network_security_config.xml` faylına həmin IP-ni əlavə et.
 
+### Google və Apple ilə giriş
+
+Kod hazırdır; işləməsi üçün **sənin** Google Cloud / Apple hesabında açarlar yaradılmalıdır (repoya yazılmır):
+
+1. [Google Cloud Console](https://console.cloud.google.com/apis/credentials) → layihə → **OAuth consent screen** doldur.
+2. **Credentials → Create credentials → OAuth client ID**:
+   - **Web application** — bunun ID-si “server client ID”-dir (veb düymə və mobil `serverClientId` üçün).
+   - **Android** — paket adı `app.vadolli.vadolli` + imza açarının **SHA-1**-i
+     (`keytool -list -v -keystore <keystore> -alias <alias>`). Hər imza açarı (debug, release, Play) üçün ayrıca.
+   - **iOS** — bundle ID; `ios/Runner/Info.plist`-ə `GIDClientID` və “reversed client ID” URL sxemi əlavə et
+     ([google_sign_in_ios](https://pub.dev/packages/google_sign_in_ios#ios-integration)).
+3. Serverdə: `GOOGLE_CLIENT_IDS=<web-client-id>,<android-client-id>,<ios-client-id>` (birincisi Web client olmalıdır).
+   `/api/meta` Web client ID-ni tətbiqlərə özü ötürür; ayrıca `--dart-define=GOOGLE_SERVER_CLIENT_ID=...` də verilə bilər.
+4. Apple (yalnız iOS, ödənişli Apple Developer hesabı): Xcode → Runner → *Signing & Capabilities* → **Sign in with Apple**;
+   serverdə `APPLE_CLIENT_IDS=app.vadolli.vadolli`.
+
+> Demo APK serversizdir və təsadüfi debug açarı ilə imzalanır, ona görə orada Google düyməsi
+> “qoşulmayıb” mesajı göstərir. Real giriş üçün: server yayımla → açarları yarat → sabit keystore ilə APK imzala.
+
+Sosial hesab avtomatik yaradılır (hesab adı e-poçtdan: `ali_veli_4821`), şifrəsi yoxdur; eyni e-poçtlu şifrəli
+hesaba avtomatik bağlanmır (hesabın ələ keçirilməsinin qarşısını almaq üçün).
+
 ## 4. Testlər
 
 ```bash
-cd backend && npm test                      # unit (axtarış normallaşdırması, şifrə hash)
+cd backend && npm test                      # unit (axtarış, şifrə hash, kataloq sinxronluğu)
 TEST_DATABASE_URL=postgresql://user:pass@localhost:5432/vadolli_test npm run test:e2e
 cd web && npm run typecheck
 cd mobile && flutter analyze && flutter test
@@ -127,7 +159,8 @@ cd mobile && flutter analyze && flutter test
 
 E2E testləri 0.7 prototipinin bütün ssenarilərini əhatə edir: qeydiyyat/giriş, elan validasiyası,
 moderasiya axını, şəkil görünürlüyü, imtina səbəbi, öz elanına qərar qadağası, icazənin geri alınması,
-şikayət məxfiliyi və dublikatı, gizlətmə, qiymət müqayisəsi, silinmədə şikayətlərin bağlanması.
+şikayət məxfiliyi və dublikatı, gizlətmə, qiymət müqayisəsi, silinmədə şikayətlərin bağlanması,
+kataloq və alt qrup filtri, Google ID token yoxlaması (imza, audience, saxta açar).
 
 ## 5. Yayımlama (deploy)
 
@@ -139,16 +172,18 @@ DATABASE_URL=... NODE_ENV=production npm start
 ```
 
 İstəyə görə mühit dəyişənləri: `PORT` (3000), `JWT_SECRET`, `CORS_ORIGINS` (vergüllə; standart `*`),
-`DATABASE_SSL` (`auto`/`true`/`false`), `DATABASE_POOL_MAX` (10), `WEB_DIST`.
+`DATABASE_SSL` (`auto`/`true`/`false`), `DATABASE_POOL_MAX` (10), `WEB_DIST`,
+`GOOGLE_CLIENT_IDS`, `APPLE_CLIENT_IDS` (boşdursa sosial giriş düymələri gizlənir / 503 qaytarır).
 
 ## 6. API qısa xülasə
 
 | Metod | Yol | Giriş |
 |---|---|---|
-| GET | `/api/meta` | — kateqoriyalar, növlər, vahidlər |
+| GET | `/api/meta` | — kateqoriyalar, kataloq (qruplar, növlər, qiymət aralıqları), vahidlər, sosial giriş client ID |
 | POST | `/api/auth/register`, `/api/auth/login` | — `{ username, password }` → `{ accessToken, user }` |
+| POST | `/api/auth/google`, `/api/auth/apple` | — `{ idToken }` → `{ accessToken, user, created }` |
 | GET | `/api/auth/me` | Bearer |
-| GET | `/api/offers?q=&category=&kind=&maxPrice=&sort=recent\|price` | — |
+| GET | `/api/offers?q=&category=&sub=&kind=&maxPrice=&sort=recent\|price&limit=` | — (limit ≤ 500) |
 | GET | `/api/offers/:id`, `/api/offers/:id/compare`, `/api/offers/:id/photo` | — |
 | GET | `/api/offers/mine` | Bearer |
 | POST | `/api/offers` | Bearer — şəkil `data:image/...;base64` |
@@ -159,8 +194,15 @@ DATABASE_URL=... NODE_ENV=production npm start
 
 Tam sxem: `/api/docs`.
 
+## Kataloqu dəyişmək
+
+Tək mənbə: [`catalog/build-catalog.mjs`](catalog/build-catalog.mjs). Dəyiş → `node catalog/build-catalog.mjs` →
+`backend/src/catalog/istanbul.json` və `mobile/assets/istanbul_catalog.json` yenilənir (unit test eyniliyini yoxlayır).
+Mövcud bazaya tətbiq etmək üçün `seedCatalog()` çağıran yeni miqrasiya əlavə et. Qiymətlər təxminidir
+(turist bölgələri, 2026; mənbələr: yemek.com, istanbul.com, rəsmi muzey tarifləri və s.) — real satıcı məlumatı deyil.
+
 ## 7. Növbəti mərhələlər
 
-Google/Apple girişi · şəkillərin Supabase Storage-ə köçürülməsi · PostGIS ilə server tərəfli “yaxınlıq” ·
+Apple girişinin veb versiyası · şəkillərin Supabase Storage-ə köçürülməsi · PostGIS ilə server tərəfli “yaxınlıq” ·
 rəy və reytinq · iş saatına görə “indi açıqdır” filtri · push bildirişlər · çoxdillilik (tr, en) ·
 AI səsli axtarış · yolüstü axtarış.

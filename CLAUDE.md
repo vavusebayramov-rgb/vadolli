@@ -42,7 +42,16 @@ mobile → `flutter analyze && flutter test`. Hamısı yaşıl olmalıdır.
   - `offers` — siyahı/axtarış/müqayisə/şəkil/yaratma/silmə/şikayət. Şəkil baytları `offer_photos`-da;
     ictimai olmayan elanın şəkli 1 saatlıq imzalı `?t=` linki ilə verilir.
   - `moderation` — növbə, qərar, şikayət həlli. Moderator öz elanına qərar verə bilməz (SQL şərtində).
-  - `meta` — kateqoriyalar (bazada, `categories`), növlər, vahidlər — müştərilər lüğətləri buradan alır.
+  - `meta` — kateqoriyalar (bazada, `categories`), kataloq (qrup → növ → qiymət aralığı), vahidlər, sosial giriş
+    client ID-ləri — müştərilər lüğətləri buradan alır.
+  - `auth/social.ts` — Google/Apple ID token yoxlaması (`jose`, provayderin JWKS-i, issuer + audience).
+    e2e testi `SocialTokenVerifier.setKeySet()` ilə lokal açar verir. Sosial hesab şifrəli hesaba e-poçtla bağlanmır.
+- **Kataloq:** tək mənbə `catalog/build-catalog.mjs` → `node catalog/build-catalog.mjs` iki eyni JSON yazır:
+  `backend/src/catalog/istanbul.json` (meta + miqrasiya `seedCatalog()`) və `mobile/assets/istanbul_catalog.json`
+  (Flutter demo backend). JSON-u əl ilə dəyişmə. Elanın `sub` sahəsi qrup slug-ıdır (`doner`, `hostel`…).
+  Kataloq dəyişikliyini bazaya çatdırmaq = `seedCatalog(q)` çağıran yeni miqrasiya.
+- **Xəritə:** veb `components/MapView.tsx` (Leaflet), mobil `widgets/offers_map.dart` (flutter_map). Plitələr
+  `*.basemaps.cartocdn.com` (helmet CSP-də icazəli). Radius filtri və məsafə **müştəridə** hesablanır.
 - **Axtarış:** `common/search.ts` `searchWords()` — veb prototipindəki eyni normallaşdırma. `offers.search_text`
   yazılarkən hesablanır; sorğu hər söz üçün `search_text ~ '(^| )söz'`. Normallaşdırmanı dəyişsən mövcud sətirləri
   yeniləyən migrasiya lazımdır.
@@ -68,7 +77,7 @@ mobile → `flutter analyze && flutter test`. Hamısı yaşıl olmalıdır.
 
 `docs/DESIGN.md`. Tokenlər: `web/src/styles/tokens.css` ↔ `mobile/lib/theme/tokens.dart` (sinxron saxla).
 Toxunma sahəsi ≥ 44px/48dp, WCAG AA kontrast, hər asinxron ekranda yükləmə + boş + xəta vəziyyəti,
-geri qaytarılmayan əməldən əvvəl təsdiq. Veb komponentləri hazır kitabxanasızdır (yalnız `lucide-react` ikonları).
+geri qaytarılmayan əməldən əvvəl təsdiq. Veb komponentləri hazır UI kitabxanasızdır (yalnız `lucide-react` ikonları və xəritə üçün `leaflet`).
 
 ## Etmə
 
@@ -76,3 +85,4 @@ geri qaytarılmayan əməldən əvvəl təsdiq. Veb komponentləri hazır kitabx
 - `synchronize: true` yandırma. Mövcud migrasiyanı redaktə etmə.
 - e2e testlərini Supabase-in əsas bazasına qarşı işlətmə (sxemi silir).
 - `docs/legacy-0.7/` — yalnız istinad; dəyişmə.
+- Google/Apple client ID, keystore və ya imza SHA-1-lərini repoya yazma — env dəyişəni / `--dart-define` ilə ver.

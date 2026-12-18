@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../utils/geo.dart';
 import 'api.dart';
+import 'social_sign_in.dart';
 import 'models.dart';
 
 /// Tətbiqin ümumi vəziyyəti: sessiya, lüğətlər, seçilmişlər və (yalnız cihazda saxlanılan) mövqe.
@@ -16,6 +17,8 @@ class AppState extends ChangeNotifier {
   Meta? meta;
   AppUser? user;
   GeoPoint? position;
+  /// true: mövqe GPS-dən deyil, xəritədə əl ilə seçilib.
+  bool positionManual = false;
   String? metaError;
   int revision = 0; // siyahıların yenilənməsi üçün
   late List<String> favorites = _prefs.getStringList(_favKey) ?? [];
@@ -50,8 +53,19 @@ class AppState extends ChangeNotifier {
     bump();
   }
 
+  /// Google / Apple ID token-i ilə giriş (token serverdə yoxlanır).
+  Future<void> signInSocial(String provider, String idToken) async {
+    final (token, u) = await api.social(provider, idToken);
+    await _setToken(token);
+    user = u;
+    bump();
+  }
+
   Future<void> signOut() async {
     await _setToken(null);
+    try {
+      await SocialSignIn.signOut();
+    } catch (_) {/* Google sessiyası yoxdursa problem deyil */}
     user = null;
     bump();
   }
@@ -70,8 +84,9 @@ class AppState extends ChangeNotifier {
     await _prefs.setStringList(_favKey, favorites);
   }
 
-  void setPosition(GeoPoint? p) {
+  void setPosition(GeoPoint? p, {bool manual = false}) {
     position = p;
+    positionManual = p != null && manual;
     notifyListeners();
   }
 

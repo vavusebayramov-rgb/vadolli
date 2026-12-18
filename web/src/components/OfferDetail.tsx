@@ -1,13 +1,15 @@
-import { BarChart3, Clock, Flag, Heart, Map, MapPin, Navigation, Store, Tag, Trash2, Info } from 'lucide-react';
+import { BarChart3, Clock, Flag, Heart, Map, MapPin, Navigation, Route, Store, Tag, Trash2, Info } from 'lucide-react';
 import { assetUrl } from '../lib/api';
 import { formatDate, formatPrice, stateLabel, unitLabel } from '../lib/format';
-import { formatDistance, mapUrl } from '../lib/geo';
-import type { Category, Offer } from '../lib/types';
+import { directionsUrl, formatDistance, mapUrl, walkMinutes } from '../lib/geo';
+import { groupOf, itemFor, money, priceVerdict, verdictText } from '../lib/catalog';
+import type { Category, Meta, Offer } from '../lib/types';
 import { CategoryIcon } from './icons';
 import { Sheet } from './Sheet';
 
 interface Props {
   offer: Offer | null;
+  meta: Meta | null;
   category?: Category;
   distance?: number;
   favorite: boolean;
@@ -18,9 +20,11 @@ interface Props {
   onDelete: () => void;
 }
 
-export function OfferDetail({ offer, category, distance, favorite, onClose, onFavorite, onCompare, onReport, onDelete }: Props) {
+export function OfferDetail({ offer, meta, category, distance, favorite, onClose, onFavorite, onCompare, onReport, onDelete }: Props) {
   const photo = offer && assetUrl(offer.photoUrl);
   const canCompare = !!offer?.unit && offer.state === 'approved';
+  const item = offer ? itemFor(meta, offer) : undefined;
+  const group = offer?.sub ? groupOf(meta, offer.category, offer.sub) : undefined;
   return (
     <Sheet
       open={!!offer}
@@ -50,19 +54,28 @@ export function OfferDetail({ offer, category, distance, favorite, onClose, onFa
             <p className="price">{formatPrice(offer)} <small>{unitLabel(offer.unit)}</small></p>
             <p>{offer.service}</p>
           </div>
+          {item && (
+            <p className="price-range">
+              İstanbulda adi qiymət: <b>{money(item.min)} – {money(item.max)}</b>
+              <span className={'verdict ' + priceVerdict(offer.price, item)}>{verdictText[priceVerdict(offer.price, item)]}</span>
+            </p>
+          )}
           <dl className="facts">
-            <div className="fact"><Tag aria-hidden /><dt>Kateqoriya</dt><dd>{category?.name ?? offer.category}</dd></div>
+            <div className="fact"><Tag aria-hidden /><dt>Kateqoriya</dt><dd>{category?.name ?? offer.category}{group ? ` · ${group.name}` : ''}</dd></div>
             <div className="fact"><Store aria-hidden /><dt>Fəaliyyət</dt><dd>{offer.kind}</dd></div>
             <div className="fact"><MapPin aria-hidden /><dt>Ərazi</dt><dd>{offer.area}, {offer.city}</dd></div>
             {distance !== undefined && Number.isFinite(distance) && (
-              <div className="fact"><Navigation aria-hidden /><dt>Məsafə</dt><dd>{formatDistance(distance)} <small style={{ color: 'var(--muted)', fontWeight: 400 }}>(düz xətt)</small></dd></div>
+              <div className="fact"><Navigation aria-hidden /><dt>Məsafə</dt><dd>{formatDistance(distance)} <small style={{ color: 'var(--muted)', fontWeight: 400 }}>(düz xətt · ~{walkMinutes(distance)} dəq piyada)</small></dd></div>
             )}
             <div className="fact"><Clock aria-hidden /><dt>İş saatları</dt><dd>{offer.hours || 'Göstərilməyib'}</dd></div>
           </dl>
           {offer.notes && <p style={{ color: 'var(--ink-2)' }}>{offer.notes}</p>}
           <div className="actions">
             {offer.lat !== null && offer.lon !== null && (
-              <a className="btn" href={mapUrl(offer.lat, offer.lon)} target="_blank" rel="noopener noreferrer"><Map /> Xəritədə aç</a>
+              <>
+                <a className="btn btn-primary" href={directionsUrl(offer.lat, offer.lon)} target="_blank" rel="noopener noreferrer"><Route /> Yol göstər</a>
+                <a className="btn" href={mapUrl(offer.lat, offer.lon)} target="_blank" rel="noopener noreferrer"><Map /> Xəritədə aç</a>
+              </>
             )}
             {!offer.mine && offer.state === 'approved' && (
               <button type="button" className="btn btn-ghost" onClick={onReport}><Flag /> Şikayət et</button>
@@ -72,7 +85,7 @@ export function OfferDetail({ offer, category, distance, favorite, onClose, onFa
             )}
           </div>
           <p className="notice"><Info aria-hidden />
-            <span>{offer.isDemo ? 'Nümunə məlumat: qiymət və saatlar real deyil.' : `Yenilənib: ${formatDate(offer.updatedAt)}. Məlumatın düzgünlüyünə satıcı cavabdehdir.`}</span>
+            <span>{offer.isDemo ? 'Nümunə elan: real satıcı deyil. Qiymət İstanbul üçün təxmini aralıqdan götürülüb.' : `Yenilənib: ${formatDate(offer.updatedAt)}. Məlumatın düzgünlüyünə satıcı cavabdehdir.`}</span>
           </p>
         </>
       )}

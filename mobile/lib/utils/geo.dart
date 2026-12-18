@@ -19,3 +19,16 @@ String formatDistance(num m) =>
 
 Uri mapUri(double lat, double lon) =>
     Uri.parse('https://www.openstreetmap.org/?mlat=$lat&mlon=$lon#map=17/$lat/$lon');
+
+/// Marşrut: Google Maps (tətbiq və ya sayt). Başlanğıcı xəritə tətbiqi cihazda özü müəyyən edir.
+Uri directionsUri(double lat, double lon, {String mode = 'walking'}) =>
+    Uri.parse('https://www.google.com/maps/dir/?api=1&destination=$lat,$lon&travelmode=$mode');
+
+/// Piyada təxmini vaxt, dəqiqə (~4,8 km/saat, düz xətt × 1,3).
+int walkMinutes(num m) => (m * 1.3 / 80).round().clamp(1, 100000);
+
+const radiiKm = [0.5, 1.0, 2.0, 5.0, 10.0, 25.0];
+String radiusLabel(double km) => km < 1 ? '${(km * 1000).round()} m' : '${km.round()} km';
+
+/// İstanbul mərkəzi (Sultanahmet–Eminönü).
+const istanbulCenter = GeoPoint(41.0136, 28.9790);

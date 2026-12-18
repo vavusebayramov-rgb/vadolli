@@ -12,8 +12,17 @@ export class User {
   @Column({ name: 'display_name', type: 'text', nullable: true })
   displayName: string | null;
 
-  @Column({ name: 'password_hash', type: 'text', select: false })
-  passwordHash: string;
+  @Column({ name: 'password_hash', type: 'text', select: false, nullable: true })
+  passwordHash: string | null;
+
+  @Column({ type: 'text', nullable: true, select: false })
+  email: string | null;
+
+  @Column({ name: 'google_sub', type: 'text', nullable: true, unique: true, select: false })
+  googleSub: string | null;
+
+  @Column({ name: 'apple_sub', type: 'text', nullable: true, unique: true, select: false })
+  appleSub: string | null;
 
   @Column({ type: 'text', default: 'user' })
   role: Role;

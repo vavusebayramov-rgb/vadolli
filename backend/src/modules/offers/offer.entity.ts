@@ -30,6 +30,10 @@ export class Offer {
   @JoinColumn({ name: 'category' })
   category?: Category;
 
+  /** Kateqoriya daxilində qrup (kataloq): "doner", "hostel"... Boş ola bilər. */
+  @Column({ type: 'text', default: '' })
+  sub: string;
+
   @Column({ type: 'text' })
   service: string;
 

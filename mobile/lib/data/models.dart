@@ -9,6 +9,7 @@ class Offer {
     required this.id,
     required this.name,
     required this.category,
+    this.sub = '',
     required this.service,
     required this.price,
     required this.currency,
@@ -28,7 +29,7 @@ class Offer {
     required this.updatedAt,
   });
 
-  final String id, name, category, service, currency, unit, area, city, kind, hours, notes;
+  final String id, name, category, sub, service, currency, unit, area, city, kind, hours, notes;
   final double price;
   final double? lat, lon;
   final OfferState state;
@@ -42,6 +43,7 @@ class Offer {
         id: j['id'] as String,
         name: j['name'] as String,
         category: j['category'] as String,
+        sub: j['sub'] as String? ?? '',
         service: j['service'] as String,
         price: (j['price'] as num).toDouble(),
         currency: j['currency'] as String? ?? 'TRY',
@@ -78,11 +80,42 @@ class Meta {
     required this.units,
     required this.reportCategories,
     required this.photoBytes,
+    this.catalog = const {},
+    this.catalogNote = '',
+    this.googleClientId,
+    this.appleEnabled = false,
   });
   final String city, currency;
   final List<Category> categories;
   final List<String> kinds, units, reportCategories;
   final int photoBytes;
+
+  /// Kateqoriya slug → qruplar (məs. yemek → Dönər, Kabab...). Bax: catalog/build-catalog.mjs
+  final Map<String, List<CatalogGroup>> catalog;
+  final String catalogNote;
+  final String? googleClientId;
+  final bool appleEnabled;
+
+  List<CatalogGroup> groups(String? category) => category == null ? const [] : (catalog[category] ?? const []);
+
+  CatalogGroup? group(String category, String sub) {
+    for (final g in groups(category)) {
+      if (g.slug == sub) return g;
+    }
+    return null;
+  }
+
+  /// Elanın xidmətinə uyğun kataloq növü (ad normallaşdırılaraq, vahid eyni olmalıdır).
+  CatalogItem? itemFor(String category, String sub, String service, String unit) {
+    final key = normalizeKey(service);
+    final gs = sub.isNotEmpty ? [?group(category, sub)] : groups(category);
+    for (final g in gs) {
+      for (final it in g.items) {
+        if (it.unit == unit && normalizeKey(it.name) == key) return it;
+      }
+    }
+    return null;
+  }
 
   Category? category(String slug) {
     for (final c in categories) {
@@ -99,8 +132,55 @@ class Meta {
         units: List<String>.from(j['units'] as List),
         reportCategories: List<String>.from(j['reportCategories'] as List),
         photoBytes: (j['limits'] as Map<String, dynamic>)['photoBytes'] as int,
+        catalog: {
+          for (final c in (j['catalog'] as List? ?? const []))
+            (c as Map<String, dynamic>)['slug'] as String:
+                (c['groups'] as List).map((g) => CatalogGroup.fromJson(g as Map<String, dynamic>)).toList(),
+        },
+        catalogNote: j['catalogNote'] as String? ?? '',
+        googleClientId: (j['auth'] as Map<String, dynamic>?)?['googleClientId'] as String?,
+        appleEnabled: (j['auth'] as Map<String, dynamic>?)?['apple'] as bool? ?? false,
       );
 }
+
+class CatalogItem {
+  const CatalogItem({required this.name, required this.unit, required this.min, required this.max});
+  final String name, unit;
+  final double min, max;
+  factory CatalogItem.fromJson(Map<String, dynamic> j) => CatalogItem(
+        name: j['name'] as String,
+        unit: j['unit'] as String,
+        min: (j['min'] as num).toDouble(),
+        max: (j['max'] as num).toDouble(),
+      );
+
+  /// -1 ucuz, 0 adi, 1 baha (±10% dözümlə).
+  int verdict(double price) => price < min * 0.9 ? -1 : (price > max * 1.1 ? 1 : 0);
+}
+
+class CatalogGroup {
+  const CatalogGroup({required this.slug, required this.name, required this.items});
+  final String slug, name;
+  final List<CatalogItem> items;
+  factory CatalogGroup.fromJson(Map<String, dynamic> j) => CatalogGroup(
+        slug: j['slug'] as String,
+        name: j['name'] as String,
+        items: (j['items'] as List).map((e) => CatalogItem.fromJson(e as Map<String, dynamic>)).toList(),
+      );
+}
+
+/// backend searchWords() ilə eyni normallaşdırma (sözlər boşluqla).
+String normalizeKey(String v) {
+  const map = {'ə': 'e', 'ı': 'i', 'ş': 's', 'ç': 'c', 'ğ': 'g', 'ö': 'o', 'ü': 'u', 'â': 'a', 'î': 'i', 'û': 'u', 'i̇': 'i'};
+  var s = v.replaceAll('İ', 'i').replaceAll('I', 'ı').toLowerCase();
+  map.forEach((k, r) => s = s.replaceAll(k, r));
+  return s
+      .split(RegExp(r'[^a-z0-9]+'))
+      .where((w) => w.isNotEmpty)
+      .map((w) => w.replaceAllMapped(RegExp('sh|ch|kh|gh'), (m) => const {'sh': 's', 'ch': 'c', 'kh': 'x', 'gh': 'g'}[m[0]]!))
+      .join(' ');
+}
+
 
 class AppUser {
   const AppUser({required this.id, required this.username, required this.role, required this.moderator});

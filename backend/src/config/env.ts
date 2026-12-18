@@ -21,6 +21,10 @@ export interface AppConfig {
   corsOrigins: string[] | '*';
   webDist: string;
   isProduction: boolean;
+  /** Google OAuth client ID-ləri (vergüllə). Birincisi 'Web' client-dir: mobil tətbiq onu serverClientId kimi istifadə edir. */
+  googleClientIds: string[];
+  /** Apple: bundle ID (iOS) və Services ID (veb), vergüllə. */
+  appleClientIds: string[];
 }
 
 function sslFor(url: string): boolean {
@@ -35,6 +39,8 @@ function sslFor(url: string): boolean {
     return true;
   }
 }
+
+const list = (v: string | undefined) => (v ?? '').split(',').map((s) => s.trim()).filter(Boolean);
 
 /** Veb build-in yolu (DATABASE_URL tələb etmir). */
 export function webDistPath(): string {
@@ -62,5 +68,7 @@ export function readConfig(): AppConfig {
     corsOrigins: origins === '*' || !origins ? '*' : origins.split(',').map((o) => o.trim()).filter(Boolean),
     webDist: webDistPath(),
     isProduction: process.env.NODE_ENV === 'production',
+    googleClientIds: list(process.env.GOOGLE_CLIENT_IDS),
+    appleClientIds: list(process.env.APPLE_CLIENT_IDS),
   };
 }

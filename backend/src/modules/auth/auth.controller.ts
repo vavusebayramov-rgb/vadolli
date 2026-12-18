@@ -2,7 +2,7 @@ import { Body, Controller, Get, HttpCode, Post } from '@nestjs/common';
 import { ApiTags } from '@nestjs/swagger';
 import { Throttle } from '@nestjs/throttler';
 import { AuthService, toPublicUser } from './auth.service';
-import { CredentialsDto } from './auth.dto';
+import { CredentialsDto, SocialLoginDto } from './auth.dto';
 import { Authenticated } from './auth.decorators';
 import { AuthUser, CurrentUser } from '../../common/current-user.decorator';
 
@@ -22,6 +22,20 @@ export class AuthController {
   @Post('login')
   login(@Body() body: CredentialsDto) {
     return this.auth.login(body.username, body.password);
+  }
+
+  @Throttle({ default: { limit: 20, ttl: 60_000 } })
+  @HttpCode(200)
+  @Post('google')
+  google(@Body() body: SocialLoginDto) {
+    return this.auth.socialLogin('google', body.idToken);
+  }
+
+  @Throttle({ default: { limit: 20, ttl: 60_000 } })
+  @HttpCode(200)
+  @Post('apple')
+  apple(@Body() body: SocialLoginDto) {
+    return this.auth.socialLogin('apple', body.idToken);
   }
 
   @Authenticated()

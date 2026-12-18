@@ -2,7 +2,7 @@
 export const KINDS = ['Sabit', 'Səyyar', 'Fərdi', 'Evdən'] as const;
 export type Kind = (typeof KINDS)[number];
 
-export const UNITS = ['', 'porsiya', 'ədəd', 'kq', 'litr', 'xidmət'] as const;
+export const UNITS = ['', 'porsiya', 'ədəd', 'kq', 'litr', 'xidmət', 'gecə', 'gün', 'ay', 'saat', 'nəfər', 'bilet', 'paket', 'km'] as const;
 export type Unit = (typeof UNITS)[number];
 
 export const REPORT_CATEGORIES = ['Yanlış məlumat', 'Qayda pozuntusu', 'Digər'] as const;

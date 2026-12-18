@@ -35,4 +35,20 @@ void main() {
     expect(o.hasLocation, isFalse);
     expect(o.price, 45.0);
   });
+
+  test('xəritə köməkçiləri: piyada vaxtı, radius, marşrut linki', () {
+    expect(walkMinutes(800), 13);
+    expect(walkMinutes(10), 1);
+    expect(radiusLabel(0.5), '500 m');
+    expect(radiusLabel(2), '2 km');
+    expect(directionsUri(41.0, 29.0).toString(), contains('destination=41.0,29.0'));
+  });
+
+  test('kataloq: ad normallaşdırması və qiymət hökmü', () {
+    expect(normalizeKey('İskender  KABAB (ət dönərdən)'), 'iskender kabab et donerden');
+    const it = CatalogItem(name: 'Simit', unit: 'ədəd', min: 15, max: 30);
+    expect(it.verdict(10), -1);
+    expect(it.verdict(20), 0);
+    expect(it.verdict(40), 1);
+  });
 }

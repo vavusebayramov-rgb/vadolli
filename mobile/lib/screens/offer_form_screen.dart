@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../data/api.dart';
 import '../data/app_state.dart';
 import '../theme/tokens.dart';
+import '../utils/format.dart';
 import '../widgets/common.dart';
 
 class OfferFormScreen extends StatefulWidget {
@@ -24,12 +25,25 @@ class _OfferFormScreenState extends State<OfferFormScreen> {
   final _lat = TextEditingController();
   final _lon = TextEditingController();
   String? _category;
+  String? _sub;
   String _unit = '';
   String _kind = 'Sabit';
   String? _photo; // data URL
   String? _photoError;
   String? _error;
   bool _busy = false;
+
+  @override
+  void initState() {
+    super.initState();
+    // Qiymət aralığı ipucu xidmət adı və qiymət dəyişdikcə yenilənsin.
+    _service.addListener(_refresh);
+    _price.addListener(_refresh);
+  }
+
+  void _refresh() {
+    if (mounted) setState(() {});
+  }
 
   @override
   void dispose() {
@@ -88,6 +102,7 @@ class _OfferFormScreenState extends State<OfferFormScreen> {
       await app.api.createOffer({
         'name': _name.text.trim(),
         'category': _category,
+        'sub': _sub ?? '',
         'service': _service.text.trim(),
         'price': double.parse(_price.text.replaceAll(',', '.')),
         'unit': _unit,
@@ -170,9 +185,38 @@ class _OfferFormScreenState extends State<OfferFormScreen> {
                       showCheckmark: false,
                       avatar: Icon(categoryIcon(c.icon), size: 18, color: _category == c.slug ? scheme.surface : scheme.primary),
                       label: Text(c.name, style: TextStyle(color: _category == c.slug ? scheme.surface : null)),
-                      onSelected: (_) => setState(() { _category = c.slug; _error = null; }),
+                      onSelected: (_) => setState(() { _category = c.slug; _sub = null; _error = null; }),
                     ),
                 ]),
+                if (meta.groups(_category).isNotEmpty) ...[
+                  gap,
+                  Text('Qrup (istəyə görə)', style: Theme.of(context).textTheme.labelLarge),
+                  const SizedBox(height: VSpace.s2),
+                  Wrap(spacing: VSpace.s2, runSpacing: VSpace.s2, children: [
+                    for (final g in meta.groups(_category))
+                      ChoiceChip(
+                        selected: _sub == g.slug,
+                        label: Text(g.name),
+                        onSelected: (_) => setState(() => _sub = _sub == g.slug ? null : g.slug),
+                      ),
+                  ]),
+                ],
+                if (_category != null && _sub != null && meta.group(_category!, _sub!) != null) ...[
+                  gap,
+                  Text('Nümunələrdən seç', style: Theme.of(context).textTheme.labelLarge),
+                  const SizedBox(height: VSpace.s2),
+                  Wrap(spacing: VSpace.s2, runSpacing: VSpace.s2, children: [
+                    for (final it in meta.group(_category!, _sub!)!.items)
+                      ActionChip(
+                        label: Text('${it.name} · ${formatPrice(it.min, 'TRY')}–${formatPrice(it.max, 'TRY')}'),
+                        backgroundColor: _service.text == it.name ? scheme.primaryContainer : null,
+                        onPressed: () => setState(() { _service.text = it.name; _unit = it.unit; }),
+                      ),
+                  ]),
+                  const SizedBox(height: VSpace.s1),
+                  Text('Seçim xidmət adını və vahidi doldurur; istəsən dəyişə bilərsən.',
+                      style: TextStyle(color: scheme.onSurfaceVariant, fontSize: 12)),
+                ],
                 gap,
                 TextFormField(controller: _name, maxLength: 80, decoration: const InputDecoration(labelText: 'Obyekt və ya satıcı adı', counterText: ''),
                     validator: (v) => _required(v, 'Adı yaz.')),
@@ -196,7 +240,8 @@ class _OfferFormScreenState extends State<OfferFormScreen> {
                   const SizedBox(width: VSpace.s3),
                   Expanded(
                     child: DropdownButtonFormField<String>(
-                      initialValue: _unit,
+                      key: ValueKey('unit-$_unit'),
+                      initialValue: meta.units.contains(_unit) ? _unit : '',
                       decoration: const InputDecoration(labelText: 'Vahid', helperText: 'Müqayisə üçün'),
                       items: [
                         const DropdownMenuItem(value: '', child: Text('Göstərilməyib')),
@@ -206,6 +251,15 @@ class _OfferFormScreenState extends State<OfferFormScreen> {
                     ),
                   ),
                 ]),
+                if (_category != null)
+                  Builder(builder: (_) {
+                    final item = meta.itemFor(_category!, _sub ?? '', _service.text, _unit);
+                    if (item == null) return const SizedBox.shrink();
+                    return Padding(
+                      padding: const EdgeInsets.only(top: VSpace.s3),
+                      child: PriceRangeNote(item: item, price: double.tryParse(_price.text.replaceAll(',', '.'))),
+                    );
+                  }),
                 const SizedBox(height: VSpace.s6),
                 Text('HARADA VƏ NƏ VAXT?', style: section),
                 gap,

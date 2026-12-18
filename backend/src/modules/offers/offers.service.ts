@@ -10,6 +10,7 @@ import { Offer } from './offer.entity';
 import { CreateOfferDto, ListOffersQuery } from './offer.dto';
 import { OfferView, toView } from './offer.view';
 import { decodePhoto } from './photo';
+import { findGroup } from '../../catalog/catalog';
 
 @Injectable()
 export class OffersService {
@@ -78,14 +79,17 @@ export class OffersService {
     if (!category) throw new BadRequestException('Kateqoriyanı seç.');
     const lat = dto.lat ?? null, lon = dto.lon ?? null;
     if ((lat === null) !== (lon === null)) throw new BadRequestException('Məkan koordinatlarını yoxla.');
+    const sub = dto.sub ?? '';
+    const group = sub ? findGroup(category.slug, sub) : undefined;
+    if (sub && !group) throw new BadRequestException('Seçilmiş qrup bu kateqoriyaya aid deyil.');
     const photo = decodePhoto(dto.photo);
     const saved = await this.ds.transaction(async (m) => {
       const offer = m.create(Offer, {
         ownerId: owner.id,
-        name: dto.name, categorySlug: category.slug, service: dto.service, price: dto.price,
+        name: dto.name, categorySlug: category.slug, sub, service: dto.service, price: dto.price,
         unit: dto.unit ?? '', area: dto.area, kind: dto.kind, hours: dto.hours ?? '', notes: dto.notes ?? '',
         lat, lon, state: 'pending', hasPhoto: true,
-        searchText: searchText(dto.name, dto.service, category.name, dto.area, dto.kind),
+        searchText: searchText(dto.name, dto.service, group?.name, category.name, dto.area, dto.kind),
         serviceKey: serviceKey(dto.service),
       });
       const row = await m.save(offer);
@@ -135,6 +139,7 @@ export class OffersService {
 
   private applyFilters(qb: SelectQueryBuilder<Offer>, q: ListOffersQuery) {
     if (q.category) qb.andWhere('o.category = :category', { category: q.category });
+    if (q.sub) qb.andWhere('o.sub = :sub', { sub: q.sub });
     if (q.kind) qb.andWhere('o.kind = :kind', { kind: q.kind });
     if (q.maxPrice !== undefined) qb.andWhere('o.price <= :maxPrice', { maxPrice: q.maxPrice });
     // Hər axtarış sözü elanın hansısa sözünün başlanğıcı olmalıdır; sözlərin sırası vacib deyil.

@@ -126,6 +126,7 @@ export default function App() {
       <main id="main" tabIndex={-1}>
         {tab === 'explore' && (
           <Explore meta={meta} position={position} geoBusy={geoBusy} onLocate={locate} onForget={() => { setPosition(null); toast('Məkan unudulub.'); }}
+            onPickPosition={(p) => { setPosition(p); toast('Mövqe xəritədən seçildi (yalnız bu cihazda).'); }}
             isFav={fav.has} onFav={fav.toggle} onOpen={setDetail} reloadKey={reloadKey} />
         )}
         {tab === 'favorites' && (
@@ -155,14 +156,14 @@ export default function App() {
         </button>
       </nav>
 
-      <OfferDetail offer={detail} category={catBy(detail?.category)} distance={detailDistance}
+      <OfferDetail offer={detail} meta={meta} category={catBy(detail?.category)} distance={detailDistance}
         favorite={!!detail && fav.has(detail.id)} onClose={() => setDetail(null)} onFavorite={() => detail && fav.toggle(detail.id)}
         onCompare={() => detail && openCompare(detail)}
         onReport={() => detail && requireAuth('Şikayət göndərmək üçün daxil ol.', () => { setReporting(detail); setDetail(null); })}
         onDelete={() => detail && removeOffer(detail)} />
       <CompareSheet data={compare} onClose={() => setCompare(null)} onOpen={(o) => { setCompare(null); setDetail(o); }} />
       <ReportSheet offer={reporting} categories={meta?.reportCategories ?? []} onClose={() => setReporting(null)} />
-      <AuthSheet open={auth.open} reason={auth.reason} onClose={() => setAuth({ open: false })}
+      <AuthSheet open={auth.open} reason={auth.reason} googleClientId={meta?.auth?.googleClientId} onClose={() => setAuth({ open: false })}
         onAuth={(u) => { setUser(u); const then = auth.then; setAuth({ open: false }); toast(`Xoş gəldin, ${u.username}!`); setReloadKey((k) => k + 1); then?.(); }} />
       {meta && (
         <OfferForm open={adding} meta={meta} onClose={() => setAdding(false)}

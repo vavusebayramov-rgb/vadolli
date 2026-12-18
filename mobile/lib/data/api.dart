@@ -53,8 +53,14 @@ class VadolliApi {
     return (r['accessToken'] as String, AppUser.fromJson(r['user'] as Map<String, dynamic>));
   }
 
-  Future<List<Offer>> offers({String? q, String? category, String? kind, double? maxPrice, String sort = 'recent'}) async {
-    final query = <String, String>{'sort': sort};
+  Future<(String, AppUser)> social(String provider, String idToken) async {
+    final r = await _send('POST', '/auth/$provider', body: {'idToken': idToken}) as Map<String, dynamic>;
+    return (r['accessToken'] as String, AppUser.fromJson(r['user'] as Map<String, dynamic>));
+  }
+
+  Future<List<Offer>> offers({String? q, String? category, String? sub, String? kind, double? maxPrice, String sort = 'recent', int limit = 500}) async {
+    final query = <String, String>{'sort': sort, 'limit': '$limit'};
+    if (sub != null) query['sub'] = sub;
     if (q != null && q.trim().isNotEmpty) query['q'] = q.trim();
     if (category != null) query['category'] = category;
     if (kind != null) query['kind'] = kind;

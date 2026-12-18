@@ -18,6 +18,10 @@ export class CreateOfferDto {
   @IsString({ message: 'Kateqoriyanı seç.' })
   category: string;
 
+  @ApiPropertyOptional({ example: 'doner', description: 'GET /api/meta → catalog[].groups[].slug' })
+  @IsOptional() @IsString() @Matches(/^[a-z_]{0,40}$/, { message: 'Qrupu yoxla.' })
+  sub?: string;
+
   @ApiProperty({ maxLength: 120, example: 'Toyuq dönər' })
   @Transform(trim) @IsString() @MinLength(1, { message: 'Məhsul və ya xidməti yaz.' })
   @MaxLength(120, { message: 'Məhsul/xidmət maksimum 120 simvol ola bilər.' })
@@ -77,6 +81,10 @@ export class ListOffersQuery {
   @IsOptional() @IsString()
   category?: string;
 
+  @ApiPropertyOptional({ example: 'doner' })
+  @IsOptional() @IsString() @Matches(/^[a-z_]{1,40}$/)
+  sub?: string;
+
   @ApiPropertyOptional({ enum: KINDS })
   @IsOptional() @IsIn(KINDS as unknown as string[], { message: 'Fəaliyyət növünü yoxla.' })
   kind?: string;
@@ -89,8 +97,8 @@ export class ListOffersQuery {
   @IsOptional() @IsIn(['recent', 'price'])
   sort?: 'recent' | 'price';
 
-  @ApiPropertyOptional({ default: 100, maximum: 100 })
-  @IsOptional() @Type(() => Number) @IsInt() @Min(1) @Max(100)
+  @ApiPropertyOptional({ default: 100, maximum: 500, description: 'Xəritə üçün 500-ə qədər' })
+  @IsOptional() @Type(() => Number) @IsInt() @Min(1) @Max(500)
   limit?: number;
 
   @ApiPropertyOptional({ default: 0 })

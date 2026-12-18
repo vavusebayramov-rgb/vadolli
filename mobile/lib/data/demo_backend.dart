@@ -6,10 +6,12 @@ import 'package:http/testing.dart';
 /// Backend-in davranışını təqlid edir (moderasiya, şikayət, müqayisə, axtarış).
 /// Tətbiq bağlananda məlumat sıfırlanır. Build: --dart-define=DEMO=true
 class DemoBackend {
-  DemoBackend() {
+  /// [catalogJson] — assets/istanbul_catalog.json (backend/src/catalog/istanbul.json ilə eyni fayl).
+  DemoBackend(String catalogJson) : _catalog = jsonDecode(catalogJson) as Map<String, dynamic> {
     _seed();
   }
 
+  final Map<String, dynamic> _catalog;
   final _offers = <Map<String, dynamic>>[];
   final _users = <String, Map<String, dynamic>>{}; // username → user
   final _tokens = <String, String>{}; // token → username
@@ -19,36 +21,32 @@ class DemoBackend {
 
   http.Client get client => MockClient(_handle);
 
-  static const _categories = [
-    {'slug': 'yemek', 'name': 'Yemək', 'icon': 'restaurant'},
-    {'slug': 'berber', 'name': 'Bərbər', 'icon': 'content_cut'},
-    {'slug': 'aptek', 'name': 'Aptek', 'icon': 'local_pharmacy'},
-    {'slug': 'market', 'name': 'Market', 'icon': 'shopping_basket'},
-    {'slug': 'derzi', 'name': 'Dərzi', 'icon': 'checkroom'},
-    {'slug': 'avtomobil', 'name': 'Avtomobil', 'icon': 'directions_car'},
-  ];
+  List<Map<String, dynamic>> get _cats => (_catalog['categories'] as List).cast<Map<String, dynamic>>();
+
+  static const sampleNote =
+      'Nümunə elan: real satıcı deyil. Qiymət İstanbul turist bölgələri üçün 2026-cı ilin təxmini aralığındadır.';
 
   void _seed() {
     final now = DateTime.now().toUtc();
-    const demo = [
-      ['Beşiktaş dönərçisi', 'yemek', 'Toyuq dönər', 79, 'Beşiktaş', 'porsiya', '11:00–22:00', 'Sabit', 41.0431, 29.0068],
-      ['Kadıköy dönərçisi', 'yemek', 'Toyuq dönər', 95, 'Kadıköy', 'porsiya', '12:00–23:00', 'Sabit', 40.9909, 29.0275],
-      ['Məhəllə dərzisi', 'derzi', 'Şalvar qısaltma', 90, 'Beşiktaş', 'xidmət', '09:00–19:00', 'Sabit', 41.0447, 29.0021],
-      ['Bərbər studiyası', 'berber', 'Saç kəsimi', 200, 'Şişli', 'xidmət', '10:00–20:00', 'Sabit', 41.0602, 28.9877],
-      ['Səyyar qutabçı', 'yemek', 'Qutab', 45, 'Kadıköy', 'ədəd', '12:00–18:00', 'Səyyar', 40.9872, 29.0306],
-      ['Avto mağaza', 'avtomobil', 'Təkər zənciri', 850, 'Fatih', 'ədəd', '10:00–19:00', 'Sabit', 41.0186, 28.9397],
-      ['Məhəllə marketi', 'market', 'Su 1 litr', 15, 'Beyoğlu', 'ədəd', '08:00–22:00', 'Sabit', 41.0370, 28.9770],
-      ['Aptek nümunəsi', 'aptek', 'Termometr', 120, 'Şişli', 'ədəd', '09:00–19:00', 'Sabit', 41.0565, 28.9921],
-    ];
-    for (final (i, d) in demo.indexed) {
-      final t = now.subtract(Duration(hours: i)).toIso8601String();
+    for (final (i, d) in (_catalog['samples'] as List).cast<Map<String, dynamic>>().indexed) {
+      final t = now.subtract(Duration(minutes: i)).toIso8601String();
       _offers.add({
-        'id': 'demo-$i', 'name': d[0], 'category': d[1], 'service': d[2], 'price': d[3], 'currency': 'TRY',
-        'unit': d[5], 'area': d[4], 'city': 'İstanbul', 'kind': d[7], 'hours': d[6],
-        'notes': 'Nümunə satıcı profili. Qiymətlər və saatlar real deyil.', 'lat': d[8], 'lon': d[9],
+        'id': 'demo-$i', 'name': d['name'], 'category': d['category'], 'sub': d['sub'], 'service': d['service'],
+        'price': d['price'], 'currency': 'TRY', 'unit': d['unit'], 'area': d['area'], 'city': 'İstanbul',
+        'kind': d['kind'], 'hours': d['hours'], 'notes': sampleNote, 'lat': d['lat'], 'lon': d['lon'],
         'state': 'approved', 'isDemo': true, 'owner': null, 'photoUrl': null, 'createdAt': t, 'updatedAt': t,
       });
     }
+  }
+
+  String _groupName(String cat, String sub) {
+    for (final c in _cats) {
+      if (c['slug'] != cat) continue;
+      for (final g in (c['groups'] as List).cast<Map<String, dynamic>>()) {
+        if (g['slug'] == sub) return g['name'] as String;
+      }
+    }
+    return '';
   }
 
   // ---------- köməkçilər ----------
@@ -64,11 +62,12 @@ class DemoBackend {
         .toList();
   }
 
-  String _catName(String slug) => _categories.firstWhere((c) => c['slug'] == slug, orElse: () => {'name': slug})['name']!;
+  String _catName(String slug) => _cats.firstWhere((c) => c['slug'] == slug, orElse: () => {'name': slug})['name'] as String;
 
   bool _matches(Map<String, dynamic> o, List<String> terms) {
     if (terms.isEmpty) return true;
-    final ws = words('${o['name']} ${o['service']} ${_catName(o['category'] as String)} ${o['area']} ${o['kind']}');
+    final ws = words('${o['name']} ${o['service']} ${_groupName(o['category'] as String, o['sub'] as String? ?? '')} '
+        '${_catName(o['category'] as String)} ${o['area']} ${o['kind']}');
     return terms.every((t) => ws.any((w) => w.startsWith(t)));
   }
 
@@ -99,11 +98,18 @@ class DemoBackend {
 
     if (m == 'GET' && path == '/meta') {
       return _json({
-        'city': 'İstanbul', 'currency': 'TRY', 'categories': _categories,
-        'kinds': ['Sabit', 'Səyyar', 'Fərdi', 'Evdən'], 'units': ['porsiya', 'ədəd', 'kq', 'litr', 'xidmət'],
+        'city': 'İstanbul', 'currency': 'TRY',
+        'categories': [for (final c in _cats) {'slug': c['slug'], 'name': c['name'], 'icon': c['icon']}],
+        'kinds': ['Sabit', 'Səyyar', 'Fərdi', 'Evdən'], 'units': _catalog['units'],
         'reportCategories': ['Yanlış məlumat', 'Qayda pozuntusu', 'Digər'],
         'limits': {'photoBytes': 1048576, 'passwordMin': 12},
+        'catalog': [for (final c in _cats) {'slug': c['slug'], 'groups': c['groups']}],
+        'catalogNote': _catalog['note'], 'areas': _catalog['areas'],
+        'auth': {'googleClientId': null, 'apple': false},
       });
+    }
+    if (m == 'POST' && (path == '/auth/google' || path == '/auth/apple')) {
+      return _err(503, 'Demo rejimində Google/Apple girişi işləmir: real server və Google Cloud açarları lazımdır.');
     }
     if (m == 'POST' && (path == '/auth/login' || path == '/auth/register')) {
       final name = (body['username'] as String? ?? '').toLowerCase();
@@ -130,13 +136,15 @@ class DemoBackend {
         final items = _offers.where((o) =>
             _public(o) &&
             (q['category'] == null || o['category'] == q['category']) &&
+            (q['sub'] == null || o['sub'] == q['sub']) &&
             (q['kind'] == null || o['kind'] == q['kind']) &&
             (max == null || (o['price'] as num) <= max) &&
             _matches(o, terms)).toList();
         items.sort((a, b) => q['sort'] == 'price'
             ? (a['price'] as num).compareTo(b['price'] as num)
             : (b['createdAt'] as String).compareTo(a['createdAt'] as String));
-        return _json({'items': items.map((o) => _view(o, me)).toList(), 'total': items.length});
+        final limit = int.tryParse(q['limit'] ?? '') ?? 100;
+        return _json({'items': items.take(limit).map((o) => _view(o, me)).toList(), 'total': items.length});
       }
       if (m == 'GET' && seg.length == 2 && seg[1] == 'mine') {
         if (me == null) return _err(401, 'Əvvəl hesabına daxil ol.');
@@ -146,7 +154,7 @@ class DemoBackend {
         if (me == null) return _err(401, 'Elan əlavə etmək üçün hesabına daxil ol.');
         final now = DateTime.now().toUtc().toIso8601String();
         final o = {
-          'id': 'o-${++_seq}', 'name': body['name'], 'category': body['category'], 'service': body['service'],
+          'id': 'o-${++_seq}', 'name': body['name'], 'category': body['category'], 'sub': body['sub'] ?? '', 'service': body['service'],
           'price': body['price'], 'currency': 'TRY', 'unit': body['unit'] ?? '', 'area': body['area'], 'city': 'İstanbul',
           'kind': body['kind'], 'hours': body['hours'] ?? '', 'notes': body['notes'] ?? '', 'lat': body['lat'], 'lon': body['lon'],
           'state': 'pending', 'isDemo': false, 'owner': me, 'photoUrl': body['photo'], 'createdAt': now, 'updatedAt': now,

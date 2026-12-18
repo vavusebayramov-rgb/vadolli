@@ -1,19 +1,39 @@
 import { Eye, EyeOff, ShieldCheck } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { loadGoogle } from '../lib/google';
 import { api, setToken } from '../lib/api';
 import type { User } from '../lib/types';
 import { Sheet } from './Sheet';
 
-interface Props { open: boolean; reason?: string; onClose: () => void; onAuth: (u: User) => void }
+interface Props { open: boolean; reason?: string; googleClientId?: string | null; onClose: () => void; onAuth: (u: User) => void }
 
-export function AuthSheet({ open, reason, onClose, onAuth }: Props) {
+export function AuthSheet({ open, reason, googleClientId, onClose, onAuth }: Props) {
   const [mode, setMode] = useState<'login' | 'register'>('login');
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [show, setShow] = useState(false);
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
+  const gRef = useRef<HTMLDivElement>(null);
   useEffect(() => { if (open) { setError(''); setPassword(''); } }, [open]);
+
+  useEffect(() => {
+    if (!open || !googleClientId) return;
+    let alive = true;
+    loadGoogle().then((g) => {
+      if (!alive || !gRef.current) return;
+      g.initialize({
+        client_id: googleClientId, ux_mode: 'popup',
+        callback: async ({ credential }) => {
+          setBusy(true); setError('');
+          try { const s = await api.google(credential); setToken(s.accessToken); onAuth(s.user); }
+          catch (err) { setError((err as Error).message); } finally { setBusy(false); }
+        },
+      });
+      g.renderButton(gRef.current, { theme: 'outline', size: 'large', shape: 'pill', text: 'continue_with', locale: 'az', width: 320 });
+    }).catch((e) => alive && setError(e.message));
+    return () => { alive = false; };
+  }, [open, googleClientId]); // eslint-disable-line
 
   const nameOk = /^[a-zA-Z0-9_]{3,24}$/.test(username);
   const passOk = password.length >= 12;
@@ -35,6 +55,10 @@ export function AuthSheet({ open, reason, onClose, onAuth }: Props) {
       footer={<button form="auth-form" className="btn btn-primary btn-lg" disabled={busy}>{mode === 'login' ? 'Daxil ol' : 'Hesab yarat'}</button>}>
       <form id="auth-form" onSubmit={submit} className="form-section" noValidate>
         {reason && <p className="notice">{reason}</p>}
+        {googleClientId && (<>
+          <div ref={gRef} className="gbtn" aria-label="Google ilə davam et" />
+          <div className="divider">və ya hesab adı ilə</div>
+        </>)}
         <div className="segmented" role="tablist" aria-label="Rejim">
           <button type="button" role="tab" aria-selected={mode === 'login'} aria-pressed={mode === 'login'} onClick={() => setMode('login')}>Daxil ol</button>
           <button type="button" role="tab" aria-selected={mode === 'register'} aria-pressed={mode === 'register'} onClick={() => setMode('register')}>Yeni hesab</button>
@@ -57,7 +81,9 @@ export function AuthSheet({ open, reason, onClose, onAuth }: Props) {
           <span className="hint">Ən azı 12 simvol. Başqa xidmətlərdəki şifrəni istifadə etmə.</span>
         </div>
         {error && <p className="notice error" role="alert">{error}</p>}
-        <p className="notice"><ShieldCheck aria-hidden /><span>Google və Apple ilə giriş növbəti mərhələdə əlavə olunacaq.</span></p>
+        <p className="notice"><ShieldCheck aria-hidden /><span>{googleClientId
+          ? 'Google ilə girişdə şifrən bizə gəlmir: yalnız Google-un təsdiqlədiyi hesab identifikatoru yoxlanır.'
+          : 'Google ilə giriş serverdə GOOGLE_CLIENT_IDS təyin olunanda görünəcək (README → Google ilə giriş).'}</span></p>
       </form>
     </Sheet>
   );

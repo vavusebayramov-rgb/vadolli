@@ -7,6 +7,7 @@ export interface OfferView {
   id: string;
   name: string;
   category: string;
+  sub: string;
   service: string;
   price: number;
   currency: string;
@@ -31,6 +32,7 @@ export function toView(o: Offer, viewerId: string | undefined, photoUrl: string 
     id: o.id,
     name: o.name,
     category: o.categorySlug,
+    sub: o.sub,
     service: o.service,
     price: o.price,
     currency: o.currency,
