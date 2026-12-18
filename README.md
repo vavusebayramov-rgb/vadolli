@@ -17,6 +17,14 @@ Yaxınlıqdakı məhsul və xidmətləri tapmaq, qiymətləri müqayisə etmək 
 <img src="docs/screenshots/flutter-explore.png" width="180" alt="Flutter tətbiqi">
 </p>
 
+## 📱 Telefonda sına (Android, demo)
+
+**[⬇️ Vadolli-1.0-demo.apk endir](https://github.com/vavusebayramov-rgb/vadolli/raw/main/releases/Vadolli-1.0-demo.apk)** — 19 MB, Android 7.0+ (64-bit)
+
+Demo rejimi: server lazım deyil, məlumat telefonda saxlanılır və tətbiq bağlananda sıfırlanır.
+Yeni hesab moderator kimi açılır. Quraşdırma: faylı aç → “Bu mənbəyə icazə ver” → **Quraşdır**
+(Play Protect xəbərdarlıq edərsə: **Yenə də quraşdır**).
+
 ## Funksiyalar
 
 - **Axtarış** Azərbaycan hərfləri ilə və onlarsız: `shalvar qisaltma` = `Şalvar qısaltma`, söz sırası vacib deyil
