@@ -21,7 +21,7 @@ Yaxınlıqdakı məhsul və xidmətləri tapmaq, qiymətləri müqayisə etmək 
 
 ## 📱 Telefonda sına (Android, demo)
 
-**[⬇️ Vadolli-1.2-demo.apk endir](https://github.com/vavusebayramov-rgb/vadolli/raw/main/releases/Vadolli-1.2-demo.apk)** — Android 7.0+ (64-bit)
+**[⬇️ Vadolli-1.2.1-demo.apk endir](https://github.com/vavusebayramov-rgb/vadolli/raw/main/releases/Vadolli-1.2.1-demo.apk)** — Android 7.0+ (64-bit)
 
 Demo rejimi: server lazım deyil, məlumat telefonda saxlanılır və tətbiq bağlananda sıfırlanır.
 Yeni hesab **admin** kimi açılır (elan, moderasiya, sorğu, admin paneli). **TEST** işarəli 323 obyekt
