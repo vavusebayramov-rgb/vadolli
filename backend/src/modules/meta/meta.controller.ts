@@ -21,7 +21,10 @@ export class MetaController {
     return {
       city: 'İstanbul',
       currency: CURRENCY,
-      categories: categories.map(({ slug, name, icon }) => ({ slug, name, icon })),
+      categories: categories.map(({ slug, name, icon }) => ({
+        slug, name, icon, i18n: CATALOG.categories.find((c) => c.slug === slug)?.i18n ?? null,
+      })),
+      languages: CATALOG.languages,
       kinds: KINDS,
       units: UNITS.filter(Boolean),
       reportCategories: REPORT_CATEGORIES,

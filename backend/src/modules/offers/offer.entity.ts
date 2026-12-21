@@ -61,6 +61,21 @@ export class Offer {
   @Column({ type: 'text', default: '' })
   notes: string;
 
+  @Column({ type: 'text', default: '' })
+  phone: string;
+
+  @Column({ type: 'text', default: '' })
+  whatsapp: string;
+
+  @Column({ type: 'text', default: '' })
+  website: string;
+
+  @Column({ name: 'rating_sum', type: 'int', default: 0 })
+  ratingSum: number;
+
+  @Column({ name: 'rating_count', type: 'int', default: 0 })
+  ratingCount: number;
+
   @Column({ type: 'double precision', nullable: true })
   lat: number | null;
 

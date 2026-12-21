@@ -2,7 +2,7 @@
 // Bu faylı dəyiş, sonra: node catalog/build-catalog.mjs
 // Yazır: backend/src/catalog/istanbul.json  və  mobile/assets/istanbul_catalog.json (eyni məzmun).
 // Qiymətlər TRY ilə, 2026 üçün TƏXMİNİ aralıqdır (turist bölgələri). Real satıcı və ya dəqiq tarif deyil.
-import { writeFileSync, mkdirSync } from 'node:fs';
+import { writeFileSync, mkdirSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -269,6 +269,32 @@ const CATEGORIES = [
   ]],
 ];
 
+// ---- tərcümələr (catalog/translations.tsv: az → en, tr, ru) ----
+const LANGS = ['en', 'tr', 'ru'];
+const T = new Map();
+for (const line of readFileSync(join(root, 'catalog', 'translations.tsv'), 'utf8').split('\n')) {
+  if (!line.trim() || line.startsWith('#')) continue;
+  const [az, ...rest] = line.split('\t');
+  if (rest.length !== 3) throw new Error(`tərcümə sətri natamamdır: ${az}`);
+  T.set(az, Object.fromEntries(LANGS.map((l, i) => [l, rest[i].trim()])));
+}
+const tr = (az) => {
+  const v = T.get(az);
+  if (!v) throw new Error(`tərcümə yoxdur: "${az}" → catalog/translations.tsv`);
+  return v;
+};
+
+// Nümunə (TEST) obyektlərin adı: "<bölgə> <türkcə vitrin adı>", İstanbulda olduğu kimi.
+const SHOP = {
+  doner: 'Dönercisi', kebab: 'Kebapçısı', kuce: 'Sokak Lezzetleri', pide: 'Pide Salonu', balik: 'Balık Evi',
+  ev: 'Esnaf Lokantası', seher: 'Kahvaltı Evi', azeri: 'Azerbaycan Mutfağı', vegan: 'Vegan Kafe', sirin: 'Tatlıcısı',
+  icki: 'Çay Bahçesi', hostel: 'Hostel', otel: 'Otel', menzil: 'Suites', transfer: 'Transfer', ictimai: 'Ulaşım Noktası',
+  icare: 'Kiralama', taksi: 'Taksi Durağı', bogaz: 'Boğaz Turları', seher_turu: 'Rehberli Turlar', gunluk: 'Turizm Acentesi',
+  foto: 'Foto Stüdyo', muzey: 'Bilet Gişesi', sou: 'Gösteri Salonu', hamam: 'Hamamı', spa: 'Spa', berber: 'Berberi',
+  gozellik: 'Güzellik Salonu', dis: 'Diş Kliniği', klinika: 'Klinik', aptek: 'Eczanesi', sim: 'İletişim', cihaz: 'Telefon Tamiri',
+  pul: 'Döviz', suvenir: 'Hediyelik', derzi: 'Terzisi', magaza: 'Butik', market: 'Market', xidmet: 'Turist Noktası', avto: 'Oto Servis',
+};
+
 // ---- deterministik nümunə elanları ----
 function hash(s) { let h = 2166136261; for (const c of s) { h ^= c.codePointAt(0); h = Math.imul(h, 16777619); } return h >>> 0; }
 function rnd(seed) { return (hash(seed) % 10000) / 10000; }
@@ -289,7 +315,7 @@ const categories = CATEGORIES.map(([slug, name, icon, groups], ci) => {
         const [alat, alon] = AREAS[area];
         const price = Math.min(max, Math.max(min, nice(min + (max - min) * (0.15 + 0.7 * rnd(key + 'p')))));
         samples.push({
-          name: `${area} ${grp.vendor}`,
+          name: `${area} ${SHOP[grp.slug] ?? grp.vendor}`,
           category: slug, sub: grp.slug, service: item, price, unit, area,
           kind: grp.kind ?? 'Sabit', hours: grp.hours ?? '',
           lat: +(alat + (rnd(key + 'a') - 0.5) * 0.008).toFixed(5),
@@ -299,8 +325,11 @@ const categories = CATEGORIES.map(([slug, name, icon, groups], ci) => {
     }
   }
   return {
-    slug, name, icon, sort: (ci + 1) * 10,
-    groups: groups.map((x) => ({ slug: x.slug, name: x.name, items: x.items.map(([n, unit, min, max]) => ({ name: n, unit, min, max })) })),
+    slug, name, i18n: tr(name), icon, sort: (ci + 1) * 10,
+    groups: groups.map((x) => ({
+      slug: x.slug, name: x.name, i18n: tr(x.name),
+      items: x.items.map(([n, unit, min, max]) => ({ name: n, i18n: tr(n), unit, min, max })),
+    })),
   };
 });
 
@@ -311,7 +340,8 @@ for (const c of categories) for (const gr of c.groups) for (const it of gr.items
 }
 
 const out = {
-  version: 1,
+  version: 2,
+  languages: ['az', ...LANGS],
   city: 'İstanbul',
   currency: 'TRY',
   note: 'Qiymətlər 2026 üçün turist bölgələrində təxmini aralıqdır; real satıcı və ya rəsmi tarif deyil.',

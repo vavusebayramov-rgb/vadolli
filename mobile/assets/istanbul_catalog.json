@@ -1,5 +1,11 @@
 {
- "version": 1,
+ "version": 2,
+ "languages": [
+  "az",
+  "en",
+  "tr",
+  "ru"
+ ],
  "city": "İstanbul",
  "currency": "TRY",
  "note": "Qiymətlər 2026 üçün turist bölgələrində təxmini aralıqdır; real satıcı və ya rəsmi tarif deyil.",
@@ -149,93 +155,173 @@
   {
    "slug": "yemek",
    "name": "Yemək",
+   "i18n": {
+    "en": "Food",
+    "tr": "Yemek",
+    "ru": "Еда"
+   },
    "icon": "restaurant",
    "sort": 10,
    "groups": [
     {
      "slug": "doner",
      "name": "Dönər",
+     "i18n": {
+      "en": "Döner",
+      "tr": "Döner",
+      "ru": "Донер"
+     },
      "items": [
       {
        "name": "Toyuq dönər dürüm (tavuk dürüm)",
+       "i18n": {
+        "en": "Chicken döner wrap",
+        "tr": "Tavuk dürüm",
+        "ru": "Донер с курицей в лаваше"
+       },
        "unit": "porsiya",
        "min": 200,
        "max": 350
       },
       {
        "name": "Ət dönər dürüm (et dürüm)",
+       "i18n": {
+        "en": "Beef döner wrap",
+        "tr": "Et dürüm",
+        "ru": "Донер с говядиной в лаваше"
+       },
        "unit": "porsiya",
        "min": 300,
        "max": 550
       },
       {
        "name": "Zurna dürüm (böyük)",
+       "i18n": {
+        "en": "Zurna wrap (large)",
+        "tr": "Zurna dürüm",
+        "ru": "Зурна-дюрюм (большой)"
+       },
        "unit": "porsiya",
        "min": 280,
        "max": 450
       },
       {
        "name": "Toyuq dönər çörəkarası (ekmek arası)",
+       "i18n": {
+        "en": "Chicken döner sandwich",
+        "tr": "Tavuk döner ekmek arası",
+        "ru": "Донер с курицей в хлебе"
+       },
        "unit": "porsiya",
        "min": 180,
        "max": 300
       },
       {
        "name": "Ət dönər yarım çörək (yarım ekmek)",
+       "i18n": {
+        "en": "Beef döner half-loaf",
+        "tr": "Yarım ekmek et döner",
+        "ru": "Донер с говядиной в полбуханки"
+       },
        "unit": "porsiya",
        "min": 300,
        "max": 500
       },
       {
        "name": "Pilav üstü toyuq dönər",
+       "i18n": {
+        "en": "Chicken döner over rice",
+        "tr": "Pilav üstü tavuk döner",
+        "ru": "Куриный донер на рисе"
+       },
        "unit": "porsiya",
        "min": 350,
        "max": 600
       },
       {
        "name": "Pilav üstü ət dönər",
+       "i18n": {
+        "en": "Beef döner over rice",
+        "tr": "Pilav üstü et döner",
+        "ru": "Донер из говядины на рисе"
+       },
        "unit": "porsiya",
        "min": 450,
        "max": 800
       },
       {
        "name": "Porsiya ət dönər (porsiyon)",
+       "i18n": {
+        "en": "Beef döner plate",
+        "tr": "Porsiyon et döner",
+        "ru": "Порция донера из говядины"
+       },
        "unit": "porsiya",
        "min": 450,
        "max": 800
       },
       {
        "name": "İskender kabab (ət dönərdən)",
+       "i18n": {
+        "en": "İskender kebab",
+        "tr": "İskender kebap",
+        "ru": "Искендер-кебаб"
+       },
        "unit": "porsiya",
        "min": 500,
        "max": 900
       },
       {
        "name": "Toyuq İskender",
+       "i18n": {
+        "en": "Chicken İskender",
+        "tr": "Tavuk İskender",
+        "ru": "Искендер с курицей"
+       },
        "unit": "porsiya",
        "min": 350,
        "max": 600
       },
       {
        "name": "Yaprak dönər",
+       "i18n": {
+        "en": "Yaprak (sliced-leaf) döner",
+        "tr": "Yaprak döner",
+        "ru": "Япрак-донер"
+       },
        "unit": "porsiya",
        "min": 450,
        "max": 850
       },
       {
        "name": "Cağ kabab (Erzurum dönəri, şiş)",
+       "i18n": {
+        "en": "Cağ kebab (Erzurum skewer döner)",
+        "tr": "Cağ kebap",
+        "ru": "Джаг-кебаб (эрзурумский)"
+       },
        "unit": "ədəd",
        "min": 150,
        "max": 300
       },
       {
        "name": "Dönər menyu (dürüm + kartof + ayran)",
+       "i18n": {
+        "en": "Döner menu (wrap + fries + ayran)",
+        "tr": "Döner menü (dürüm + patates + ayran)",
+        "ru": "Донер-меню (дюрюм + картофель + айран)"
+       },
        "unit": "porsiya",
        "min": 300,
        "max": 550
       },
       {
        "name": "Dönər kiloqramla (evə)",
+       "i18n": {
+        "en": "Döner by the kilo (takeaway)",
+        "tr": "Kilo döner (paket)",
+        "ru": "Донер на вес (с собой)"
+       },
        "unit": "kq",
        "min": 1800,
        "max": 3200
@@ -245,63 +331,118 @@
     {
      "slug": "kebab",
      "name": "Kabab və manqal",
+     "i18n": {
+      "en": "Kebab & grill",
+      "tr": "Kebap ve ızgara",
+      "ru": "Кебаб и гриль"
+     },
      "items": [
       {
        "name": "Adana kabab",
+       "i18n": {
+        "en": "Adana kebab",
+        "tr": "Adana kebap",
+        "ru": "Адана-кебаб"
+       },
        "unit": "porsiya",
        "min": 450,
        "max": 800
       },
       {
        "name": "Urfa kabab",
+       "i18n": {
+        "en": "Urfa kebab",
+        "tr": "Urfa kebap",
+        "ru": "Урфа-кебаб"
+       },
        "unit": "porsiya",
        "min": 450,
        "max": 800
       },
       {
        "name": "Beyti kabab",
+       "i18n": {
+        "en": "Beyti kebab",
+        "tr": "Beyti kebap",
+        "ru": "Бейти-кебаб"
+       },
        "unit": "porsiya",
        "min": 550,
        "max": 900
       },
       {
        "name": "Şiş kabab (kuzu şiş)",
+       "i18n": {
+        "en": "Lamb shish kebab",
+        "tr": "Kuzu şiş",
+        "ru": "Шиш-кебаб из баранины"
+       },
        "unit": "porsiya",
        "min": 500,
        "max": 900
       },
       {
        "name": "Toyuq şiş (tavuk şiş)",
+       "i18n": {
+        "en": "Chicken shish",
+        "tr": "Tavuk şiş",
+        "ru": "Куриный шиш"
+       },
        "unit": "porsiya",
        "min": 350,
        "max": 600
       },
       {
        "name": "Sultanahmet köftəsi",
+       "i18n": {
+        "en": "Sultanahmet meatballs",
+        "tr": "Sultanahmet köftesi",
+        "ru": "Тефтели Султанахмет"
+       },
        "unit": "porsiya",
        "min": 350,
        "max": 600
       },
       {
        "name": "Ali Nazik",
+       "i18n": {
+        "en": "Ali Nazik",
+        "tr": "Ali Nazik",
+        "ru": "Али Назик"
+       },
        "unit": "porsiya",
        "min": 550,
        "max": 900
       },
       {
        "name": "Testi kabab (küpdə)",
+       "i18n": {
+        "en": "Pottery kebab (testi)",
+        "tr": "Testi kebap",
+        "ru": "Тести-кебаб (в горшочке)"
+       },
        "unit": "porsiya",
        "min": 900,
        "max": 1800
       },
       {
        "name": "Kuzu tandır",
+       "i18n": {
+        "en": "Slow-roasted lamb (tandır)",
+        "tr": "Kuzu tandır",
+        "ru": "Ягнёнок тандыр"
+       },
        "unit": "porsiya",
        "min": 800,
        "max": 1500
       },
       {
        "name": "Qarışıq manqal (karışık ızgara, 2 nəfər)",
+       "i18n": {
+        "en": "Mixed grill (for 2)",
+        "tr": "Karışık ızgara (2 kişilik)",
+        "ru": "Ассорти на гриле (на двоих)"
+       },
        "unit": "porsiya",
        "min": 1200,
        "max": 2500
@@ -311,87 +452,162 @@
     {
      "slug": "kuce",
      "name": "Küçə yeməkləri",
+     "i18n": {
+      "en": "Street food",
+      "tr": "Sokak lezzetleri",
+      "ru": "Уличная еда"
+     },
      "items": [
       {
        "name": "Simit",
+       "i18n": {
+        "en": "Simit (sesame bagel)",
+        "tr": "Simit",
+        "ru": "Симит (бублик с кунжутом)"
+       },
        "unit": "ədəd",
        "min": 15,
        "max": 30
       },
       {
        "name": "Balıq çörək (balık ekmek)",
+       "i18n": {
+        "en": "Fish sandwich (balık ekmek)",
+        "tr": "Balık ekmek",
+        "ru": "Рыбный сэндвич (балык-экмек)"
+       },
        "unit": "porsiya",
        "min": 150,
        "max": 250
       },
       {
        "name": "Midye dolma (doldurulmuş midye)",
+       "i18n": {
+        "en": "Stuffed mussels",
+        "tr": "Midye dolma",
+        "ru": "Фаршированные мидии"
+       },
        "unit": "ədəd",
        "min": 15,
        "max": 25
       },
       {
        "name": "Kokoreç (yarım çörək)",
+       "i18n": {
+        "en": "Kokoreç (half loaf)",
+        "tr": "Yarım ekmek kokoreç",
+        "ru": "Кокореч (полбуханки)"
+       },
        "unit": "porsiya",
        "min": 200,
        "max": 350
       },
       {
        "name": "Kumpir",
+       "i18n": {
+        "en": "Kumpir (loaded baked potato)",
+        "tr": "Kumpir",
+        "ru": "Кумпир (печёный картофель)"
+       },
        "unit": "porsiya",
        "min": 250,
        "max": 400
       },
       {
        "name": "Qovrulmuş şabalıd (kestane, 100 q)",
+       "i18n": {
+        "en": "Roasted chestnuts (100 g)",
+        "tr": "Kestane kebap (100 g)",
+        "ru": "Жареные каштаны (100 г)"
+       },
        "unit": "porsiya",
        "min": 100,
        "max": 200
       },
       {
        "name": "Qarğıdalı (mısır)",
+       "i18n": {
+        "en": "Corn on the cob",
+        "tr": "Mısır",
+        "ru": "Кукуруза"
+       },
        "unit": "ədəd",
        "min": 50,
        "max": 100
       },
       {
        "name": "Islak hamburger",
+       "i18n": {
+        "en": "Wet burger (ıslak)",
+        "tr": "Islak hamburger",
+        "ru": "Мокрый бургер (ыслак)"
+       },
        "unit": "ədəd",
        "min": 80,
        "max": 150
       },
       {
        "name": "Tantuni",
+       "i18n": {
+        "en": "Tantuni wrap",
+        "tr": "Tantuni",
+        "ru": "Тантуни"
+       },
        "unit": "porsiya",
        "min": 200,
        "max": 350
       },
       {
        "name": "Çiğ köftə dürüm",
+       "i18n": {
+        "en": "Çiğ köfte wrap",
+        "tr": "Çiğ köfte dürüm",
+        "ru": "Чиг-кёфте в лаваше"
+       },
        "unit": "porsiya",
        "min": 100,
        "max": 200
       },
       {
        "name": "Börək (su böreği, porsiya)",
+       "i18n": {
+        "en": "Börek (portion)",
+        "tr": "Su böreği (porsiyon)",
+        "ru": "Бёрек (порция)"
+       },
        "unit": "porsiya",
        "min": 100,
        "max": 200
       },
       {
        "name": "Poğaça",
+       "i18n": {
+        "en": "Poğaça (savory bun)",
+        "tr": "Poğaça",
+        "ru": "Погача (булочка)"
+       },
        "unit": "ədəd",
        "min": 20,
        "max": 40
       },
       {
        "name": "Balıq dürüm",
+       "i18n": {
+        "en": "Fish wrap",
+        "tr": "Balık dürüm",
+        "ru": "Рыбный дюрюм"
+       },
        "unit": "porsiya",
        "min": 200,
        "max": 350
       },
       {
        "name": "Kumru sendviç",
+       "i18n": {
+        "en": "Kumru sandwich",
+        "tr": "Kumru",
+        "ru": "Сэндвич кумру"
+       },
        "unit": "porsiya",
        "min": 150,
        "max": 250
@@ -401,39 +617,74 @@
     {
      "slug": "pide",
      "name": "Pide və lahmacun",
+     "i18n": {
+      "en": "Pide & lahmacun",
+      "tr": "Pide ve lahmacun",
+      "ru": "Пиде и лахмаджун"
+     },
      "items": [
       {
        "name": "Lahmacun",
+       "i18n": {
+        "en": "Lahmacun",
+        "tr": "Lahmacun",
+        "ru": "Лахмаджун"
+       },
        "unit": "ədəd",
        "min": 80,
        "max": 150
       },
       {
        "name": "Qiyməli pide (kıymalı)",
+       "i18n": {
+        "en": "Minced-meat pide",
+        "tr": "Kıymalı pide",
+        "ru": "Пиде с фаршем"
+       },
        "unit": "porsiya",
        "min": 250,
        "max": 450
       },
       {
        "name": "Pendirli pide (kaşarlı)",
+       "i18n": {
+        "en": "Cheese pide",
+        "tr": "Kaşarlı pide",
+        "ru": "Пиде с сыром"
+       },
        "unit": "porsiya",
        "min": 250,
        "max": 400
       },
       {
        "name": "Qarışıq pide (karışık)",
+       "i18n": {
+        "en": "Mixed pide",
+        "tr": "Karışık pide",
+        "ru": "Пиде ассорти"
+       },
        "unit": "porsiya",
        "min": 300,
        "max": 500
       },
       {
        "name": "Kuşbaşılı pide",
+       "i18n": {
+        "en": "Diced-meat pide",
+        "tr": "Kuşbaşılı pide",
+        "ru": "Пиде с кусочками мяса"
+       },
        "unit": "porsiya",
        "min": 350,
        "max": 600
       },
       {
        "name": "Gözləmə (gözleme)",
+       "i18n": {
+        "en": "Gözleme",
+        "tr": "Gözleme",
+        "ru": "Гёзлеме"
+       },
        "unit": "porsiya",
        "min": 150,
        "max": 300
@@ -443,39 +694,74 @@
     {
      "slug": "balik",
      "name": "Balıq və dəniz məhsulları",
+     "i18n": {
+      "en": "Fish & seafood",
+      "tr": "Balık ve deniz ürünleri",
+      "ru": "Рыба и морепродукты"
+     },
      "items": [
       {
        "name": "Levrək / çipura (porsiya)",
+       "i18n": {
+        "en": "Sea bass / sea bream",
+        "tr": "Levrek / çipura",
+        "ru": "Сибас / дорадо"
+       },
        "unit": "porsiya",
        "min": 600,
        "max": 1200
       },
       {
        "name": "Hamsi tava",
+       "i18n": {
+        "en": "Fried anchovies",
+        "tr": "Hamsi tava",
+        "ru": "Жареная хамса"
+       },
        "unit": "porsiya",
        "min": 300,
        "max": 600
       },
       {
        "name": "Kalamar tava",
+       "i18n": {
+        "en": "Fried calamari",
+        "tr": "Kalamar tava",
+        "ru": "Жареные кальмары"
+       },
        "unit": "porsiya",
        "min": 500,
        "max": 900
       },
       {
        "name": "Midye tava",
+       "i18n": {
+        "en": "Fried mussels",
+        "tr": "Midye tava",
+        "ru": "Жареные мидии"
+       },
        "unit": "porsiya",
        "min": 250,
        "max": 450
       },
       {
        "name": "Karides güveç",
+       "i18n": {
+        "en": "Shrimp casserole",
+        "tr": "Karides güveç",
+        "ru": "Креветки в горшочке"
+       },
        "unit": "porsiya",
        "min": 500,
        "max": 900
       },
       {
        "name": "Balıq şorbası",
+       "i18n": {
+        "en": "Fish soup",
+        "tr": "Balık çorbası",
+        "ru": "Рыбный суп"
+       },
        "unit": "porsiya",
        "min": 200,
        "max": 350
@@ -485,51 +771,96 @@
     {
      "slug": "ev",
      "name": "Ev yeməkləri (esnaf lokantası)",
+     "i18n": {
+      "en": "Home-style food (esnaf lokantası)",
+      "tr": "Esnaf lokantası",
+      "ru": "Домашняя еда (локанта)"
+     },
      "items": [
       {
        "name": "Mərcimək şorbası",
+       "i18n": {
+        "en": "Lentil soup",
+        "tr": "Mercimek çorbası",
+        "ru": "Чечевичный суп"
+       },
        "unit": "porsiya",
        "min": 100,
        "max": 200
       },
       {
        "name": "İşkembe şorbası",
+       "i18n": {
+        "en": "Tripe soup",
+        "tr": "İşkembe çorbası",
+        "ru": "Суп из рубца"
+       },
        "unit": "porsiya",
        "min": 150,
        "max": 300
       },
       {
        "name": "Quru lobya + plov (kuru fasulye pilav)",
+       "i18n": {
+        "en": "White beans with rice",
+        "tr": "Kuru fasulye pilav",
+        "ru": "Фасоль с рисом"
+       },
        "unit": "porsiya",
        "min": 250,
        "max": 400
       },
       {
        "name": "Karnıyarık",
+       "i18n": {
+        "en": "Karnıyarık (stuffed eggplant)",
+        "tr": "Karnıyarık",
+        "ru": "Карныярык (фаршированный баклажан)"
+       },
        "unit": "porsiya",
        "min": 250,
        "max": 450
       },
       {
        "name": "Mantı",
+       "i18n": {
+        "en": "Turkish dumplings (mantı)",
+        "tr": "Mantı",
+        "ru": "Манты"
+       },
        "unit": "porsiya",
        "min": 300,
        "max": 550
       },
       {
        "name": "Etli noxud (etli nohut)",
+       "i18n": {
+        "en": "Chickpeas with meat",
+        "tr": "Etli nohut",
+        "ru": "Нут с мясом"
+       },
        "unit": "porsiya",
        "min": 250,
        "max": 400
       },
       {
        "name": "Hünkar bəyəndi",
+       "i18n": {
+        "en": "Hünkar beğendi",
+        "tr": "Hünkar beğendi",
+        "ru": "Хюнкяр бегенди"
+       },
        "unit": "porsiya",
        "min": 450,
        "max": 800
       },
       {
        "name": "Dolma / sarma (zeytinyağlı)",
+       "i18n": {
+        "en": "Stuffed vine leaves (olive oil)",
+        "tr": "Zeytinyağlı sarma",
+        "ru": "Долма (на оливковом масле)"
+       },
        "unit": "porsiya",
        "min": 200,
        "max": 400
@@ -539,33 +870,63 @@
     {
      "slug": "seher",
      "name": "Səhər yeməyi (kahvaltı)",
+     "i18n": {
+      "en": "Breakfast (kahvaltı)",
+      "tr": "Kahvaltı",
+      "ru": "Завтрак (кахвалты)"
+     },
      "items": [
       {
        "name": "Serpme kahvaltı (1 nəfər)",
+       "i18n": {
+        "en": "Turkish spread breakfast (per person)",
+        "tr": "Serpme kahvaltı (kişi başı)",
+        "ru": "Турецкий завтрак (на человека)"
+       },
        "unit": "nəfər",
        "min": 600,
        "max": 1500
       },
       {
        "name": "Menemen",
+       "i18n": {
+        "en": "Menemen (Turkish scrambled eggs)",
+        "tr": "Menemen",
+        "ru": "Менемен (яичница с томатами)"
+       },
        "unit": "porsiya",
        "min": 200,
        "max": 350
       },
       {
        "name": "Simit + çay",
+       "i18n": {
+        "en": "Simit + tea",
+        "tr": "Simit + çay",
+        "ru": "Симит + чай"
+       },
        "unit": "porsiya",
        "min": 50,
        "max": 90
       },
       {
        "name": "Sucuklu yumurta",
+       "i18n": {
+        "en": "Eggs with sucuk",
+        "tr": "Sucuklu yumurta",
+        "ru": "Яичница с суджуком"
+       },
        "unit": "porsiya",
        "min": 250,
        "max": 400
       },
       {
        "name": "Kaymak + bal",
+       "i18n": {
+        "en": "Clotted cream + honey",
+        "tr": "Bal kaymak",
+        "ru": "Каймак с мёдом"
+       },
        "unit": "porsiya",
        "min": 250,
        "max": 450
@@ -575,33 +936,63 @@
     {
      "slug": "azeri",
      "name": "Azərbaycan mətbəxi",
+     "i18n": {
+      "en": "Azerbaijani cuisine",
+      "tr": "Azerbaycan mutfağı",
+      "ru": "Азербайджанская кухня"
+     },
      "items": [
       {
        "name": "Qutab",
+       "i18n": {
+        "en": "Qutab (filled flatbread)",
+        "tr": "Kutab",
+        "ru": "Кутабы"
+       },
        "unit": "ədəd",
        "min": 45,
        "max": 90
       },
       {
        "name": "Plov (şah plov)",
+       "i18n": {
+        "en": "Shah pilaf",
+        "tr": "Şah pilavı",
+        "ru": "Шах-плов"
+       },
        "unit": "porsiya",
        "min": 400,
        "max": 800
       },
       {
        "name": "Düşbərə",
+       "i18n": {
+        "en": "Dushbara (dumpling soup)",
+        "tr": "Düşbere",
+        "ru": "Дюшбара"
+       },
        "unit": "porsiya",
        "min": 300,
        "max": 500
       },
       {
        "name": "Dolma (yarpaq)",
+       "i18n": {
+        "en": "Vine-leaf dolma",
+        "tr": "Yaprak dolma",
+        "ru": "Долма в листьях"
+       },
        "unit": "porsiya",
        "min": 350,
        "max": 600
       },
       {
        "name": "Lülə kabab",
+       "i18n": {
+        "en": "Lula kebab",
+        "tr": "Lüle kebap",
+        "ru": "Люля-кебаб"
+       },
        "unit": "porsiya",
        "min": 400,
        "max": 700
@@ -611,27 +1002,52 @@
     {
      "slug": "vegan",
      "name": "Vegetarian və vegan",
+     "i18n": {
+      "en": "Vegetarian & vegan",
+      "tr": "Vejetaryen ve vegan",
+      "ru": "Вегетарианское и веганское"
+     },
      "items": [
       {
        "name": "Falafel dürüm",
+       "i18n": {
+        "en": "Falafel wrap",
+        "tr": "Falafel dürüm",
+        "ru": "Фалафель в лаваше"
+       },
        "unit": "porsiya",
        "min": 200,
        "max": 350
       },
       {
        "name": "Vegan gündəlik menyu",
+       "i18n": {
+        "en": "Vegan daily menu",
+        "tr": "Vegan günün menüsü",
+        "ru": "Веганское меню дня"
+       },
        "unit": "porsiya",
        "min": 400,
        "max": 700
       },
       {
        "name": "Mercimek köftəsi",
+       "i18n": {
+        "en": "Lentil patties",
+        "tr": "Mercimek köftesi",
+        "ru": "Чечевичные котлетки"
+       },
        "unit": "porsiya",
        "min": 150,
        "max": 300
       },
       {
        "name": "Zeytinyağlı yeməklər boşqabı",
+       "i18n": {
+        "en": "Olive-oil dishes plate",
+        "tr": "Zeytinyağlı tabağı",
+        "ru": "Ассорти блюд на оливковом масле"
+       },
        "unit": "porsiya",
        "min": 300,
        "max": 550
@@ -643,63 +1059,118 @@
   {
    "slug": "sirniyyat",
    "name": "Şirniyyat və içki",
+   "i18n": {
+    "en": "Desserts & drinks",
+    "tr": "Tatlı ve içecek",
+    "ru": "Сладости и напитки"
+   },
    "icon": "cafe",
    "sort": 20,
    "groups": [
     {
      "slug": "sirin",
      "name": "Şirniyyat",
+     "i18n": {
+      "en": "Desserts",
+      "tr": "Tatlılar",
+      "ru": "Сладости"
+     },
      "items": [
       {
        "name": "Fıstıqlı paxlava (porsiya)",
+       "i18n": {
+        "en": "Pistachio baklava (portion)",
+        "tr": "Fıstıklı baklava (porsiyon)",
+        "ru": "Пахлава с фисташкой (порция)"
+       },
        "unit": "porsiya",
        "min": 250,
        "max": 500
       },
       {
        "name": "Paxlava kiloqramla",
+       "i18n": {
+        "en": "Baklava by the kilo",
+        "tr": "Kilo baklava",
+        "ru": "Пахлава на вес"
+       },
        "unit": "kq",
        "min": 1200,
        "max": 2500
       },
       {
        "name": "Künefe",
+       "i18n": {
+        "en": "Künefe",
+        "tr": "Künefe",
+        "ru": "Кюнефе"
+       },
        "unit": "porsiya",
        "min": 250,
        "max": 450
       },
       {
        "name": "Maraş dondurması",
+       "i18n": {
+        "en": "Maraş ice cream",
+        "tr": "Maraş dondurması",
+        "ru": "Мороженое мараш"
+       },
        "unit": "porsiya",
        "min": 100,
        "max": 250
       },
       {
        "name": "Sütlaç",
+       "i18n": {
+        "en": "Rice pudding",
+        "tr": "Sütlaç",
+        "ru": "Рисовый пудинг"
+       },
        "unit": "porsiya",
        "min": 120,
        "max": 250
       },
       {
        "name": "Kazandibi",
+       "i18n": {
+        "en": "Kazandibi (caramelized pudding)",
+        "tr": "Kazandibi",
+        "ru": "Казандиби"
+       },
        "unit": "porsiya",
        "min": 120,
        "max": 250
       },
       {
        "name": "Lokma",
+       "i18n": {
+        "en": "Lokma (sweet fritters)",
+        "tr": "Lokma",
+        "ru": "Локма"
+       },
        "unit": "porsiya",
        "min": 100,
        "max": 200
       },
       {
        "name": "Lokum (porsiya)",
+       "i18n": {
+        "en": "Turkish delight (portion)",
+        "tr": "Lokum (porsiyon)",
+        "ru": "Лукум (порция)"
+       },
        "unit": "porsiya",
        "min": 100,
        "max": 250
       },
       {
        "name": "Trileçe",
+       "i18n": {
+        "en": "Trileçe (three-milk cake)",
+        "tr": "Trileçe",
+        "ru": "Трилече"
+       },
        "unit": "porsiya",
        "min": 150,
        "max": 280
@@ -709,57 +1180,107 @@
     {
      "slug": "icki",
      "name": "Çay, qəhvə və içkilər",
+     "i18n": {
+      "en": "Tea, coffee & drinks",
+      "tr": "Çay, kahve ve içecekler",
+      "ru": "Чай, кофе и напитки"
+     },
      "items": [
       {
        "name": "Türk çayı (stəkan)",
+       "i18n": {
+        "en": "Turkish tea (glass)",
+        "tr": "Çay (bardak)",
+        "ru": "Турецкий чай (стакан)"
+       },
        "unit": "ədəd",
        "min": 25,
        "max": 60
       },
       {
        "name": "Türk qəhvəsi",
+       "i18n": {
+        "en": "Turkish coffee",
+        "tr": "Türk kahvesi",
+        "ru": "Турецкий кофе"
+       },
        "unit": "ədəd",
        "min": 100,
        "max": 250
       },
       {
        "name": "Salep",
+       "i18n": {
+        "en": "Salep",
+        "tr": "Salep",
+        "ru": "Салеп"
+       },
        "unit": "ədəd",
        "min": 100,
        "max": 200
       },
       {
        "name": "Boza",
+       "i18n": {
+        "en": "Boza",
+        "tr": "Boza",
+        "ru": "Боза"
+       },
        "unit": "ədəd",
        "min": 80,
        "max": 150
       },
       {
        "name": "Ayran",
+       "i18n": {
+        "en": "Ayran",
+        "tr": "Ayran",
+        "ru": "Айран"
+       },
        "unit": "ədəd",
        "min": 40,
        "max": 80
       },
       {
        "name": "Təzə nar suyu",
+       "i18n": {
+        "en": "Fresh pomegranate juice",
+        "tr": "Taze nar suyu",
+        "ru": "Свежий гранатовый сок"
+       },
        "unit": "ədəd",
        "min": 100,
        "max": 200
       },
       {
        "name": "Təzə portağal suyu",
+       "i18n": {
+        "en": "Fresh orange juice",
+        "tr": "Taze portakal suyu",
+        "ru": "Свежий апельсиновый сок"
+       },
        "unit": "ədəd",
        "min": 80,
        "max": 150
       },
       {
        "name": "Şalgam",
+       "i18n": {
+        "en": "Şalgam (turnip juice)",
+        "tr": "Şalgam",
+        "ru": "Шалгам"
+       },
        "unit": "ədəd",
        "min": 40,
        "max": 80
       },
       {
        "name": "Nargilə (qəlyan)",
+       "i18n": {
+        "en": "Hookah (nargile)",
+        "tr": "Nargile",
+        "ru": "Кальян"
+       },
        "unit": "xidmət",
        "min": 400,
        "max": 900
@@ -771,21 +1292,41 @@
   {
    "slug": "qalma",
    "name": "Qalacaq yer",
+   "i18n": {
+    "en": "Accommodation",
+    "tr": "Konaklama",
+    "ru": "Жильё"
+   },
    "icon": "hotel",
    "sort": 30,
    "groups": [
     {
      "slug": "hostel",
      "name": "Hostel",
+     "i18n": {
+      "en": "Hostel",
+      "tr": "Hostel",
+      "ru": "Хостел"
+     },
      "items": [
       {
        "name": "Hostel yataq yeri (ümumi otaq)",
+       "i18n": {
+        "en": "Hostel bed (dorm)",
+        "tr": "Hostel yatak (ortak oda)",
+        "ru": "Койка в хостеле (общий номер)"
+       },
        "unit": "gecə",
        "min": 600,
        "max": 1500
       },
       {
        "name": "Hostel özəl otaq",
+       "i18n": {
+        "en": "Hostel private room",
+        "tr": "Hostel özel oda",
+        "ru": "Отдельный номер в хостеле"
+       },
        "unit": "gecə",
        "min": 1500,
        "max": 3000
@@ -795,27 +1336,52 @@
     {
      "slug": "otel",
      "name": "Otel",
+     "i18n": {
+      "en": "Hotel",
+      "tr": "Otel",
+      "ru": "Отель"
+     },
      "items": [
       {
        "name": "2–3 ulduzlu otel (2 nəfərlik otaq)",
+       "i18n": {
+        "en": "2–3 star hotel (double room)",
+        "tr": "2–3 yıldızlı otel (çift kişilik)",
+        "ru": "Отель 2–3★ (двухместный)"
+       },
        "unit": "gecə",
        "min": 2000,
        "max": 4500
       },
       {
        "name": "4 ulduzlu otel",
+       "i18n": {
+        "en": "4-star hotel",
+        "tr": "4 yıldızlı otel",
+        "ru": "Отель 4★"
+       },
        "unit": "gecə",
        "min": 4000,
        "max": 9000
       },
       {
        "name": "5 ulduzlu otel",
+       "i18n": {
+        "en": "5-star hotel",
+        "tr": "5 yıldızlı otel",
+        "ru": "Отель 5★"
+       },
        "unit": "gecə",
        "min": 9000,
        "max": 25000
       },
       {
        "name": "Butik otel",
+       "i18n": {
+        "en": "Boutique hotel",
+        "tr": "Butik otel",
+        "ru": "Бутик-отель"
+       },
        "unit": "gecə",
        "min": 3500,
        "max": 9000
@@ -825,27 +1391,52 @@
     {
      "slug": "menzil",
      "name": "Mənzil və apart",
+     "i18n": {
+      "en": "Apartments",
+      "tr": "Daire ve apart",
+      "ru": "Квартиры и апартаменты"
+     },
      "items": [
       {
        "name": "Günlük apart mənzil (1+1)",
+       "i18n": {
+        "en": "Daily apartment (1 bedroom)",
+        "tr": "Günlük kiralık daire (1+1)",
+        "ru": "Посуточная квартира (1+1)"
+       },
        "unit": "gecə",
        "min": 2500,
        "max": 6000
       },
       {
        "name": "Günlük apart mənzil (2+1, ailə)",
+       "i18n": {
+        "en": "Daily apartment (2 bedrooms, family)",
+        "tr": "Günlük kiralık daire (2+1, aile)",
+        "ru": "Посуточная квартира (2+1, семейная)"
+       },
        "unit": "gecə",
        "min": 4000,
        "max": 9000
       },
       {
        "name": "Aylıq mənzil kirayəsi (1+1)",
+       "i18n": {
+        "en": "Monthly apartment rent (1 bedroom)",
+        "tr": "Aylık kiralık daire (1+1)",
+        "ru": "Аренда квартиры на месяц (1+1)"
+       },
        "unit": "ay",
        "min": 25000,
        "max": 60000
       },
       {
        "name": "Otaq kirayəsi (paylaşımlı mənzil)",
+       "i18n": {
+        "en": "Room in a shared flat",
+        "tr": "Ev arkadaşı odası",
+        "ru": "Комната в общей квартире"
+       },
        "unit": "ay",
        "min": 12000,
        "max": 25000
@@ -857,33 +1448,63 @@
   {
    "slug": "neqliyyat",
    "name": "Nəqliyyat",
+   "i18n": {
+    "en": "Transport",
+    "tr": "Ulaşım",
+    "ru": "Транспорт"
+   },
    "icon": "directions_bus",
    "sort": 40,
    "groups": [
     {
      "slug": "transfer",
      "name": "Hava limanı transferi",
+     "i18n": {
+      "en": "Airport transfer",
+      "tr": "Havalimanı transferi",
+      "ru": "Трансфер из аэропорта"
+     },
      "items": [
       {
        "name": "Özəl transfer (hava limanı → mərkəz)",
+       "i18n": {
+        "en": "Private transfer (airport → center)",
+        "tr": "Özel transfer (havalimanı → merkez)",
+        "ru": "Индивидуальный трансфер (аэропорт → центр)"
+       },
        "unit": "xidmət",
        "min": 1500,
        "max": 3000
       },
       {
        "name": "VIP minivan transfer (7 nəfər)",
+       "i18n": {
+        "en": "VIP minivan transfer (7 seats)",
+        "tr": "VIP minivan transfer (7 kişi)",
+        "ru": "VIP-минивэн (7 мест)"
+       },
        "unit": "xidmət",
        "min": 2500,
        "max": 4500
       },
       {
        "name": "Hava limanı avtobusu (Havaist/Havabus)",
+       "i18n": {
+        "en": "Airport bus (Havaist/Havabus)",
+        "tr": "Havaist / Havabus",
+        "ru": "Автобус в аэропорт (Havaist/Havabus)"
+       },
        "unit": "bilet",
        "min": 150,
        "max": 300
       },
       {
        "name": "Taksi (hava limanı → Sultanahmet)",
+       "i18n": {
+        "en": "Taxi (airport → Sultanahmet)",
+        "tr": "Taksi (havalimanı → Sultanahmet)",
+        "ru": "Такси (аэропорт → Султанахмет)"
+       },
        "unit": "xidmət",
        "min": 1800,
        "max": 2800
@@ -893,33 +1514,63 @@
     {
      "slug": "ictimai",
      "name": "İctimai nəqliyyat",
+     "i18n": {
+      "en": "Public transport",
+      "tr": "Toplu taşıma",
+      "ru": "Общественный транспорт"
+     },
      "items": [
       {
        "name": "İstanbulkart (kart)",
+       "i18n": {
+        "en": "İstanbulkart (travel card)",
+        "tr": "İstanbulkart",
+        "ru": "Истанбулкарт (транспортная карта)"
+       },
        "unit": "ədəd",
        "min": 165,
        "max": 250
       },
       {
        "name": "Metro / tramvay / avtobus gedişi",
+       "i18n": {
+        "en": "Metro / tram / bus ride",
+        "tr": "Metro / tramvay / otobüs bini",
+        "ru": "Поездка на метро / трамвае / автобусе"
+       },
        "unit": "bilet",
        "min": 40,
        "max": 60
       },
       {
        "name": "Bərə (vapur) gedişi",
+       "i18n": {
+        "en": "Ferry ride (vapur)",
+        "tr": "Vapur bini",
+        "ru": "Поездка на пароме"
+       },
        "unit": "bilet",
        "min": 40,
        "max": 60
       },
       {
        "name": "Füniküler / teleferik",
+       "i18n": {
+        "en": "Funicular / cable car",
+        "tr": "Füniküler / teleferik",
+        "ru": "Фуникулёр / канатная дорога"
+       },
        "unit": "bilet",
        "min": 40,
        "max": 60
       },
       {
        "name": "Marmaray gedişi",
+       "i18n": {
+        "en": "Marmaray ride",
+        "tr": "Marmaray bini",
+        "ru": "Поездка на Мармарае"
+       },
        "unit": "bilet",
        "min": 40,
        "max": 70
@@ -929,33 +1580,63 @@
     {
      "slug": "icare",
      "name": "İcarə",
+     "i18n": {
+      "en": "Rentals",
+      "tr": "Kiralama",
+      "ru": "Аренда"
+     },
      "items": [
       {
        "name": "Avtomobil icarəsi (ekonom)",
+       "i18n": {
+        "en": "Car rental (economy)",
+        "tr": "Araç kiralama (ekonomik)",
+        "ru": "Аренда авто (эконом)"
+       },
        "unit": "gün",
        "min": 1500,
        "max": 3500
       },
       {
        "name": "Avtomobil icarəsi (SUV)",
+       "i18n": {
+        "en": "Car rental (SUV)",
+        "tr": "Araç kiralama (SUV)",
+        "ru": "Аренда авто (SUV)"
+       },
        "unit": "gün",
        "min": 3500,
        "max": 7000
       },
       {
        "name": "Sürücülü avtomobil (VIP, gün)",
+       "i18n": {
+        "en": "Car with driver (VIP, day)",
+        "tr": "Şoförlü araç (VIP, gün)",
+        "ru": "Авто с водителем (VIP, день)"
+       },
        "unit": "gün",
        "min": 8000,
        "max": 15000
       },
       {
        "name": "Elektrik skuter",
+       "i18n": {
+        "en": "E-scooter",
+        "tr": "Elektrikli scooter",
+        "ru": "Электросамокат"
+       },
        "unit": "saat",
        "min": 300,
        "max": 600
       },
       {
        "name": "Velosiped icarəsi",
+       "i18n": {
+        "en": "Bike rental",
+        "tr": "Bisiklet kiralama",
+        "ru": "Прокат велосипеда"
+       },
        "unit": "saat",
        "min": 150,
        "max": 300
@@ -965,15 +1646,30 @@
     {
      "slug": "taksi",
      "name": "Taksi",
+     "i18n": {
+      "en": "Taxi",
+      "tr": "Taksi",
+      "ru": "Такси"
+     },
      "items": [
       {
        "name": "Taksi (şəhər daxili, km)",
+       "i18n": {
+        "en": "Taxi (city, per km)",
+        "tr": "Taksi (şehir içi, km)",
+        "ru": "Такси (по городу, за км)"
+       },
        "unit": "km",
        "min": 40,
        "max": 60
       },
       {
        "name": "Taksi (qısa gediş, mərkəz)",
+       "i18n": {
+        "en": "Taxi (short ride, center)",
+        "tr": "Taksi (kısa mesafe, merkez)",
+        "ru": "Такси (короткая поездка, центр)"
+       },
        "unit": "xidmət",
        "min": 250,
        "max": 500
@@ -985,33 +1681,63 @@
   {
    "slug": "tur",
    "name": "Turlar və gəzinti",
+   "i18n": {
+    "en": "Tours & sightseeing",
+    "tr": "Turlar ve gezi",
+    "ru": "Экскурсии и прогулки"
+   },
    "icon": "tour",
    "sort": 50,
    "groups": [
     {
      "slug": "bogaz",
      "name": "Boğaz turları",
+     "i18n": {
+      "en": "Bosphorus tours",
+      "tr": "Boğaz turları",
+      "ru": "Прогулки по Босфору"
+     },
      "items": [
       {
        "name": "Boğaz turu (ictimai gəmi, 1,5 saat)",
+       "i18n": {
+        "en": "Bosphorus cruise (public boat, 1.5 h)",
+        "tr": "Boğaz turu (Şehir Hatları, 1,5 saat)",
+        "ru": "Круиз по Босфору (городской паром, 1,5 ч)"
+       },
        "unit": "bilet",
        "min": 250,
        "max": 500
       },
       {
        "name": "Gün batımı Boğaz turu",
+       "i18n": {
+        "en": "Sunset Bosphorus cruise",
+        "tr": "Gün batımı Boğaz turu",
+        "ru": "Круиз по Босфору на закате"
+       },
        "unit": "nəfər",
        "min": 900,
        "max": 1800
       },
       {
        "name": "Şam yeməyi və şou ilə Boğaz turu",
+       "i18n": {
+        "en": "Bosphorus dinner cruise with show",
+        "tr": "Yemekli ve şovlu Boğaz turu",
+        "ru": "Круиз по Босфору с ужином и шоу"
+       },
        "unit": "nəfər",
        "min": 1500,
        "max": 3500
       },
       {
        "name": "Özəl yaxta (2 saat)",
+       "i18n": {
+        "en": "Private yacht (2 h)",
+        "tr": "Özel yat (2 saat)",
+        "ru": "Частная яхта (2 ч)"
+       },
        "unit": "xidmət",
        "min": 10000,
        "max": 30000
@@ -1021,33 +1747,63 @@
     {
      "slug": "seher_turu",
      "name": "Şəhər və gid turları",
+     "i18n": {
+      "en": "City & guided tours",
+      "tr": "Şehir ve rehberli turlar",
+      "ru": "Городские экскурсии с гидом"
+     },
      "items": [
       {
        "name": "Tarixi yarımada piyada turu (gid ilə)",
+       "i18n": {
+        "en": "Old City walking tour (guided)",
+        "tr": "Tarihi yarımada yürüyüş turu (rehberli)",
+        "ru": "Пешеходная экскурсия по Старому городу"
+       },
        "unit": "nəfər",
        "min": 1000,
        "max": 2500
       },
       {
        "name": "Özəl gid (tam gün)",
+       "i18n": {
+        "en": "Private guide (full day)",
+        "tr": "Özel rehber (tam gün)",
+        "ru": "Личный гид (полный день)"
+       },
        "unit": "gün",
        "min": 6000,
        "max": 15000
       },
       {
        "name": "Yemək turu (street food tour)",
+       "i18n": {
+        "en": "Street food tour",
+        "tr": "Yemek turu",
+        "ru": "Гастротур по уличной еде"
+       },
        "unit": "nəfər",
        "min": 2500,
        "max": 5000
       },
       {
        "name": "Asiya tərəfi turu (Kadıköy–Üsküdar)",
+       "i18n": {
+        "en": "Asian side tour (Kadıköy–Üsküdar)",
+        "tr": "Anadolu yakası turu (Kadıköy–Üsküdar)",
+        "ru": "Тур по азиатской части (Кадыкёй–Ускюдар)"
+       },
        "unit": "nəfər",
        "min": 1200,
        "max": 2500
       },
       {
        "name": "Balat və Fener piyada turu",
+       "i18n": {
+        "en": "Balat & Fener walking tour",
+        "tr": "Balat ve Fener yürüyüş turu",
+        "ru": "Пешая экскурсия Балат и Фенер"
+       },
        "unit": "nəfər",
        "min": 900,
        "max": 2000
@@ -1057,33 +1813,63 @@
     {
      "slug": "gunluk",
      "name": "Günlük turlar",
+     "i18n": {
+      "en": "Day trips",
+      "tr": "Günübirlik turlar",
+      "ru": "Однодневные туры"
+     },
      "items": [
       {
        "name": "Adalar turu (Büyükada, günlük)",
+       "i18n": {
+        "en": "Princes' Islands day trip",
+        "tr": "Adalar turu (Büyükada)",
+        "ru": "Тур на Принцевы острова"
+       },
        "unit": "nəfər",
        "min": 1500,
        "max": 3000
       },
       {
        "name": "Bursa və Uludağ turu",
+       "i18n": {
+        "en": "Bursa & Uludağ tour",
+        "tr": "Bursa ve Uludağ turu",
+        "ru": "Тур в Бурсу и Улудаг"
+       },
        "unit": "nəfər",
        "min": 2500,
        "max": 4500
       },
       {
        "name": "Sapanca və Maşukiye turu",
+       "i18n": {
+        "en": "Sapanca & Maşukiye tour",
+        "tr": "Sapanca ve Maşukiye turu",
+        "ru": "Тур в Сапанджу и Машукие"
+       },
        "unit": "nəfər",
        "min": 1500,
        "max": 3000
       },
       {
        "name": "Kapadokya turu (2 gün, uçuşla)",
+       "i18n": {
+        "en": "Cappadocia tour (2 days, with flight)",
+        "tr": "Kapadokya turu (2 gün, uçaklı)",
+        "ru": "Тур в Каппадокию (2 дня, с перелётом)"
+       },
        "unit": "nəfər",
        "min": 15000,
        "max": 35000
       },
       {
        "name": "Şile və Ağva turu",
+       "i18n": {
+        "en": "Şile & Ağva tour",
+        "tr": "Şile ve Ağva turu",
+        "ru": "Тур в Шиле и Агву"
+       },
        "unit": "nəfər",
        "min": 1500,
        "max": 3000
@@ -1093,21 +1879,41 @@
     {
      "slug": "foto",
      "name": "Foto və xatirə",
+     "i18n": {
+      "en": "Photos & memories",
+      "tr": "Fotoğraf ve hatıra",
+      "ru": "Фото на память"
+     },
      "items": [
       {
        "name": "Osmanlı geyimində fotosessiya",
+       "i18n": {
+        "en": "Ottoman costume photo shoot",
+        "tr": "Osmanlı kıyafetli fotoğraf çekimi",
+        "ru": "Фотосессия в османских костюмах"
+       },
        "unit": "xidmət",
        "min": 1000,
        "max": 2500
       },
       {
        "name": "Fotoqraf (1 saat, şəhərdə)",
+       "i18n": {
+        "en": "Photographer (1 h, in the city)",
+        "tr": "Fotoğrafçı (1 saat, şehirde)",
+        "ru": "Фотограф (1 час, в городе)"
+       },
        "unit": "saat",
        "min": 2000,
        "max": 5000
       },
       {
        "name": "Uçan don (flying dress) fotosessiyası",
+       "i18n": {
+        "en": "Flying dress photo shoot",
+        "tr": "Uçan elbise çekimi",
+        "ru": "Фотосессия в летящем платье"
+       },
        "unit": "xidmət",
        "min": 4000,
        "max": 9000
@@ -1119,75 +1925,140 @@
   {
    "slug": "bilet",
    "name": "Muzey və biletlər",
+   "i18n": {
+    "en": "Museums & tickets",
+    "tr": "Müze ve biletler",
+    "ru": "Музеи и билеты"
+   },
    "icon": "museum",
    "sort": 60,
    "groups": [
     {
      "slug": "muzey",
      "name": "Muzeylər və saraylar",
+     "i18n": {
+      "en": "Museums & palaces",
+      "tr": "Müzeler ve saraylar",
+      "ru": "Музеи и дворцы"
+     },
      "items": [
       {
        "name": "Ayasofya (qalereya bileti)",
+       "i18n": {
+        "en": "Hagia Sophia (gallery ticket)",
+        "tr": "Ayasofya (galeri bileti)",
+        "ru": "Айя-София (билет на галерею)"
+       },
        "unit": "bilet",
        "min": 1200,
        "max": 1500
       },
       {
        "name": "Topqapı sarayı (Harem daxil)",
+       "i18n": {
+        "en": "Topkapı Palace (incl. Harem)",
+        "tr": "Topkapı Sarayı (Harem dahil)",
+        "ru": "Дворец Топкапы (с гаремом)"
+       },
        "unit": "bilet",
        "min": 2500,
        "max": 3200
       },
       {
        "name": "Yerebatan sarnıcı",
+       "i18n": {
+        "en": "Basilica Cistern",
+        "tr": "Yerebatan Sarnıcı",
+        "ru": "Цистерна Базилика"
+       },
        "unit": "bilet",
        "min": 1500,
        "max": 1900
       },
       {
        "name": "Dolmabahçe sarayı",
+       "i18n": {
+        "en": "Dolmabahçe Palace",
+        "tr": "Dolmabahçe Sarayı",
+        "ru": "Дворец Долмабахче"
+       },
        "unit": "bilet",
        "min": 1500,
        "max": 2200
       },
       {
        "name": "Qalata qülləsi",
+       "i18n": {
+        "en": "Galata Tower",
+        "tr": "Galata Kulesi",
+        "ru": "Галатская башня"
+       },
        "unit": "bilet",
        "min": 1300,
        "max": 1700
       },
       {
        "name": "Arxeologiya muzeyləri",
+       "i18n": {
+        "en": "Archaeology Museums",
+        "tr": "Arkeoloji Müzeleri",
+        "ru": "Археологические музеи"
+       },
        "unit": "bilet",
        "min": 600,
        "max": 900
       },
       {
        "name": "Türk və İslam əsərləri muzeyi",
+       "i18n": {
+        "en": "Museum of Turkish & Islamic Arts",
+        "tr": "Türk ve İslam Eserleri Müzesi",
+        "ru": "Музей турецкого и исламского искусства"
+       },
        "unit": "bilet",
        "min": 600,
        "max": 900
       },
       {
        "name": "İstanbul Modern",
+       "i18n": {
+        "en": "Istanbul Modern",
+        "tr": "İstanbul Modern",
+        "ru": "Истанбул Модерн"
+       },
        "unit": "bilet",
        "min": 800,
        "max": 1300
       },
       {
        "name": "Rahmi M. Koç muzeyi",
+       "i18n": {
+        "en": "Rahmi M. Koç Museum",
+        "tr": "Rahmi M. Koç Müzesi",
+        "ru": "Музей Рахми Коча"
+       },
        "unit": "bilet",
        "min": 400,
        "max": 700
       },
       {
        "name": "Panorama 1453 muzeyi",
+       "i18n": {
+        "en": "Panorama 1453 Museum",
+        "tr": "Panorama 1453 Müzesi",
+        "ru": "Музей Панорама 1453"
+       },
        "unit": "bilet",
        "min": 300,
        "max": 500
       },
       {
        "name": "Muzey Kart İstanbul (5 gün)",
+       "i18n": {
+        "en": "Museum Pass Istanbul (5 days)",
+        "tr": "Müzekart İstanbul (5 gün)",
+        "ru": "Музейная карта Стамбула (5 дней)"
+       },
        "unit": "paket",
        "min": 5000,
        "max": 6000
@@ -1197,39 +2068,74 @@
     {
      "slug": "sou",
      "name": "Şou və əyləncə",
+     "i18n": {
+      "en": "Shows & entertainment",
+      "tr": "Gösteri ve eğlence",
+      "ru": "Шоу и развлечения"
+     },
      "items": [
       {
        "name": "Dərviş səması şousu (sema)",
+       "i18n": {
+        "en": "Whirling dervish ceremony (sema)",
+        "tr": "Sema gösterisi",
+        "ru": "Церемония кружащихся дервишей"
+       },
        "unit": "bilet",
        "min": 900,
        "max": 1500
       },
       {
        "name": "Türk gecəsi şousu (şam yeməyi ilə)",
+       "i18n": {
+        "en": "Turkish night show (with dinner)",
+        "tr": "Türk gecesi (yemekli)",
+        "ru": "Турецкая ночь (с ужином)"
+       },
        "unit": "nəfər",
        "min": 1500,
        "max": 3000
       },
       {
        "name": "Futbol oyunu bileti",
+       "i18n": {
+        "en": "Football match ticket",
+        "tr": "Maç bileti",
+        "ru": "Билет на футбольный матч"
+       },
        "unit": "bilet",
        "min": 1500,
        "max": 8000
       },
       {
        "name": "İstanbul akvariumu",
+       "i18n": {
+        "en": "Istanbul Aquarium",
+        "tr": "İstanbul Akvaryum",
+        "ru": "Стамбульский аквариум"
+       },
        "unit": "bilet",
        "min": 900,
        "max": 1500
       },
       {
        "name": "Miniatürk",
+       "i18n": {
+        "en": "Miniatürk",
+        "tr": "Miniatürk",
+        "ru": "Миниатюрк"
+       },
        "unit": "bilet",
        "min": 400,
        "max": 700
       },
       {
        "name": "Çamlıca qülləsi seyr terası",
+       "i18n": {
+        "en": "Çamlıca Tower observation deck",
+        "tr": "Çamlıca Kulesi seyir terası",
+        "ru": "Смотровая площадка башни Чамлыджа"
+       },
        "unit": "bilet",
        "min": 500,
        "max": 900
@@ -1241,27 +2147,52 @@
   {
    "slug": "hamam",
    "name": "Hamam və SPA",
+   "i18n": {
+    "en": "Hammam & spa",
+    "tr": "Hamam ve spa",
+    "ru": "Хаммам и спа"
+   },
    "icon": "spa",
    "sort": 70,
    "groups": [
     {
      "slug": "hamam",
      "name": "Türk hamamı",
+     "i18n": {
+      "en": "Turkish bath",
+      "tr": "Türk hamamı",
+      "ru": "Турецкая баня"
+     },
      "items": [
       {
        "name": "Tarixi hamam paketi (kese + köpük + masaj)",
+       "i18n": {
+        "en": "Historic hammam package (scrub + foam + massage)",
+        "tr": "Tarihi hamam paketi (kese + köpük + masaj)",
+        "ru": "Пакет в историческом хаммаме (пилинг + пена + массаж)"
+       },
        "unit": "nəfər",
        "min": 3000,
        "max": 6000
       },
       {
        "name": "Məhəllə hamamı (kese + köpük)",
+       "i18n": {
+        "en": "Neighborhood hammam (scrub + foam)",
+        "tr": "Mahalle hamamı (kese + köpük)",
+        "ru": "Районный хаммам (пилинг + пена)"
+       },
        "unit": "nəfər",
        "min": 800,
        "max": 1500
       },
       {
        "name": "Yalnız hamam girişi",
+       "i18n": {
+        "en": "Hammam entry only",
+        "tr": "Sadece hamam girişi",
+        "ru": "Только вход в хаммам"
+       },
        "unit": "nəfər",
        "min": 400,
        "max": 900
@@ -1271,21 +2202,41 @@
     {
      "slug": "spa",
      "name": "Masaj və SPA",
+     "i18n": {
+      "en": "Massage & spa",
+      "tr": "Masaj ve spa",
+      "ru": "Массаж и спа"
+     },
      "items": [
       {
        "name": "Klassik masaj (1 saat)",
+       "i18n": {
+        "en": "Classic massage (1 h)",
+        "tr": "Klasik masaj (1 saat)",
+        "ru": "Классический массаж (1 ч)"
+       },
        "unit": "saat",
        "min": 1500,
        "max": 3500
       },
       {
        "name": "Aromaterapiya masajı",
+       "i18n": {
+        "en": "Aromatherapy massage",
+        "tr": "Aromaterapi masajı",
+        "ru": "Ароматерапевтический массаж"
+       },
        "unit": "saat",
        "min": 1800,
        "max": 4000
       },
       {
        "name": "Ayaq masajı (30 dəq)",
+       "i18n": {
+        "en": "Foot massage (30 min)",
+        "tr": "Ayak masajı (30 dk)",
+        "ru": "Массаж ног (30 мин)"
+       },
        "unit": "xidmət",
        "min": 700,
        "max": 1500
@@ -1297,39 +2248,74 @@
   {
    "slug": "berber",
    "name": "Bərbər və gözəllik",
+   "i18n": {
+    "en": "Barber & beauty",
+    "tr": "Berber ve güzellik",
+    "ru": "Барбер и красота"
+   },
    "icon": "content_cut",
    "sort": 80,
    "groups": [
     {
      "slug": "berber",
      "name": "Bərbər",
+     "i18n": {
+      "en": "Barber",
+      "tr": "Berber",
+      "ru": "Барбер"
+     },
      "items": [
       {
        "name": "Saç kəsimi",
+       "i18n": {
+        "en": "Haircut",
+        "tr": "Saç kesimi",
+        "ru": "Стрижка"
+       },
        "unit": "xidmət",
        "min": 400,
        "max": 1000
       },
       {
        "name": "Saqqal düzəltmə",
+       "i18n": {
+        "en": "Beard trim",
+        "tr": "Sakal tıraşı",
+        "ru": "Оформление бороды"
+       },
        "unit": "xidmət",
        "min": 200,
        "max": 500
       },
       {
        "name": "Saç + saqqal",
+       "i18n": {
+        "en": "Haircut + beard",
+        "tr": "Saç + sakal",
+        "ru": "Стрижка + борода"
+       },
        "unit": "xidmət",
        "min": 600,
        "max": 1200
       },
       {
        "name": "Üz təmizliyi (iplə / ağda)",
+       "i18n": {
+        "en": "Face threading / waxing",
+        "tr": "Yüz ipi / ağda",
+        "ru": "Удаление волос на лице (нить / воск)"
+       },
        "unit": "xidmət",
        "min": 100,
        "max": 250
       },
       {
        "name": "Türk bərbər paketi (saç, saqqal, maska)",
+       "i18n": {
+        "en": "Turkish barber package (hair, beard, mask)",
+        "tr": "Berber paketi (saç, sakal, maske)",
+        "ru": "Турецкий барбер-пакет (стрижка, борода, маска)"
+       },
        "unit": "xidmət",
        "min": 900,
        "max": 2000
@@ -1339,33 +2325,63 @@
     {
      "slug": "gozellik",
      "name": "Gözəllik salonu",
+     "i18n": {
+      "en": "Beauty salon",
+      "tr": "Güzellik salonu",
+      "ru": "Салон красоты"
+     },
      "items": [
       {
        "name": "Manikür",
+       "i18n": {
+        "en": "Manicure",
+        "tr": "Manikür",
+        "ru": "Маникюр"
+       },
        "unit": "xidmət",
        "min": 500,
        "max": 900
       },
       {
        "name": "Pedikür",
+       "i18n": {
+        "en": "Pedicure",
+        "tr": "Pedikür",
+        "ru": "Педикюр"
+       },
        "unit": "xidmət",
        "min": 600,
        "max": 1100
       },
       {
        "name": "Fön (saç düzümü)",
+       "i18n": {
+        "en": "Blow-dry",
+        "tr": "Fön",
+        "ru": "Укладка феном"
+       },
        "unit": "xidmət",
        "min": 400,
        "max": 900
       },
       {
        "name": "Qaş dizaynı",
+       "i18n": {
+        "en": "Eyebrow design",
+        "tr": "Kaş tasarımı",
+        "ru": "Оформление бровей"
+       },
        "unit": "xidmət",
        "min": 200,
        "max": 500
       },
       {
        "name": "Makiyaj",
+       "i18n": {
+        "en": "Make-up",
+        "tr": "Makyaj",
+        "ru": "Макияж"
+       },
        "unit": "xidmət",
        "min": 1500,
        "max": 4000
@@ -1377,33 +2393,63 @@
   {
    "slug": "saglamliq",
    "name": "Sağlamlıq turizmi",
+   "i18n": {
+    "en": "Health tourism",
+    "tr": "Sağlık turizmi",
+    "ru": "Медицинский туризм"
+   },
    "icon": "medical_services",
    "sort": 90,
    "groups": [
     {
      "slug": "dis",
      "name": "Diş",
+     "i18n": {
+      "en": "Dental",
+      "tr": "Diş",
+      "ru": "Стоматология"
+     },
      "items": [
       {
        "name": "Diş müayinəsi",
+       "i18n": {
+        "en": "Dental check-up",
+        "tr": "Diş muayenesi",
+        "ru": "Осмотр у стоматолога"
+       },
        "unit": "xidmət",
        "min": 500,
        "max": 1500
       },
       {
        "name": "Diş ağartma",
+       "i18n": {
+        "en": "Teeth whitening",
+        "tr": "Diş beyazlatma",
+        "ru": "Отбеливание зубов"
+       },
        "unit": "xidmət",
        "min": 5000,
        "max": 10000
       },
       {
        "name": "Diş implantı (1 ədəd)",
+       "i18n": {
+        "en": "Dental implant (1 tooth)",
+        "tr": "Diş implantı (1 adet)",
+        "ru": "Зубной имплант (1 шт.)"
+       },
        "unit": "ədəd",
        "min": 20000,
        "max": 45000
       },
       {
        "name": "Zirkon tac (1 diş)",
+       "i18n": {
+        "en": "Zirconia crown (1 tooth)",
+        "tr": "Zirkonyum kaplama (1 diş)",
+        "ru": "Циркониевая коронка (1 зуб)"
+       },
        "unit": "ədəd",
        "min": 6000,
        "max": 12000
@@ -1413,27 +2459,52 @@
     {
      "slug": "klinika",
      "name": "Klinika və estetika",
+     "i18n": {
+      "en": "Clinics & aesthetics",
+      "tr": "Klinik ve estetik",
+      "ru": "Клиники и эстетика"
+     },
      "items": [
       {
        "name": "Saç əkimi (FUE paketi)",
+       "i18n": {
+        "en": "Hair transplant (FUE package)",
+        "tr": "Saç ekimi (FUE paketi)",
+        "ru": "Пересадка волос (пакет FUE)"
+       },
        "unit": "paket",
        "min": 60000,
        "max": 150000
       },
       {
        "name": "Lazer göz əməliyyatı",
+       "i18n": {
+        "en": "Laser eye surgery",
+        "tr": "Lazer göz ameliyatı",
+        "ru": "Лазерная коррекция зрения"
+       },
        "unit": "xidmət",
        "min": 40000,
        "max": 90000
       },
       {
        "name": "Həkim müayinəsi (özəl klinika)",
+       "i18n": {
+        "en": "Doctor visit (private clinic)",
+        "tr": "Doktor muayenesi (özel klinik)",
+        "ru": "Приём врача (частная клиника)"
+       },
        "unit": "xidmət",
        "min": 1500,
        "max": 3500
       },
       {
        "name": "Check-up paketi",
+       "i18n": {
+        "en": "Check-up package",
+        "tr": "Check-up paketi",
+        "ru": "Пакет чекап"
+       },
        "unit": "paket",
        "min": 6000,
        "max": 15000
@@ -1445,57 +2516,107 @@
   {
    "slug": "aptek",
    "name": "Aptek",
+   "i18n": {
+    "en": "Pharmacy",
+    "tr": "Eczane",
+    "ru": "Аптека"
+   },
    "icon": "local_pharmacy",
    "sort": 100,
    "groups": [
     {
      "slug": "aptek",
      "name": "Aptek məhsulları",
+     "i18n": {
+      "en": "Pharmacy products",
+      "tr": "Eczane ürünleri",
+      "ru": "Аптечные товары"
+     },
      "items": [
       {
        "name": "Parasetamol (ağrıkəsici)",
+       "i18n": {
+        "en": "Paracetamol (painkiller)",
+        "tr": "Parasetamol (ağrı kesici)",
+        "ru": "Парацетамол (обезболивающее)"
+       },
        "unit": "ədəd",
        "min": 50,
        "max": 120
       },
       {
        "name": "İbuprofen",
+       "i18n": {
+        "en": "Ibuprofen",
+        "tr": "İbuprofen",
+        "ru": "Ибупрофен"
+       },
        "unit": "ədəd",
        "min": 80,
        "max": 150
       },
       {
        "name": "Günəş kremi (SPF 50)",
+       "i18n": {
+        "en": "Sunscreen (SPF 50)",
+        "tr": "Güneş kremi (SPF 50)",
+        "ru": "Солнцезащитный крем (SPF 50)"
+       },
        "unit": "ədəd",
        "min": 400,
        "max": 900
       },
       {
        "name": "Plaster dəsti",
+       "i18n": {
+        "en": "Plaster set",
+        "tr": "Yara bandı seti",
+        "ru": "Набор пластырей"
+       },
        "unit": "ədəd",
        "min": 50,
        "max": 120
       },
       {
        "name": "İshala qarşı dərman",
+       "i18n": {
+        "en": "Anti-diarrhea medicine",
+        "tr": "İshal ilacı",
+        "ru": "Средство от диареи"
+       },
        "unit": "ədəd",
        "min": 100,
        "max": 250
       },
       {
        "name": "Termometr",
+       "i18n": {
+        "en": "Thermometer",
+        "tr": "Termometre",
+        "ru": "Термометр"
+       },
        "unit": "ədəd",
        "min": 150,
        "max": 300
       },
       {
        "name": "Ağcaqanad əleyhinə sprey",
+       "i18n": {
+        "en": "Mosquito repellent",
+        "tr": "Sivrisinek spreyi",
+        "ru": "Спрей от комаров"
+       },
        "unit": "ədəd",
        "min": 150,
        "max": 300
       },
       {
        "name": "Ağrıkəsici gel",
+       "i18n": {
+        "en": "Pain relief gel",
+        "tr": "Ağrı kesici jel",
+        "ru": "Обезболивающий гель"
+       },
        "unit": "ədəd",
        "min": 150,
        "max": 300
@@ -1507,33 +2628,63 @@
   {
    "slug": "rabite",
    "name": "Rabitə və internet",
+   "i18n": {
+    "en": "Mobile & internet",
+    "tr": "İletişim ve internet",
+    "ru": "Связь и интернет"
+   },
    "icon": "sim_card",
    "sort": 110,
    "groups": [
     {
      "slug": "sim",
      "name": "SIM və eSIM",
+     "i18n": {
+      "en": "SIM & eSIM",
+      "tr": "SIM ve eSIM",
+      "ru": "SIM и eSIM"
+     },
      "items": [
       {
        "name": "eSIM 10 GB (30 gün)",
+       "i18n": {
+        "en": "eSIM 10 GB (30 days)",
+        "tr": "eSIM 10 GB (30 gün)",
+        "ru": "eSIM 10 ГБ (30 дней)"
+       },
        "unit": "paket",
        "min": 600,
        "max": 1200
       },
       {
        "name": "eSIM limitsiz (7 gün)",
+       "i18n": {
+        "en": "eSIM unlimited (7 days)",
+        "tr": "eSIM sınırsız (7 gün)",
+        "ru": "eSIM безлимит (7 дней)"
+       },
        "unit": "paket",
        "min": 900,
        "max": 1800
       },
       {
        "name": "Turist SIM kartı (20 GB)",
+       "i18n": {
+        "en": "Tourist SIM card (20 GB)",
+        "tr": "Turist hattı (20 GB)",
+        "ru": "Туристическая SIM-карта (20 ГБ)"
+       },
        "unit": "paket",
        "min": 1700,
        "max": 2800
       },
       {
        "name": "Portativ Wi‑Fi cihazı icarəsi",
+       "i18n": {
+        "en": "Pocket Wi-Fi rental",
+        "tr": "Taşınabilir Wi-Fi kiralama",
+        "ru": "Аренда портативного Wi-Fi"
+       },
        "unit": "gün",
        "min": 200,
        "max": 500
@@ -1543,27 +2694,52 @@
     {
      "slug": "cihaz",
      "name": "Telefon və aksesuar",
+     "i18n": {
+      "en": "Phones & accessories",
+      "tr": "Telefon ve aksesuar",
+      "ru": "Телефоны и аксессуары"
+     },
      "items": [
       {
        "name": "Telefon ekranı təmiri",
+       "i18n": {
+        "en": "Phone screen repair",
+        "tr": "Telefon ekran tamiri",
+        "ru": "Ремонт экрана телефона"
+       },
        "unit": "xidmət",
        "min": 2500,
        "max": 9000
       },
       {
        "name": "Batareya dəyişmə",
+       "i18n": {
+        "en": "Battery replacement",
+        "tr": "Batarya değişimi",
+        "ru": "Замена аккумулятора"
+       },
        "unit": "xidmət",
        "min": 1200,
        "max": 3500
       },
       {
        "name": "Powerbank icarəsi",
+       "i18n": {
+        "en": "Power bank rental",
+        "tr": "Powerbank kiralama",
+        "ru": "Аренда пауэрбанка"
+       },
        "unit": "saat",
        "min": 50,
        "max": 120
       },
       {
        "name": "Adapter / şarj kabeli",
+       "i18n": {
+        "en": "Adapter / charging cable",
+        "tr": "Adaptör / şarj kablosu",
+        "ru": "Адаптер / зарядный кабель"
+       },
        "unit": "ədəd",
        "min": 150,
        "max": 400
@@ -1575,27 +2751,52 @@
   {
    "slug": "pul",
    "name": "Valyuta və pul",
+   "i18n": {
+    "en": "Currency & money",
+    "tr": "Döviz ve para",
+    "ru": "Валюта и деньги"
+   },
    "icon": "currency_exchange",
    "sort": 120,
    "groups": [
     {
      "slug": "pul",
      "name": "Valyuta və köçürmə",
+     "i18n": {
+      "en": "Exchange & transfers",
+      "tr": "Döviz ve havale",
+      "ru": "Обмен и переводы"
+     },
      "items": [
       {
        "name": "Valyuta mübadiləsi (komissiya)",
+       "i18n": {
+        "en": "Currency exchange (commission)",
+        "tr": "Döviz bozdurma (komisyon)",
+        "ru": "Обмен валюты (комиссия)"
+       },
        "unit": "xidmət",
        "min": 0,
        "max": 150
       },
       {
        "name": "Pul köçürməsi (xaricdən / xaricə)",
+       "i18n": {
+        "en": "Money transfer (international)",
+        "tr": "Para transferi (yurt dışı)",
+        "ru": "Денежный перевод (международный)"
+       },
        "unit": "xidmət",
        "min": 200,
        "max": 800
       },
       {
        "name": "Tax Free (ƏDV) qaytarma xidməti",
+       "i18n": {
+        "en": "Tax-free (VAT) refund service",
+        "tr": "Tax Free (KDV) iadesi",
+        "ru": "Возврат НДС (Tax Free)"
+       },
        "unit": "xidmət",
        "min": 0,
        "max": 300
@@ -1607,99 +2808,184 @@
   {
    "slug": "suvenir",
    "name": "Suvenir və hədiyyə",
+   "i18n": {
+    "en": "Souvenirs & gifts",
+    "tr": "Hediyelik eşya",
+    "ru": "Сувениры и подарки"
+   },
    "icon": "redeem",
    "sort": 130,
    "groups": [
     {
      "slug": "suvenir",
      "name": "Suvenirlər",
+     "i18n": {
+      "en": "Souvenirs",
+      "tr": "Hediyelikler",
+      "ru": "Сувениры"
+     },
      "items": [
       {
        "name": "Lokum (1 kq)",
+       "i18n": {
+        "en": "Turkish delight (1 kg)",
+        "tr": "Lokum (1 kg)",
+        "ru": "Лукум (1 кг)"
+       },
        "unit": "kq",
        "min": 500,
        "max": 1500
       },
       {
        "name": "Fıstıqlı lokum (1 kq)",
+       "i18n": {
+        "en": "Pistachio Turkish delight (1 kg)",
+        "tr": "Fıstıklı lokum (1 kg)",
+        "ru": "Лукум с фисташкой (1 кг)"
+       },
        "unit": "kq",
        "min": 900,
        "max": 2000
       },
       {
        "name": "Türk qəhvəsi (250 q)",
+       "i18n": {
+        "en": "Turkish coffee (250 g)",
+        "tr": "Türk kahvesi (250 g)",
+        "ru": "Турецкий кофе (250 г)"
+       },
        "unit": "ədəd",
        "min": 200,
        "max": 450
       },
       {
        "name": "Türk çayı (1 kq)",
+       "i18n": {
+        "en": "Turkish tea (1 kg)",
+        "tr": "Türk çayı (1 kg)",
+        "ru": "Турецкий чай (1 кг)"
+       },
        "unit": "kq",
        "min": 300,
        "max": 700
       },
       {
        "name": "Nar çayı / meyvə çayı",
+       "i18n": {
+        "en": "Pomegranate / fruit tea",
+        "tr": "Nar çayı / meyve çayı",
+        "ru": "Гранатовый / фруктовый чай"
+       },
        "unit": "ədəd",
        "min": 150,
        "max": 400
       },
       {
        "name": "Ədviyyat dəsti",
+       "i18n": {
+        "en": "Spice set",
+        "tr": "Baharat seti",
+        "ru": "Набор специй"
+       },
        "unit": "ədəd",
        "min": 200,
        "max": 600
       },
       {
        "name": "Nazar muncuğu",
+       "i18n": {
+        "en": "Evil eye charm (nazar)",
+        "tr": "Nazar boncuğu",
+        "ru": "Оберег «назар»"
+       },
        "unit": "ədəd",
        "min": 50,
        "max": 300
       },
       {
        "name": "Mozaik lampa",
+       "i18n": {
+        "en": "Mosaic lamp",
+        "tr": "Mozaik lamba",
+        "ru": "Мозаичная лампа"
+       },
        "unit": "ədəd",
        "min": 600,
        "max": 3000
       },
       {
        "name": "Keramika boşqab (İznik üslubu)",
+       "i18n": {
+        "en": "Ceramic plate (İznik style)",
+        "tr": "Seramik tabak (İznik desenli)",
+        "ru": "Керамическая тарелка (изникский стиль)"
+       },
        "unit": "ədəd",
        "min": 300,
        "max": 1500
       },
       {
        "name": "Mis cezvə",
+       "i18n": {
+        "en": "Copper coffee pot (cezve)",
+        "tr": "Bakır cezve",
+        "ru": "Медная турка"
+       },
        "unit": "ədəd",
        "min": 300,
        "max": 1000
       },
       {
        "name": "Peştamal (hamam dəsmalı)",
+       "i18n": {
+        "en": "Peshtemal (hammam towel)",
+        "tr": "Peştamal",
+        "ru": "Пештемаль (полотенце для хаммама)"
+       },
        "unit": "ədəd",
        "min": 300,
        "max": 800
       },
       {
        "name": "Zeytun yağı sabunu",
+       "i18n": {
+        "en": "Olive oil soap",
+        "tr": "Zeytinyağlı sabun",
+        "ru": "Мыло на оливковом масле"
+       },
        "unit": "ədəd",
        "min": 100,
        "max": 300
       },
       {
        "name": "Kilim (kiçik)",
+       "i18n": {
+        "en": "Kilim rug (small)",
+        "tr": "Kilim (küçük)",
+        "ru": "Килим (маленький)"
+       },
        "unit": "ədəd",
        "min": 3000,
        "max": 15000
       },
       {
        "name": "Əl toxuması xalça (1×1,5 m)",
+       "i18n": {
+        "en": "Handmade carpet (1×1.5 m)",
+        "tr": "El dokuması halı (1×1,5 m)",
+        "ru": "Ковёр ручной работы (1×1,5 м)"
+       },
        "unit": "ədəd",
        "min": 15000,
        "max": 80000
       },
       {
        "name": "Nargilə dəsti",
+       "i18n": {
+        "en": "Hookah set",
+        "tr": "Nargile takımı",
+        "ru": "Кальян (набор)"
+       },
        "unit": "ədəd",
        "min": 1500,
        "max": 5000
@@ -1711,33 +2997,63 @@
   {
    "slug": "geyim",
    "name": "Geyim və dərzi",
+   "i18n": {
+    "en": "Clothing & tailoring",
+    "tr": "Giyim ve terzi",
+    "ru": "Одежда и ателье"
+   },
    "icon": "checkroom",
    "sort": 140,
    "groups": [
     {
      "slug": "derzi",
      "name": "Dərzi",
+     "i18n": {
+      "en": "Tailor",
+      "tr": "Terzi",
+      "ru": "Ателье"
+     },
      "items": [
       {
        "name": "Şalvar qısaltma",
+       "i18n": {
+        "en": "Trouser hemming",
+        "tr": "Pantolon paça kısaltma",
+        "ru": "Укорачивание брюк"
+       },
        "unit": "xidmət",
        "min": 150,
        "max": 300
       },
       {
        "name": "Fermuar dəyişmə",
+       "i18n": {
+        "en": "Zipper replacement",
+        "tr": "Fermuar değişimi",
+        "ru": "Замена молнии"
+       },
        "unit": "xidmət",
        "min": 200,
        "max": 400
       },
       {
        "name": "Paltar daraltma",
+       "i18n": {
+        "en": "Dress / garment taking-in",
+        "tr": "Elbise daraltma",
+        "ru": "Ушивание одежды"
+       },
        "unit": "xidmət",
        "min": 300,
        "max": 700
       },
       {
        "name": "Kostyum tikişi (1–3 gün)",
+       "i18n": {
+        "en": "Tailored suit (1–3 days)",
+        "tr": "Takım elbise dikimi (1–3 gün)",
+        "ru": "Пошив костюма (1–3 дня)"
+       },
        "unit": "xidmət",
        "min": 10000,
        "max": 30000
@@ -1747,27 +3063,52 @@
     {
      "slug": "magaza",
      "name": "Geyim və ayaqqabı",
+     "i18n": {
+      "en": "Clothes & shoes",
+      "tr": "Giyim ve ayakkabı",
+      "ru": "Одежда и обувь"
+     },
      "items": [
       {
        "name": "Dəri gödəkçə",
+       "i18n": {
+        "en": "Leather jacket",
+        "tr": "Deri ceket",
+        "ru": "Кожаная куртка"
+       },
        "unit": "ədəd",
        "min": 4000,
        "max": 15000
       },
       {
        "name": "Toptan geyim (Laleli, paket)",
+       "i18n": {
+        "en": "Wholesale clothing (Laleli, bundle)",
+        "tr": "Toptan giyim (Laleli, paket)",
+        "ru": "Одежда оптом (Лалели, партия)"
+       },
        "unit": "paket",
        "min": 3000,
        "max": 20000
       },
       {
        "name": "Ayaqqabı təmiri",
+       "i18n": {
+        "en": "Shoe repair",
+        "tr": "Ayakkabı tamiri",
+        "ru": "Ремонт обуви"
+       },
        "unit": "xidmət",
        "min": 200,
        "max": 600
       },
       {
        "name": "Futbol forması",
+       "i18n": {
+        "en": "Football jersey",
+        "tr": "Forma",
+        "ru": "Футбольная форма"
+       },
        "unit": "ədəd",
        "min": 500,
        "max": 1500
@@ -1779,45 +3120,85 @@
   {
    "slug": "market",
    "name": "Market",
+   "i18n": {
+    "en": "Grocery",
+    "tr": "Market",
+    "ru": "Магазин продуктов"
+   },
    "icon": "shopping_basket",
    "sort": 150,
    "groups": [
     {
      "slug": "market",
      "name": "Gündəlik məhsullar",
+     "i18n": {
+      "en": "Daily essentials",
+      "tr": "Günlük ürünler",
+      "ru": "Повседневные товары"
+     },
      "items": [
       {
        "name": "Su 0,5 litr",
+       "i18n": {
+        "en": "Water 0.5 L",
+        "tr": "Su 0,5 lt",
+        "ru": "Вода 0,5 л"
+       },
        "unit": "ədəd",
        "min": 10,
        "max": 20
       },
       {
        "name": "Su 5 litr",
+       "i18n": {
+        "en": "Water 5 L",
+        "tr": "Su 5 lt",
+        "ru": "Вода 5 л"
+       },
        "unit": "ədəd",
        "min": 40,
        "max": 70
       },
       {
        "name": "Çörək",
+       "i18n": {
+        "en": "Bread",
+        "tr": "Ekmek",
+        "ru": "Хлеб"
+       },
        "unit": "ədəd",
        "min": 15,
        "max": 25
       },
       {
        "name": "Süd 1 litr",
+       "i18n": {
+        "en": "Milk 1 L",
+        "tr": "Süt 1 lt",
+        "ru": "Молоко 1 л"
+       },
        "unit": "litr",
        "min": 40,
        "max": 60
       },
       {
        "name": "Meyvə (mövsümi)",
+       "i18n": {
+        "en": "Fruit (seasonal)",
+        "tr": "Meyve (mevsimlik)",
+        "ru": "Фрукты (сезонные)"
+       },
        "unit": "kq",
        "min": 50,
        "max": 150
       },
       {
        "name": "Ayran (market)",
+       "i18n": {
+        "en": "Ayran (store)",
+        "tr": "Ayran (market)",
+        "ru": "Айран (магазин)"
+       },
        "unit": "ədəd",
        "min": 20,
        "max": 40
@@ -1829,51 +3210,96 @@
   {
    "slug": "xidmet",
    "name": "Turist xidmətləri",
+   "i18n": {
+    "en": "Traveler services",
+    "tr": "Turist hizmetleri",
+    "ru": "Услуги для туристов"
+   },
    "icon": "luggage",
    "sort": 160,
    "groups": [
     {
      "slug": "xidmet",
      "name": "Gündəlik xidmətlər",
+     "i18n": {
+      "en": "Everyday services",
+      "tr": "Günlük hizmetler",
+      "ru": "Повседневные услуги"
+     },
      "items": [
       {
        "name": "Baqaj saxlama",
+       "i18n": {
+        "en": "Luggage storage",
+        "tr": "Emanet (bavul)",
+        "ru": "Камера хранения"
+       },
        "unit": "gün",
        "min": 150,
        "max": 400
       },
       {
        "name": "Camaşırxana (yuma + qurutma)",
+       "i18n": {
+        "en": "Laundry (wash + dry)",
+        "tr": "Çamaşırhane (yıkama + kurutma)",
+        "ru": "Прачечная (стирка + сушка)"
+       },
        "unit": "kq",
        "min": 100,
        "max": 200
       },
       {
        "name": "Ütü (köynək)",
+       "i18n": {
+        "en": "Ironing (shirt)",
+        "tr": "Ütü (gömlek)",
+        "ru": "Глажка (рубашка)"
+       },
        "unit": "ədəd",
        "min": 50,
        "max": 100
       },
       {
        "name": "Tərcüməçi",
+       "i18n": {
+        "en": "Interpreter",
+        "tr": "Tercüman",
+        "ru": "Переводчик"
+       },
        "unit": "saat",
        "min": 800,
        "max": 2000
       },
       {
        "name": "Kargo / poçt (xaricə kiçik paket)",
+       "i18n": {
+        "en": "Courier / post (small parcel abroad)",
+        "tr": "Kargo (yurt dışı küçük paket)",
+        "ru": "Курьер / почта (небольшая посылка за рубеж)"
+       },
        "unit": "xidmət",
        "min": 1000,
        "max": 3000
       },
       {
        "name": "Notarial tərcümə (1 səhifə)",
+       "i18n": {
+        "en": "Certified translation (1 page)",
+        "tr": "Noter onaylı tercüme (1 sayfa)",
+        "ru": "Нотариальный перевод (1 стр.)"
+       },
        "unit": "xidmət",
        "min": 500,
        "max": 1500
       },
       {
        "name": "Uşaq baxıcısı",
+       "i18n": {
+        "en": "Babysitter",
+        "tr": "Bebek bakıcısı",
+        "ru": "Няня"
+       },
        "unit": "saat",
        "min": 300,
        "max": 600
@@ -1885,39 +3311,74 @@
   {
    "slug": "avtomobil",
    "name": "Avtomobil",
+   "i18n": {
+    "en": "Car services",
+    "tr": "Otomotiv",
+    "ru": "Автосервис"
+   },
    "icon": "directions_car",
    "sort": 170,
    "groups": [
     {
      "slug": "avto",
      "name": "Avtomobil xidmətləri",
+     "i18n": {
+      "en": "Car services",
+      "tr": "Oto hizmetleri",
+      "ru": "Услуги для авто"
+     },
      "items": [
       {
        "name": "Təkər zənciri",
+       "i18n": {
+        "en": "Snow chains",
+        "tr": "Kar zinciri",
+        "ru": "Цепи противоскольжения"
+       },
        "unit": "ədəd",
        "min": 700,
        "max": 1500
       },
       {
        "name": "Yağ dəyişmə",
+       "i18n": {
+        "en": "Oil change",
+        "tr": "Yağ değişimi",
+        "ru": "Замена масла"
+       },
        "unit": "xidmət",
        "min": 1500,
        "max": 4000
       },
       {
        "name": "Avtomobil yuma",
+       "i18n": {
+        "en": "Car wash",
+        "tr": "Oto yıkama",
+        "ru": "Автомойка"
+       },
        "unit": "xidmət",
        "min": 300,
        "max": 800
       },
       {
        "name": "Təkər təmiri",
+       "i18n": {
+        "en": "Tire repair",
+        "tr": "Lastik tamiri",
+        "ru": "Шиномонтаж"
+       },
        "unit": "xidmət",
        "min": 200,
        "max": 500
       },
       {
        "name": "Evakuator (yol yardımı)",
+       "i18n": {
+        "en": "Tow truck (roadside assistance)",
+        "tr": "Çekici (yol yardım)",
+        "ru": "Эвакуатор (помощь на дороге)"
+       },
        "unit": "xidmət",
        "min": 2000,
        "max": 5000
@@ -1929,7 +3390,7 @@
  ],
  "samples": [
   {
-   "name": "Beşiktaş dönərçisi",
+   "name": "Beşiktaş Dönercisi",
    "category": "yemek",
    "sub": "doner",
    "service": "Toyuq dönər dürüm (tavuk dürüm)",
@@ -1942,7 +3403,7 @@
    "lon": 29.00355
   },
   {
-   "name": "Kadıköy dönərçisi",
+   "name": "Kadıköy Dönercisi",
    "category": "yemek",
    "sub": "doner",
    "service": "Toyuq dönər dürüm (tavuk dürüm)",
@@ -1955,7 +3416,7 @@
    "lon": 29.03134
   },
   {
-   "name": "Üsküdar dönərçisi",
+   "name": "Üsküdar Dönercisi",
    "category": "yemek",
    "sub": "doner",
    "service": "Ət dönər dürüm (et dürüm)",
@@ -1968,7 +3429,7 @@
    "lon": 29.01866
   },
   {
-   "name": "Balat dönərçisi",
+   "name": "Balat Dönercisi",
    "category": "yemek",
    "sub": "doner",
    "service": "Ət dönər dürüm (et dürüm)",
@@ -1981,7 +3442,7 @@
    "lon": 28.95176
   },
   {
-   "name": "Laleli dönərçisi",
+   "name": "Laleli Dönercisi",
    "category": "yemek",
    "sub": "doner",
    "service": "Zurna dürüm (böyük)",
@@ -1994,7 +3455,7 @@
    "lon": 28.95476
   },
   {
-   "name": "Cihangir dönərçisi",
+   "name": "Cihangir Dönercisi",
    "category": "yemek",
    "sub": "doner",
    "service": "Zurna dürüm (böyük)",
@@ -2007,7 +3468,7 @@
    "lon": 28.98086
   },
   {
-   "name": "Balat dönərçisi",
+   "name": "Balat Dönercisi",
    "category": "yemek",
    "sub": "doner",
    "service": "Toyuq dönər çörəkarası (ekmek arası)",
@@ -2020,7 +3481,7 @@
    "lon": 28.94763
   },
   {
-   "name": "Beyazıt dönərçisi",
+   "name": "Beyazıt Dönercisi",
    "category": "yemek",
    "sub": "doner",
    "service": "Toyuq dönər çörəkarası (ekmek arası)",
@@ -2033,7 +3494,7 @@
    "lon": 28.96334
   },
   {
-   "name": "Üsküdar dönərçisi",
+   "name": "Üsküdar Dönercisi",
    "category": "yemek",
    "sub": "doner",
    "service": "Ət dönər yarım çörək (yarım ekmek)",
@@ -2046,7 +3507,7 @@
    "lon": 29.0147
   },
   {
-   "name": "Nişantaşı dönərçisi",
+   "name": "Nişantaşı Dönercisi",
    "category": "yemek",
    "sub": "doner",
    "service": "Ət dönər yarım çörək (yarım ekmek)",
@@ -2059,7 +3520,7 @@
    "lon": 28.99745
   },
   {
-   "name": "Karaköy dönərçisi",
+   "name": "Karaköy Dönercisi",
    "category": "yemek",
    "sub": "doner",
    "service": "Pilav üstü toyuq dönər",
@@ -2072,7 +3533,7 @@
    "lon": 28.97839
   },
   {
-   "name": "Beşiktaş dönərçisi",
+   "name": "Beşiktaş Dönercisi",
    "category": "yemek",
    "sub": "doner",
    "service": "Pilav üstü toyuq dönər",
@@ -2085,7 +3546,7 @@
    "lon": 29.01173
   },
   {
-   "name": "Kadıköy dönərçisi",
+   "name": "Kadıköy Dönercisi",
    "category": "yemek",
    "sub": "doner",
    "service": "Pilav üstü ət dönər",
@@ -2098,7 +3559,7 @@
    "lon": 29.03063
   },
   {
-   "name": "Üsküdar dönərçisi",
+   "name": "Üsküdar Dönercisi",
    "category": "yemek",
    "sub": "doner",
    "service": "Pilav üstü ət dönər",
@@ -2111,7 +3572,7 @@
    "lon": 29.01903
   },
   {
-   "name": "Galata dönərçisi",
+   "name": "Galata Dönercisi",
    "category": "yemek",
    "sub": "doner",
    "service": "Porsiya ət dönər (porsiyon)",
@@ -2124,7 +3585,7 @@
    "lon": 28.97389
   },
   {
-   "name": "Cihangir dönərçisi",
+   "name": "Cihangir Dönercisi",
    "category": "yemek",
    "sub": "doner",
    "service": "Porsiya ət dönər (porsiyon)",
@@ -2137,7 +3598,7 @@
    "lon": 28.98597
   },
   {
-   "name": "Beşiktaş dönərçisi",
+   "name": "Beşiktaş Dönercisi",
    "category": "yemek",
    "sub": "doner",
    "service": "İskender kabab (ət dönərdən)",
@@ -2150,7 +3611,7 @@
    "lon": 29.00473
   },
   {
-   "name": "Kadıköy dönərçisi",
+   "name": "Kadıköy Dönercisi",
    "category": "yemek",
    "sub": "doner",
    "service": "İskender kabab (ət dönərdən)",
@@ -2163,7 +3624,7 @@
    "lon": 29.02253
   },
   {
-   "name": "Balat dönərçisi",
+   "name": "Balat Dönercisi",
    "category": "yemek",
    "sub": "doner",
    "service": "Toyuq İskender",
@@ -2176,7 +3637,7 @@
    "lon": 28.9479
   },
   {
-   "name": "Beyazıt dönərçisi",
+   "name": "Beyazıt Dönercisi",
    "category": "yemek",
    "sub": "doner",
    "service": "Toyuq İskender",
@@ -2189,7 +3650,7 @@
    "lon": 28.966
   },
   {
-   "name": "Taksim dönərçisi",
+   "name": "Taksim Dönercisi",
    "category": "yemek",
    "sub": "doner",
    "service": "Yaprak dönər",
@@ -2202,7 +3663,7 @@
    "lon": 28.98973
   },
   {
-   "name": "Beşiktaş dönərçisi",
+   "name": "Beşiktaş Dönercisi",
    "category": "yemek",
    "sub": "doner",
    "service": "Yaprak dönər",
@@ -2215,7 +3676,7 @@
    "lon": 29.00482
   },
   {
-   "name": "Kadıköy dönərçisi",
+   "name": "Kadıköy Dönercisi",
    "category": "yemek",
    "sub": "doner",
    "service": "Cağ kabab (Erzurum dönəri, şiş)",
@@ -2228,7 +3689,7 @@
    "lon": 29.02714
   },
   {
-   "name": "Nişantaşı dönərçisi",
+   "name": "Nişantaşı Dönercisi",
    "category": "yemek",
    "sub": "doner",
    "service": "Cağ kabab (Erzurum dönəri, şiş)",
@@ -2241,7 +3702,7 @@
    "lon": 28.99035
   },
   {
-   "name": "Beşiktaş dönərçisi",
+   "name": "Beşiktaş Dönercisi",
    "category": "yemek",
    "sub": "doner",
    "service": "Dönər menyu (dürüm + kartof + ayran)",
@@ -2254,7 +3715,7 @@
    "lon": 29.00993
   },
   {
-   "name": "Kadıköy dönərçisi",
+   "name": "Kadıköy Dönercisi",
    "category": "yemek",
    "sub": "doner",
    "service": "Dönər menyu (dürüm + kartof + ayran)",
@@ -2267,7 +3728,7 @@
    "lon": 29.02424
   },
   {
-   "name": "Moda dönərçisi",
+   "name": "Moda Dönercisi",
    "category": "yemek",
    "sub": "doner",
    "service": "Dönər kiloqramla (evə)",
@@ -2280,7 +3741,7 @@
    "lon": 29.02919
   },
   {
-   "name": "Şişli dönərçisi",
+   "name": "Şişli Dönercisi",
    "category": "yemek",
    "sub": "doner",
    "service": "Dönər kiloqramla (evə)",
@@ -2293,7 +3754,7 @@
    "lon": 28.9918
   },
   {
-   "name": "Karaköy kababxanası",
+   "name": "Karaköy Kebapçısı",
    "category": "yemek",
    "sub": "kebab",
    "service": "Adana kabab",
@@ -2306,7 +3767,7 @@
    "lon": 28.97532
   },
   {
-   "name": "Taksim kababxanası",
+   "name": "Taksim Kebapçısı",
    "category": "yemek",
    "sub": "kebab",
    "service": "Adana kabab",
@@ -2319,7 +3780,7 @@
    "lon": 28.98422
   },
   {
-   "name": "Nişantaşı kababxanası",
+   "name": "Nişantaşı Kebapçısı",
    "category": "yemek",
    "sub": "kebab",
    "service": "Urfa kabab",
@@ -2332,7 +3793,7 @@
    "lon": 28.99422
   },
   {
-   "name": "Sultanahmet kababxanası",
+   "name": "Sultanahmet Kebapçısı",
    "category": "yemek",
    "sub": "kebab",
    "service": "Urfa kabab",
@@ -2345,7 +3806,7 @@
    "lon": 28.97341
   },
   {
-   "name": "Kadıköy kababxanası",
+   "name": "Kadıköy Kebapçısı",
    "category": "yemek",
    "sub": "kebab",
    "service": "Beyti kabab",
@@ -2358,7 +3819,7 @@
    "lon": 29.02343
   },
   {
-   "name": "Üsküdar kababxanası",
+   "name": "Üsküdar Kebapçısı",
    "category": "yemek",
    "sub": "kebab",
    "service": "Beyti kabab",
@@ -2371,7 +3832,7 @@
    "lon": 29.01184
   },
   {
-   "name": "Laleli kababxanası",
+   "name": "Laleli Kebapçısı",
    "category": "yemek",
    "sub": "kebab",
    "service": "Şiş kabab (kuzu şiş)",
@@ -2384,7 +3845,7 @@
    "lon": 28.95435
   },
   {
-   "name": "Galata kababxanası",
+   "name": "Galata Kebapçısı",
    "category": "yemek",
    "sub": "kebab",
    "service": "Şiş kabab (kuzu şiş)",
@@ -2397,7 +3858,7 @@
    "lon": 28.97346
   },
   {
-   "name": "Nişantaşı kababxanası",
+   "name": "Nişantaşı Kebapçısı",
    "category": "yemek",
    "sub": "kebab",
    "service": "Toyuq şiş (tavuk şiş)",
@@ -2410,7 +3871,7 @@
    "lon": 28.99271
   },
   {
-   "name": "Üsküdar kababxanası",
+   "name": "Üsküdar Kebapçısı",
    "category": "yemek",
    "sub": "kebab",
    "service": "Toyuq şiş (tavuk şiş)",
@@ -2423,7 +3884,7 @@
    "lon": 29.01461
   },
   {
-   "name": "Ortaköy kababxanası",
+   "name": "Ortaköy Kebapçısı",
    "category": "yemek",
    "sub": "kebab",
    "service": "Sultanahmet köftəsi",
@@ -2436,7 +3897,7 @@
    "lon": 29.03059
   },
   {
-   "name": "Moda kababxanası",
+   "name": "Moda Kebapçısı",
    "category": "yemek",
    "sub": "kebab",
    "service": "Sultanahmet köftəsi",
@@ -2449,7 +3910,7 @@
    "lon": 29.0232
   },
   {
-   "name": "Fatih kababxanası",
+   "name": "Fatih Kebapçısı",
    "category": "yemek",
    "sub": "kebab",
    "service": "Ali Nazik",
@@ -2462,7 +3923,7 @@
    "lon": 28.93723
   },
   {
-   "name": "Eminönü kababxanası",
+   "name": "Eminönü Kebapçısı",
    "category": "yemek",
    "sub": "kebab",
    "service": "Ali Nazik",
@@ -2475,7 +3936,7 @@
    "lon": 28.97107
   },
   {
-   "name": "Üsküdar kababxanası",
+   "name": "Üsküdar Kebapçısı",
    "category": "yemek",
    "sub": "kebab",
    "service": "Testi kabab (küpdə)",
@@ -2488,7 +3949,7 @@
    "lon": 29.01759
   },
   {
-   "name": "Balat kababxanası",
+   "name": "Balat Kebapçısı",
    "category": "yemek",
    "sub": "kebab",
    "service": "Testi kabab (küpdə)",
@@ -2501,7 +3962,7 @@
    "lon": 28.9483
   },
   {
-   "name": "Şişli kababxanası",
+   "name": "Şişli Kebapçısı",
    "category": "yemek",
    "sub": "kebab",
    "service": "Kuzu tandır",
@@ -2514,7 +3975,7 @@
    "lon": 28.98959
   },
   {
-   "name": "Sirkeci kababxanası",
+   "name": "Sirkeci Kebapçısı",
    "category": "yemek",
    "sub": "kebab",
    "service": "Kuzu tandır",
@@ -2527,7 +3988,7 @@
    "lon": 28.97863
   },
   {
-   "name": "Üsküdar kababxanası",
+   "name": "Üsküdar Kebapçısı",
    "category": "yemek",
    "sub": "kebab",
    "service": "Qarışıq manqal (karışık ızgara, 2 nəfər)",
@@ -2540,7 +4001,7 @@
    "lon": 29.01899
   },
   {
-   "name": "Balat kababxanası",
+   "name": "Balat Kebapçısı",
    "category": "yemek",
    "sub": "kebab",
    "service": "Qarışıq manqal (karışık ızgara, 2 nəfər)",
@@ -2553,7 +4014,7 @@
    "lon": 28.95272
   },
   {
-   "name": "Sirkeci küçə yeməkləri",
+   "name": "Sirkeci Sokak Lezzetleri",
    "category": "yemek",
    "sub": "kuce",
    "service": "Simit",
@@ -2566,7 +4027,7 @@
    "lon": 28.97287
   },
   {
-   "name": "Laleli küçə yeməkləri",
+   "name": "Laleli Sokak Lezzetleri",
    "category": "yemek",
    "sub": "kuce",
    "service": "Simit",
@@ -2579,7 +4040,7 @@
    "lon": 28.96097
   },
   {
-   "name": "Sirkeci küçə yeməkləri",
+   "name": "Sirkeci Sokak Lezzetleri",
    "category": "yemek",
    "sub": "kuce",
    "service": "Balıq çörək (balık ekmek)",
@@ -2592,7 +4053,7 @@
    "lon": 28.97283
   },
   {
-   "name": "Eminönü küçə yeməkləri",
+   "name": "Eminönü Sokak Lezzetleri",
    "category": "yemek",
    "sub": "kuce",
    "service": "Balıq çörək (balık ekmek)",
@@ -2605,7 +4066,7 @@
    "lon": 28.96943
   },
   {
-   "name": "Galata küçə yeməkləri",
+   "name": "Galata Sokak Lezzetleri",
    "category": "yemek",
    "sub": "kuce",
    "service": "Midye dolma (doldurulmuş midye)",
@@ -2618,7 +4079,7 @@
    "lon": 28.97128
   },
   {
-   "name": "Ortaköy küçə yeməkləri",
+   "name": "Ortaköy Sokak Lezzetleri",
    "category": "yemek",
    "sub": "kuce",
    "service": "Midye dolma (doldurulmuş midye)",
@@ -2631,7 +4092,7 @@
    "lon": 29.0308
   },
   {
-   "name": "Sultanahmet küçə yeməkləri",
+   "name": "Sultanahmet Sokak Lezzetleri",
    "category": "yemek",
    "sub": "kuce",
    "service": "Kokoreç (yarım çörək)",
@@ -2644,7 +4105,7 @@
    "lon": 28.9728
   },
   {
-   "name": "Karaköy küçə yeməkləri",
+   "name": "Karaköy Sokak Lezzetleri",
    "category": "yemek",
    "sub": "kuce",
    "service": "Kokoreç (yarım çörək)",
@@ -2657,7 +4118,7 @@
    "lon": 28.9721
   },
   {
-   "name": "Eminönü küçə yeməkləri",
+   "name": "Eminönü Sokak Lezzetleri",
    "category": "yemek",
    "sub": "kuce",
    "service": "Kumpir",
@@ -2670,7 +4131,7 @@
    "lon": 28.97307
   },
   {
-   "name": "Galata küçə yeməkləri",
+   "name": "Galata Sokak Lezzetleri",
    "category": "yemek",
    "sub": "kuce",
    "service": "Kumpir",
@@ -2683,7 +4144,7 @@
    "lon": 28.97018
   },
   {
-   "name": "Nişantaşı küçə yeməkləri",
+   "name": "Nişantaşı Sokak Lezzetleri",
    "category": "yemek",
    "sub": "kuce",
    "service": "Qovrulmuş şabalıd (kestane, 100 q)",
@@ -2696,7 +4157,7 @@
    "lon": 28.98997
   },
   {
-   "name": "Sultanahmet küçə yeməkləri",
+   "name": "Sultanahmet Sokak Lezzetleri",
    "category": "yemek",
    "sub": "kuce",
    "service": "Qovrulmuş şabalıd (kestane, 100 q)",
@@ -2709,7 +4170,7 @@
    "lon": 28.97186
   },
   {
-   "name": "Balat küçə yeməkləri",
+   "name": "Balat Sokak Lezzetleri",
    "category": "yemek",
    "sub": "kuce",
    "service": "Qarğıdalı (mısır)",
@@ -2722,7 +4183,7 @@
    "lon": 28.95331
   },
   {
-   "name": "Sultanahmet küçə yeməkləri",
+   "name": "Sultanahmet Sokak Lezzetleri",
    "category": "yemek",
    "sub": "kuce",
    "service": "Qarğıdalı (mısır)",
@@ -2735,7 +4196,7 @@
    "lon": 28.9744
   },
   {
-   "name": "Fatih küçə yeməkləri",
+   "name": "Fatih Sokak Lezzetleri",
    "category": "yemek",
    "sub": "kuce",
    "service": "Islak hamburger",
@@ -2748,7 +4209,7 @@
    "lon": 28.93681
   },
   {
-   "name": "Sirkeci küçə yeməkləri",
+   "name": "Sirkeci Sokak Lezzetleri",
    "category": "yemek",
    "sub": "kuce",
    "service": "Islak hamburger",
@@ -2761,7 +4222,7 @@
    "lon": 28.9774
   },
   {
-   "name": "Karaköy küçə yeməkləri",
+   "name": "Karaköy Sokak Lezzetleri",
    "category": "yemek",
    "sub": "kuce",
    "service": "Tantuni",
@@ -2774,7 +4235,7 @@
    "lon": 28.97482
   },
   {
-   "name": "Taksim küçə yeməkləri",
+   "name": "Taksim Sokak Lezzetleri",
    "category": "yemek",
    "sub": "kuce",
    "service": "Tantuni",
@@ -2787,7 +4248,7 @@
    "lon": 28.98991
   },
   {
-   "name": "Balat küçə yeməkləri",
+   "name": "Balat Sokak Lezzetleri",
    "category": "yemek",
    "sub": "kuce",
    "service": "Çiğ köftə dürüm",
@@ -2800,7 +4261,7 @@
    "lon": 28.9497
   },
   {
-   "name": "Beyazıt küçə yeməkləri",
+   "name": "Beyazıt Sokak Lezzetleri",
    "category": "yemek",
    "sub": "kuce",
    "service": "Çiğ köftə dürüm",
@@ -2813,7 +4274,7 @@
    "lon": 28.96779
   },
   {
-   "name": "Beşiktaş küçə yeməkləri",
+   "name": "Beşiktaş Sokak Lezzetleri",
    "category": "yemek",
    "sub": "kuce",
    "service": "Börək (su böreği, porsiya)",
@@ -2826,7 +4287,7 @@
    "lon": 29.00742
   },
   {
-   "name": "Kadıköy küçə yeməkləri",
+   "name": "Kadıköy Sokak Lezzetleri",
    "category": "yemek",
    "sub": "kuce",
    "service": "Börək (su böreği, porsiya)",
@@ -2839,7 +4300,7 @@
    "lon": 29.03141
   },
   {
-   "name": "Laleli küçə yeməkləri",
+   "name": "Laleli Sokak Lezzetleri",
    "category": "yemek",
    "sub": "kuce",
    "service": "Poğaça",
@@ -2852,7 +4313,7 @@
    "lon": 28.95569
   },
   {
-   "name": "Galata küçə yeməkləri",
+   "name": "Galata Sokak Lezzetleri",
    "category": "yemek",
    "sub": "kuce",
    "service": "Poğaça",
@@ -2865,7 +4326,7 @@
    "lon": 28.97717
   },
   {
-   "name": "Ortaköy küçə yeməkləri",
+   "name": "Ortaköy Sokak Lezzetleri",
    "category": "yemek",
    "sub": "kuce",
    "service": "Balıq dürüm",
@@ -2878,7 +4339,7 @@
    "lon": 29.03173
   },
   {
-   "name": "Şişli küçə yeməkləri",
+   "name": "Şişli Sokak Lezzetleri",
    "category": "yemek",
    "sub": "kuce",
    "service": "Balıq dürüm",
@@ -2891,7 +4352,7 @@
    "lon": 28.99153
   },
   {
-   "name": "Taksim küçə yeməkləri",
+   "name": "Taksim Sokak Lezzetleri",
    "category": "yemek",
    "sub": "kuce",
    "service": "Kumru sendviç",
@@ -2904,7 +4365,7 @@
    "lon": 28.98095
   },
   {
-   "name": "Kadıköy küçə yeməkləri",
+   "name": "Kadıköy Sokak Lezzetleri",
    "category": "yemek",
    "sub": "kuce",
    "service": "Kumru sendviç",
@@ -2917,7 +4378,7 @@
    "lon": 29.02636
   },
   {
-   "name": "Sultanahmet pidəxanası",
+   "name": "Sultanahmet Pide Salonu",
    "category": "yemek",
    "sub": "pide",
    "service": "Lahmacun",
@@ -2930,7 +4391,7 @@
    "lon": 28.97787
   },
   {
-   "name": "Eminönü pidəxanası",
+   "name": "Eminönü Pide Salonu",
    "category": "yemek",
    "sub": "pide",
    "service": "Qiyməli pide (kıymalı)",
@@ -2943,7 +4404,7 @@
    "lon": 28.96859
   },
   {
-   "name": "Karaköy pidəxanası",
+   "name": "Karaköy Pide Salonu",
    "category": "yemek",
    "sub": "pide",
    "service": "Pendirli pide (kaşarlı)",
@@ -2956,7 +4417,7 @@
    "lon": 28.97657
   },
   {
-   "name": "Cihangir pidəxanası",
+   "name": "Cihangir Pide Salonu",
    "category": "yemek",
    "sub": "pide",
    "service": "Qarışıq pide (karışık)",
@@ -2969,7 +4430,7 @@
    "lon": 28.98018
   },
   {
-   "name": "Sultanahmet pidəxanası",
+   "name": "Sultanahmet Pide Salonu",
    "category": "yemek",
    "sub": "pide",
    "service": "Kuşbaşılı pide",
@@ -2982,7 +4443,7 @@
    "lon": 28.98148
   },
   {
-   "name": "Laleli pidəxanası",
+   "name": "Laleli Pide Salonu",
    "category": "yemek",
    "sub": "pide",
    "service": "Gözləmə (gözleme)",
@@ -2995,7 +4456,7 @@
    "lon": 28.9598
   },
   {
-   "name": "Karaköy balıq restoranı",
+   "name": "Karaköy Balık Evi",
    "category": "yemek",
    "sub": "balik",
    "service": "Levrək / çipura (porsiya)",
@@ -3008,7 +4469,7 @@
    "lon": 28.97954
   },
   {
-   "name": "Kadıköy balıq restoranı",
+   "name": "Kadıköy Balık Evi",
    "category": "yemek",
    "sub": "balik",
    "service": "Hamsi tava",
@@ -3021,7 +4482,7 @@
    "lon": 29.02428
   },
   {
-   "name": "Beşiktaş balıq restoranı",
+   "name": "Beşiktaş Balık Evi",
    "category": "yemek",
    "sub": "balik",
    "service": "Kalamar tava",
@@ -3034,7 +4495,7 @@
    "lon": 29.00507
   },
   {
-   "name": "Eminönü balıq restoranı",
+   "name": "Eminönü Balık Evi",
    "category": "yemek",
    "sub": "balik",
    "service": "Midye tava",
@@ -3047,7 +4508,7 @@
    "lon": 28.97215
   },
   {
-   "name": "Büyükada balıq restoranı",
+   "name": "Büyükada Balık Evi",
    "category": "yemek",
    "sub": "balik",
    "service": "Karides güveç",
@@ -3060,7 +4521,7 @@
    "lon": 29.126
   },
   {
-   "name": "Bebek balıq restoranı",
+   "name": "Bebek Balık Evi",
    "category": "yemek",
    "sub": "balik",
    "service": "Balıq şorbası",
@@ -3073,7 +4534,7 @@
    "lon": 29.04208
   },
   {
-   "name": "Kadıköy lokantası",
+   "name": "Kadıköy Esnaf Lokantası",
    "category": "yemek",
    "sub": "ev",
    "service": "Mərcimək şorbası",
@@ -3086,7 +4547,7 @@
    "lon": 29.02853
   },
   {
-   "name": "Sirkeci lokantası",
+   "name": "Sirkeci Esnaf Lokantası",
    "category": "yemek",
    "sub": "ev",
    "service": "İşkembe şorbası",
@@ -3099,7 +4560,7 @@
    "lon": 28.97532
   },
   {
-   "name": "Moda lokantası",
+   "name": "Moda Esnaf Lokantası",
    "category": "yemek",
    "sub": "ev",
    "service": "Quru lobya + plov (kuru fasulye pilav)",
@@ -3112,7 +4573,7 @@
    "lon": 29.02102
   },
   {
-   "name": "Kadıköy lokantası",
+   "name": "Kadıköy Esnaf Lokantası",
    "category": "yemek",
    "sub": "ev",
    "service": "Karnıyarık",
@@ -3125,7 +4586,7 @@
    "lon": 29.0264
   },
   {
-   "name": "Sirkeci lokantası",
+   "name": "Sirkeci Esnaf Lokantası",
    "category": "yemek",
    "sub": "ev",
    "service": "Mantı",
@@ -3138,7 +4599,7 @@
    "lon": 28.97912
   },
   {
-   "name": "Sultanahmet lokantası",
+   "name": "Sultanahmet Esnaf Lokantası",
    "category": "yemek",
    "sub": "ev",
    "service": "Etli noxud (etli nohut)",
@@ -3151,7 +4612,7 @@
    "lon": 28.97416
   },
   {
-   "name": "Taksim lokantası",
+   "name": "Taksim Esnaf Lokantası",
    "category": "yemek",
    "sub": "ev",
    "service": "Hünkar bəyəndi",
@@ -3164,7 +4625,7 @@
    "lon": 28.98218
   },
   {
-   "name": "Eminönü lokantası",
+   "name": "Eminönü Esnaf Lokantası",
    "category": "yemek",
    "sub": "ev",
    "service": "Dolma / sarma (zeytinyağlı)",
@@ -3177,7 +4638,7 @@
    "lon": 28.96762
   },
   {
-   "name": "Balat kahvaltı evi",
+   "name": "Balat Kahvaltı Evi",
    "category": "yemek",
    "sub": "seher",
    "service": "Serpme kahvaltı (1 nəfər)",
@@ -3190,7 +4651,7 @@
    "lon": 28.94466
   },
   {
-   "name": "Üsküdar kahvaltı evi",
+   "name": "Üsküdar Kahvaltı Evi",
    "category": "yemek",
    "sub": "seher",
    "service": "Menemen",
@@ -3203,7 +4664,7 @@
    "lon": 29.01236
   },
   {
-   "name": "Üsküdar kahvaltı evi",
+   "name": "Üsküdar Kahvaltı Evi",
    "category": "yemek",
    "sub": "seher",
    "service": "Simit + çay",
@@ -3216,7 +4677,7 @@
    "lon": 29.01189
   },
   {
-   "name": "Balat kahvaltı evi",
+   "name": "Balat Kahvaltı Evi",
    "category": "yemek",
    "sub": "seher",
    "service": "Sucuklu yumurta",
@@ -3229,7 +4690,7 @@
    "lon": 28.94578
   },
   {
-   "name": "Balat kahvaltı evi",
+   "name": "Balat Kahvaltı Evi",
    "category": "yemek",
    "sub": "seher",
    "service": "Kaymak + bal",
@@ -3242,7 +4703,7 @@
    "lon": 28.94545
   },
   {
-   "name": "Fatih Azərbaycan mətbəxi",
+   "name": "Fatih Azerbaycan Mutfağı",
    "category": "yemek",
    "sub": "azeri",
    "service": "Qutab",
@@ -3255,7 +4716,7 @@
    "lon": 28.93954
   },
   {
-   "name": "Kadıköy Azərbaycan mətbəxi",
+   "name": "Kadıköy Azerbaycan Mutfağı",
    "category": "yemek",
    "sub": "azeri",
    "service": "Plov (şah plov)",
@@ -3268,7 +4729,7 @@
    "lon": 29.03165
   },
   {
-   "name": "Kadıköy Azərbaycan mətbəxi",
+   "name": "Kadıköy Azerbaycan Mutfağı",
    "category": "yemek",
    "sub": "azeri",
    "service": "Düşbərə",
@@ -3281,7 +4742,7 @@
    "lon": 29.02394
   },
   {
-   "name": "Laleli Azərbaycan mətbəxi",
+   "name": "Laleli Azerbaycan Mutfağı",
    "category": "yemek",
    "sub": "azeri",
    "service": "Dolma (yarpaq)",
@@ -3294,7 +4755,7 @@
    "lon": 28.95322
   },
   {
-   "name": "Fatih Azərbaycan mətbəxi",
+   "name": "Fatih Azerbaycan Mutfağı",
    "category": "yemek",
    "sub": "azeri",
    "service": "Lülə kabab",
@@ -3307,7 +4768,7 @@
    "lon": 28.9349
   },
   {
-   "name": "Galata vegan kafesi",
+   "name": "Galata Vegan Kafe",
    "category": "yemek",
    "sub": "vegan",
    "service": "Falafel dürüm",
@@ -3320,7 +4781,7 @@
    "lon": 28.97752
   },
   {
-   "name": "Galata vegan kafesi",
+   "name": "Galata Vegan Kafe",
    "category": "yemek",
    "sub": "vegan",
    "service": "Vegan gündəlik menyu",
@@ -3333,7 +4794,7 @@
    "lon": 28.9771
   },
   {
-   "name": "Beşiktaş vegan kafesi",
+   "name": "Beşiktaş Vegan Kafe",
    "category": "yemek",
    "sub": "vegan",
    "service": "Mercimek köftəsi",
@@ -3346,7 +4807,7 @@
    "lon": 29.00402
   },
   {
-   "name": "Kadıköy vegan kafesi",
+   "name": "Kadıköy Vegan Kafe",
    "category": "yemek",
    "sub": "vegan",
    "service": "Zeytinyağlı yeməklər boşqabı",
@@ -3359,7 +4820,7 @@
    "lon": 29.02355
   },
   {
-   "name": "Laleli şirniyyatçısı",
+   "name": "Laleli Tatlıcısı",
    "category": "sirniyyat",
    "sub": "sirin",
    "service": "Fıstıqlı paxlava (porsiya)",
@@ -3372,7 +4833,7 @@
    "lon": 28.95844
   },
   {
-   "name": "Cihangir şirniyyatçısı",
+   "name": "Cihangir Tatlıcısı",
    "category": "sirniyyat",
    "sub": "sirin",
    "service": "Fıstıqlı paxlava (porsiya)",
@@ -3385,7 +4846,7 @@
    "lon": 28.98216
   },
   {
-   "name": "Karaköy şirniyyatçısı",
+   "name": "Karaköy Tatlıcısı",
    "category": "sirniyyat",
    "sub": "sirin",
    "service": "Paxlava kiloqramla",
@@ -3398,7 +4859,7 @@
    "lon": 28.98068
   },
   {
-   "name": "Beşiktaş şirniyyatçısı",
+   "name": "Beşiktaş Tatlıcısı",
    "category": "sirniyyat",
    "sub": "sirin",
    "service": "Paxlava kiloqramla",
@@ -3411,7 +4872,7 @@
    "lon": 29.00958
   },
   {
-   "name": "Sultanahmet şirniyyatçısı",
+   "name": "Sultanahmet Tatlıcısı",
    "category": "sirniyyat",
    "sub": "sirin",
    "service": "Künefe",
@@ -3424,7 +4885,7 @@
    "lon": 28.97691
   },
   {
-   "name": "Beyazıt şirniyyatçısı",
+   "name": "Beyazıt Tatlıcısı",
    "category": "sirniyyat",
    "sub": "sirin",
    "service": "Künefe",
@@ -3437,7 +4898,7 @@
    "lon": 28.96837
   },
   {
-   "name": "Karaköy şirniyyatçısı",
+   "name": "Karaköy Tatlıcısı",
    "category": "sirniyyat",
    "sub": "sirin",
    "service": "Maraş dondurması",
@@ -3450,7 +4911,7 @@
    "lon": 28.98082
   },
   {
-   "name": "Beşiktaş şirniyyatçısı",
+   "name": "Beşiktaş Tatlıcısı",
    "category": "sirniyyat",
    "sub": "sirin",
    "service": "Maraş dondurması",
@@ -3463,7 +4924,7 @@
    "lon": 29.00972
   },
   {
-   "name": "Balat şirniyyatçısı",
+   "name": "Balat Tatlıcısı",
    "category": "sirniyyat",
    "sub": "sirin",
    "service": "Sütlaç",
@@ -3476,7 +4937,7 @@
    "lon": 28.94677
   },
   {
-   "name": "Sultanahmet şirniyyatçısı",
+   "name": "Sultanahmet Tatlıcısı",
    "category": "sirniyyat",
    "sub": "sirin",
    "service": "Sütlaç",
@@ -3489,7 +4950,7 @@
    "lon": 28.98167
   },
   {
-   "name": "Şişli şirniyyatçısı",
+   "name": "Şişli Tatlıcısı",
    "category": "sirniyyat",
    "sub": "sirin",
    "service": "Kazandibi",
@@ -3502,7 +4963,7 @@
    "lon": 28.99038
   },
   {
-   "name": "Fatih şirniyyatçısı",
+   "name": "Fatih Tatlıcısı",
    "category": "sirniyyat",
    "sub": "sirin",
    "service": "Kazandibi",
@@ -3515,7 +4976,7 @@
    "lon": 28.94328
   },
   {
-   "name": "Cihangir şirniyyatçısı",
+   "name": "Cihangir Tatlıcısı",
    "category": "sirniyyat",
    "sub": "sirin",
    "service": "Lokma",
@@ -3528,7 +4989,7 @@
    "lon": 28.97935
   },
   {
-   "name": "Moda şirniyyatçısı",
+   "name": "Moda Tatlıcısı",
    "category": "sirniyyat",
    "sub": "sirin",
    "service": "Lokma",
@@ -3541,7 +5002,7 @@
    "lon": 29.02526
   },
   {
-   "name": "Karaköy şirniyyatçısı",
+   "name": "Karaköy Tatlıcısı",
    "category": "sirniyyat",
    "sub": "sirin",
    "service": "Lokum (porsiya)",
@@ -3554,7 +5015,7 @@
    "lon": 28.98119
   },
   {
-   "name": "Beşiktaş şirniyyatçısı",
+   "name": "Beşiktaş Tatlıcısı",
    "category": "sirniyyat",
    "sub": "sirin",
    "service": "Lokum (porsiya)",
@@ -3567,7 +5028,7 @@
    "lon": 29.00453
   },
   {
-   "name": "Ortaköy şirniyyatçısı",
+   "name": "Ortaköy Tatlıcısı",
    "category": "sirniyyat",
    "sub": "sirin",
    "service": "Trileçe",
@@ -3580,7 +5041,7 @@
    "lon": 29.02726
   },
   {
-   "name": "Şişli şirniyyatçısı",
+   "name": "Şişli Tatlıcısı",
    "category": "sirniyyat",
    "sub": "sirin",
    "service": "Trileçe",
@@ -3593,7 +5054,7 @@
    "lon": 28.98705
   },
   {
-   "name": "Kadıköy çayxanası",
+   "name": "Kadıköy Çay Bahçesi",
    "category": "sirniyyat",
    "sub": "icki",
    "service": "Türk çayı (stəkan)",
@@ -3606,7 +5067,7 @@
    "lon": 29.02632
   },
   {
-   "name": "Üsküdar çayxanası",
+   "name": "Üsküdar Çay Bahçesi",
    "category": "sirniyyat",
    "sub": "icki",
    "service": "Türk çayı (stəkan)",
@@ -3619,7 +5080,7 @@
    "lon": 29.01711
   },
   {
-   "name": "Cihangir çayxanası",
+   "name": "Cihangir Çay Bahçesi",
    "category": "sirniyyat",
    "sub": "icki",
    "service": "Türk qəhvəsi",
@@ -3632,7 +5093,7 @@
    "lon": 28.97967
   },
   {
-   "name": "Ortaköy çayxanası",
+   "name": "Ortaköy Çay Bahçesi",
    "category": "sirniyyat",
    "sub": "icki",
    "service": "Türk qəhvəsi",
@@ -3645,7 +5106,7 @@
    "lon": 29.03076
   },
   {
-   "name": "Cihangir çayxanası",
+   "name": "Cihangir Çay Bahçesi",
    "category": "sirniyyat",
    "sub": "icki",
    "service": "Salep",
@@ -3658,7 +5119,7 @@
    "lon": 28.98265
   },
   {
-   "name": "Moda çayxanası",
+   "name": "Moda Çay Bahçesi",
    "category": "sirniyyat",
    "sub": "icki",
    "service": "Salep",
@@ -3671,7 +5132,7 @@
    "lon": 29.02475
   },
   {
-   "name": "Eminönü çayxanası",
+   "name": "Eminönü Çay Bahçesi",
    "category": "sirniyyat",
    "sub": "icki",
    "service": "Boza",
@@ -3684,7 +5145,7 @@
    "lon": 28.96617
   },
   {
-   "name": "Laleli çayxanası",
+   "name": "Laleli Çay Bahçesi",
    "category": "sirniyyat",
    "sub": "icki",
    "service": "Boza",
@@ -3697,7 +5158,7 @@
    "lon": 28.95307
   },
   {
-   "name": "Şişli çayxanası",
+   "name": "Şişli Çay Bahçesi",
    "category": "sirniyyat",
    "sub": "icki",
    "service": "Ayran",
@@ -3710,7 +5171,7 @@
    "lon": 28.99164
   },
   {
-   "name": "Sirkeci çayxanası",
+   "name": "Sirkeci Çay Bahçesi",
    "category": "sirniyyat",
    "sub": "icki",
    "service": "Ayran",
@@ -3723,7 +5184,7 @@
    "lon": 28.97765
   },
   {
-   "name": "Beyazıt çayxanası",
+   "name": "Beyazıt Çay Bahçesi",
    "category": "sirniyyat",
    "sub": "icki",
    "service": "Təzə nar suyu",
@@ -3736,7 +5197,7 @@
    "lon": 28.96434
   },
   {
-   "name": "Taksim çayxanası",
+   "name": "Taksim Çay Bahçesi",
    "category": "sirniyyat",
    "sub": "icki",
    "service": "Təzə nar suyu",
@@ -3749,7 +5210,7 @@
    "lon": 28.98044
   },
   {
-   "name": "Karaköy çayxanası",
+   "name": "Karaköy Çay Bahçesi",
    "category": "sirniyyat",
    "sub": "icki",
    "service": "Təzə portağal suyu",
@@ -3762,7 +5223,7 @@
    "lon": 28.98077
   },
   {
-   "name": "Taksim çayxanası",
+   "name": "Taksim Çay Bahçesi",
    "category": "sirniyyat",
    "sub": "icki",
    "service": "Təzə portağal suyu",
@@ -3775,7 +5236,7 @@
    "lon": 28.98936
   },
   {
-   "name": "Moda çayxanası",
+   "name": "Moda Çay Bahçesi",
    "category": "sirniyyat",
    "sub": "icki",
    "service": "Şalgam",
@@ -3788,7 +5249,7 @@
    "lon": 29.03045
   },
   {
-   "name": "Şişli çayxanası",
+   "name": "Şişli Çay Bahçesi",
    "category": "sirniyyat",
    "sub": "icki",
    "service": "Şalgam",
@@ -3801,7 +5262,7 @@
    "lon": 28.98305
   },
   {
-   "name": "Şişli çayxanası",
+   "name": "Şişli Çay Bahçesi",
    "category": "sirniyyat",
    "sub": "icki",
    "service": "Nargilə (qəlyan)",
@@ -3814,7 +5275,7 @@
    "lon": 28.98442
   },
   {
-   "name": "Sirkeci çayxanası",
+   "name": "Sirkeci Çay Bahçesi",
    "category": "sirniyyat",
    "sub": "icki",
    "service": "Nargilə (qəlyan)",
@@ -3827,7 +5288,7 @@
    "lon": 28.97282
   },
   {
-   "name": "Cihangir hosteli",
+   "name": "Cihangir Hostel",
    "category": "qalma",
    "sub": "hostel",
    "service": "Hostel yataq yeri (ümumi otaq)",
@@ -3840,7 +5301,7 @@
    "lon": 28.9793
   },
   {
-   "name": "Karaköy hosteli",
+   "name": "Karaköy Hostel",
    "category": "qalma",
    "sub": "hostel",
    "service": "Hostel yataq yeri (ümumi otaq)",
@@ -3853,7 +5314,7 @@
    "lon": 28.97685
   },
   {
-   "name": "Taksim hosteli",
+   "name": "Taksim Hostel",
    "category": "qalma",
    "sub": "hostel",
    "service": "Hostel özəl otaq",
@@ -3866,7 +5327,7 @@
    "lon": 28.98545
   },
   {
-   "name": "Galata hosteli",
+   "name": "Galata Hostel",
    "category": "qalma",
    "sub": "hostel",
    "service": "Hostel özəl otaq",
@@ -3879,7 +5340,7 @@
    "lon": 28.97794
   },
   {
-   "name": "Beşiktaş oteli",
+   "name": "Beşiktaş Otel",
    "category": "qalma",
    "sub": "otel",
    "service": "2–3 ulduzlu otel (2 nəfərlik otaq)",
@@ -3892,7 +5353,7 @@
    "lon": 29.00756
   },
   {
-   "name": "Sultanahmet oteli",
+   "name": "Sultanahmet Otel",
    "category": "qalma",
    "sub": "otel",
    "service": "2–3 ulduzlu otel (2 nəfərlik otaq)",
@@ -3905,7 +5366,7 @@
    "lon": 28.97665
   },
   {
-   "name": "Nişantaşı oteli",
+   "name": "Nişantaşı Otel",
    "category": "qalma",
    "sub": "otel",
    "service": "4 ulduzlu otel",
@@ -3918,7 +5379,7 @@
    "lon": 28.99074
   },
   {
-   "name": "Taksim oteli",
+   "name": "Taksim Otel",
    "category": "qalma",
    "sub": "otel",
    "service": "4 ulduzlu otel",
@@ -3931,7 +5392,7 @@
    "lon": 28.98845
   },
   {
-   "name": "Beşiktaş oteli",
+   "name": "Beşiktaş Otel",
    "category": "qalma",
    "sub": "otel",
    "service": "5 ulduzlu otel",
@@ -3944,7 +5405,7 @@
    "lon": 29.00343
   },
   {
-   "name": "Karaköy oteli",
+   "name": "Karaköy Otel",
    "category": "qalma",
    "sub": "otel",
    "service": "5 ulduzlu otel",
@@ -3957,7 +5418,7 @@
    "lon": 28.97723
   },
   {
-   "name": "Beşiktaş oteli",
+   "name": "Beşiktaş Otel",
    "category": "qalma",
    "sub": "otel",
    "service": "Butik otel",
@@ -3970,7 +5431,7 @@
    "lon": 29.00416
   },
   {
-   "name": "Sultanahmet oteli",
+   "name": "Sultanahmet Otel",
    "category": "qalma",
    "sub": "otel",
    "service": "Butik otel",
@@ -3983,7 +5444,7 @@
    "lon": 28.97325
   },
   {
-   "name": "Şişli apartları",
+   "name": "Şişli Suites",
    "category": "qalma",
    "sub": "menzil",
    "service": "Günlük apart mənzil (1+1)",
@@ -3996,7 +5457,7 @@
    "lon": 28.98661
   },
   {
-   "name": "Galata apartları",
+   "name": "Galata Suites",
    "category": "qalma",
    "sub": "menzil",
    "service": "Günlük apart mənzil (2+1, ailə)",
@@ -4009,7 +5470,7 @@
    "lon": 28.97719
   },
   {
-   "name": "Beşiktaş apartları",
+   "name": "Beşiktaş Suites",
    "category": "qalma",
    "sub": "menzil",
    "service": "Aylıq mənzil kirayəsi (1+1)",
@@ -4022,7 +5483,7 @@
    "lon": 29.0093
   },
   {
-   "name": "Beşiktaş apartları",
+   "name": "Beşiktaş Suites",
    "category": "qalma",
    "sub": "menzil",
    "service": "Otaq kirayəsi (paylaşımlı mənzil)",
@@ -4035,7 +5496,7 @@
    "lon": 29.00415
   },
   {
-   "name": "Sultanahmet transfer xidməti",
+   "name": "Sultanahmet Transfer",
    "category": "neqliyyat",
    "sub": "transfer",
    "service": "Özəl transfer (hava limanı → mərkəz)",
@@ -4048,7 +5509,7 @@
    "lon": 28.97788
   },
   {
-   "name": "İstanbul Hava Limanı transfer xidməti",
+   "name": "İstanbul Hava Limanı Transfer",
    "category": "neqliyyat",
    "sub": "transfer",
    "service": "VIP minivan transfer (7 nəfər)",
@@ -4061,7 +5522,7 @@
    "lon": 28.75053
   },
   {
-   "name": "İstanbul Hava Limanı transfer xidməti",
+   "name": "İstanbul Hava Limanı Transfer",
    "category": "neqliyyat",
    "sub": "transfer",
    "service": "Hava limanı avtobusu (Havaist/Havabus)",
@@ -4074,7 +5535,7 @@
    "lon": 28.75155
   },
   {
-   "name": "Taksim transfer xidməti",
+   "name": "Taksim Transfer",
    "category": "neqliyyat",
    "sub": "transfer",
    "service": "Taksi (hava limanı → Sultanahmet)",
@@ -4087,7 +5548,7 @@
    "lon": 28.98226
   },
   {
-   "name": "Karaköy nəqliyyat nöqtəsi",
+   "name": "Karaköy Ulaşım Noktası",
    "category": "neqliyyat",
    "sub": "ictimai",
    "service": "İstanbulkart (kart)",
@@ -4100,7 +5561,7 @@
    "lon": 28.97462
   },
   {
-   "name": "Sirkeci nəqliyyat nöqtəsi",
+   "name": "Sirkeci Ulaşım Noktası",
    "category": "neqliyyat",
    "sub": "ictimai",
    "service": "Metro / tramvay / avtobus gedişi",
@@ -4113,7 +5574,7 @@
    "lon": 28.97825
   },
   {
-   "name": "Kadıköy nəqliyyat nöqtəsi",
+   "name": "Kadıköy Ulaşım Noktası",
    "category": "neqliyyat",
    "sub": "ictimai",
    "service": "Bərə (vapur) gedişi",
@@ -4126,7 +5587,7 @@
    "lon": 29.0266
   },
   {
-   "name": "Beşiktaş nəqliyyat nöqtəsi",
+   "name": "Beşiktaş Ulaşım Noktası",
    "category": "neqliyyat",
    "sub": "ictimai",
    "service": "Füniküler / teleferik",
@@ -4139,7 +5600,7 @@
    "lon": 29.00856
   },
   {
-   "name": "Kadıköy nəqliyyat nöqtəsi",
+   "name": "Kadıköy Ulaşım Noktası",
    "category": "neqliyyat",
    "sub": "ictimai",
    "service": "Marmaray gedişi",
@@ -4152,7 +5613,7 @@
    "lon": 29.02785
   },
   {
-   "name": "Şişli icarə məntəqəsi",
+   "name": "Şişli Kiralama",
    "category": "neqliyyat",
    "sub": "icare",
    "service": "Avtomobil icarəsi (ekonom)",
@@ -4165,7 +5626,7 @@
    "lon": 28.9866
   },
   {
-   "name": "Taksim icarə məntəqəsi",
+   "name": "Taksim Kiralama",
    "category": "neqliyyat",
    "sub": "icare",
    "service": "Avtomobil icarəsi (SUV)",
@@ -4178,7 +5639,7 @@
    "lon": 28.98704
   },
   {
-   "name": "Kadıköy icarə məntəqəsi",
+   "name": "Kadıköy Kiralama",
    "category": "neqliyyat",
    "sub": "icare",
    "service": "Sürücülü avtomobil (VIP, gün)",
@@ -4191,7 +5652,7 @@
    "lon": 29.02402
   },
   {
-   "name": "Sultanahmet icarə məntəqəsi",
+   "name": "Sultanahmet Kiralama",
    "category": "neqliyyat",
    "sub": "icare",
    "service": "Elektrik skuter",
@@ -4204,7 +5665,7 @@
    "lon": 28.97827
   },
   {
-   "name": "Taksim icarə məntəqəsi",
+   "name": "Taksim Kiralama",
    "category": "neqliyyat",
    "sub": "icare",
    "service": "Velosiped icarəsi",
@@ -4217,7 +5678,7 @@
    "lon": 28.98076
   },
   {
-   "name": "Moda taksi dayanacağı",
+   "name": "Moda Taksi Durağı",
    "category": "neqliyyat",
    "sub": "taksi",
    "service": "Taksi (şəhər daxili, km)",
@@ -4230,7 +5691,7 @@
    "lon": 29.02411
   },
   {
-   "name": "Karaköy taksi dayanacağı",
+   "name": "Karaköy Taksi Durağı",
    "category": "neqliyyat",
    "sub": "taksi",
    "service": "Taksi (qısa gediş, mərkəz)",
@@ -4243,7 +5704,7 @@
    "lon": 28.97517
   },
   {
-   "name": "Eminönü Boğaz turları",
+   "name": "Eminönü Boğaz Turları",
    "category": "tur",
    "sub": "bogaz",
    "service": "Boğaz turu (ictimai gəmi, 1,5 saat)",
@@ -4256,7 +5717,7 @@
    "lon": 28.97068
   },
   {
-   "name": "Üsküdar Boğaz turları",
+   "name": "Üsküdar Boğaz Turları",
    "category": "tur",
    "sub": "bogaz",
    "service": "Boğaz turu (ictimai gəmi, 1,5 saat)",
@@ -4269,7 +5730,7 @@
    "lon": 29.01923
   },
   {
-   "name": "Ortaköy Boğaz turları",
+   "name": "Ortaköy Boğaz Turları",
    "category": "tur",
    "sub": "bogaz",
    "service": "Gün batımı Boğaz turu",
@@ -4282,7 +5743,7 @@
    "lon": 29.02482
   },
   {
-   "name": "Üsküdar Boğaz turları",
+   "name": "Üsküdar Boğaz Turları",
    "category": "tur",
    "sub": "bogaz",
    "service": "Gün batımı Boğaz turu",
@@ -4295,7 +5756,7 @@
    "lon": 29.01341
   },
   {
-   "name": "Ortaköy Boğaz turları",
+   "name": "Ortaköy Boğaz Turları",
    "category": "tur",
    "sub": "bogaz",
    "service": "Şam yeməyi və şou ilə Boğaz turu",
@@ -4308,7 +5769,7 @@
    "lon": 29.02673
   },
   {
-   "name": "Beşiktaş Boğaz turları",
+   "name": "Beşiktaş Boğaz Turları",
    "category": "tur",
    "sub": "bogaz",
    "service": "Şam yeməyi və şou ilə Boğaz turu",
@@ -4321,7 +5782,7 @@
    "lon": 29.00563
   },
   {
-   "name": "Üsküdar Boğaz turları",
+   "name": "Üsküdar Boğaz Turları",
    "category": "tur",
    "sub": "bogaz",
    "service": "Özəl yaxta (2 saat)",
@@ -4334,7 +5795,7 @@
    "lon": 29.01207
   },
   {
-   "name": "Karaköy Boğaz turları",
+   "name": "Karaköy Boğaz Turları",
    "category": "tur",
    "sub": "bogaz",
    "service": "Özəl yaxta (2 saat)",
@@ -4347,7 +5808,7 @@
    "lon": 28.97736
   },
   {
-   "name": "Sultanahmet tur agentliyi",
+   "name": "Sultanahmet Rehberli Turlar",
    "category": "tur",
    "sub": "seher_turu",
    "service": "Tarixi yarımada piyada turu (gid ilə)",
@@ -4360,7 +5821,7 @@
    "lon": 28.97919
   },
   {
-   "name": "Beyazıt tur agentliyi",
+   "name": "Beyazıt Rehberli Turlar",
    "category": "tur",
    "sub": "seher_turu",
    "service": "Özəl gid (tam gün)",
@@ -4373,7 +5834,7 @@
    "lon": 28.97126
   },
   {
-   "name": "Taksim tur agentliyi",
+   "name": "Taksim Rehberli Turlar",
    "category": "tur",
    "sub": "seher_turu",
    "service": "Yemək turu (street food tour)",
@@ -4386,7 +5847,7 @@
    "lon": 28.98844
   },
   {
-   "name": "Galata tur agentliyi",
+   "name": "Galata Rehberli Turlar",
    "category": "tur",
    "sub": "seher_turu",
    "service": "Asiya tərəfi turu (Kadıköy–Üsküdar)",
@@ -4399,7 +5860,7 @@
    "lon": 28.96929
   },
   {
-   "name": "Sirkeci tur agentliyi",
+   "name": "Sirkeci Rehberli Turlar",
    "category": "tur",
    "sub": "seher_turu",
    "service": "Balat və Fener piyada turu",
@@ -4412,7 +5873,7 @@
    "lon": 28.97903
   },
   {
-   "name": "Laleli tur agentliyi",
+   "name": "Laleli Turizm Acentesi",
    "category": "tur",
    "sub": "gunluk",
    "service": "Adalar turu (Büyükada, günlük)",
@@ -4425,7 +5886,7 @@
    "lon": 28.95757
   },
   {
-   "name": "Sultanahmet tur agentliyi",
+   "name": "Sultanahmet Turizm Acentesi",
    "category": "tur",
    "sub": "gunluk",
    "service": "Bursa və Uludağ turu",
@@ -4438,7 +5899,7 @@
    "lon": 28.97354
   },
   {
-   "name": "Eminönü tur agentliyi",
+   "name": "Eminönü Turizm Acentesi",
    "category": "tur",
    "sub": "gunluk",
    "service": "Sapanca və Maşukiye turu",
@@ -4451,7 +5912,7 @@
    "lon": 28.96785
   },
   {
-   "name": "Taksim tur agentliyi",
+   "name": "Taksim Turizm Acentesi",
    "category": "tur",
    "sub": "gunluk",
    "service": "Kapadokya turu (2 gün, uçuşla)",
@@ -4464,7 +5925,7 @@
    "lon": 28.98711
   },
   {
-   "name": "Laleli tur agentliyi",
+   "name": "Laleli Turizm Acentesi",
    "category": "tur",
    "sub": "gunluk",
    "service": "Şile və Ağva turu",
@@ -4477,7 +5938,7 @@
    "lon": 28.95611
   },
   {
-   "name": "Ortaköy fotostudiyası",
+   "name": "Ortaköy Foto Stüdyo",
    "category": "tur",
    "sub": "foto",
    "service": "Osmanlı geyimində fotosessiya",
@@ -4490,7 +5951,7 @@
    "lon": 29.02259
   },
   {
-   "name": "Balat fotostudiyası",
+   "name": "Balat Foto Stüdyo",
    "category": "tur",
    "sub": "foto",
    "service": "Fotoqraf (1 saat, şəhərdə)",
@@ -4503,7 +5964,7 @@
    "lon": 28.94478
   },
   {
-   "name": "Galata fotostudiyası",
+   "name": "Galata Foto Stüdyo",
    "category": "tur",
    "sub": "foto",
    "service": "Uçan don (flying dress) fotosessiyası",
@@ -4516,7 +5977,7 @@
    "lon": 28.97329
   },
   {
-   "name": "Beşiktaş bilet kassası",
+   "name": "Beşiktaş Bilet Gişesi",
    "category": "bilet",
    "sub": "muzey",
    "service": "Ayasofya (qalereya bileti)",
@@ -4529,7 +5990,7 @@
    "lon": 29.0106
   },
   {
-   "name": "Karaköy bilet kassası",
+   "name": "Karaköy Bilet Gişesi",
    "category": "bilet",
    "sub": "muzey",
    "service": "Topqapı sarayı (Harem daxil)",
@@ -4542,7 +6003,7 @@
    "lon": 28.97404
   },
   {
-   "name": "Sultanahmet bilet kassası",
+   "name": "Sultanahmet Bilet Gişesi",
    "category": "bilet",
    "sub": "muzey",
    "service": "Yerebatan sarnıcı",
@@ -4555,7 +6016,7 @@
    "lon": 28.97726
   },
   {
-   "name": "Sultanahmet bilet kassası",
+   "name": "Sultanahmet Bilet Gişesi",
    "category": "bilet",
    "sub": "muzey",
    "service": "Dolmabahçe sarayı",
@@ -4568,7 +6029,7 @@
    "lon": 28.97808
   },
   {
-   "name": "Sultanahmet bilet kassası",
+   "name": "Sultanahmet Bilet Gişesi",
    "category": "bilet",
    "sub": "muzey",
    "service": "Qalata qülləsi",
@@ -4581,7 +6042,7 @@
    "lon": 28.97312
   },
   {
-   "name": "Galata bilet kassası",
+   "name": "Galata Bilet Gişesi",
    "category": "bilet",
    "sub": "muzey",
    "service": "Arxeologiya muzeyləri",
@@ -4594,7 +6055,7 @@
    "lon": 28.97265
   },
   {
-   "name": "Eminönü bilet kassası",
+   "name": "Eminönü Bilet Gişesi",
    "category": "bilet",
    "sub": "muzey",
    "service": "Türk və İslam əsərləri muzeyi",
@@ -4607,7 +6068,7 @@
    "lon": 28.97012
   },
   {
-   "name": "Sultanahmet bilet kassası",
+   "name": "Sultanahmet Bilet Gişesi",
    "category": "bilet",
    "sub": "muzey",
    "service": "İstanbul Modern",
@@ -4620,7 +6081,7 @@
    "lon": 28.97722
   },
   {
-   "name": "Sultanahmet bilet kassası",
+   "name": "Sultanahmet Bilet Gişesi",
    "category": "bilet",
    "sub": "muzey",
    "service": "Rahmi M. Koç muzeyi",
@@ -4633,7 +6094,7 @@
    "lon": 28.97223
   },
   {
-   "name": "Eminönü bilet kassası",
+   "name": "Eminönü Bilet Gişesi",
    "category": "bilet",
    "sub": "muzey",
    "service": "Panorama 1453 muzeyi",
@@ -4646,7 +6107,7 @@
    "lon": 28.96838
   },
   {
-   "name": "Eminönü bilet kassası",
+   "name": "Eminönü Bilet Gişesi",
    "category": "bilet",
    "sub": "muzey",
    "service": "Muzey Kart İstanbul (5 gün)",
@@ -4659,7 +6120,7 @@
    "lon": 28.97028
   },
   {
-   "name": "Şişli şou salonu",
+   "name": "Şişli Gösteri Salonu",
    "category": "bilet",
    "sub": "sou",
    "service": "Dərviş səması şousu (sema)",
@@ -4672,7 +6133,7 @@
    "lon": 28.98631
   },
   {
-   "name": "Beşiktaş şou salonu",
+   "name": "Beşiktaş Gösteri Salonu",
    "category": "bilet",
    "sub": "sou",
    "service": "Türk gecəsi şousu (şam yeməyi ilə)",
@@ -4685,7 +6146,7 @@
    "lon": 29.01126
   },
   {
-   "name": "Sultanahmet şou salonu",
+   "name": "Sultanahmet Gösteri Salonu",
    "category": "bilet",
    "sub": "sou",
    "service": "Futbol oyunu bileti",
@@ -4698,7 +6159,7 @@
    "lon": 28.97814
   },
   {
-   "name": "Beşiktaş şou salonu",
+   "name": "Beşiktaş Gösteri Salonu",
    "category": "bilet",
    "sub": "sou",
    "service": "İstanbul akvariumu",
@@ -4711,7 +6172,7 @@
    "lon": 29.00396
   },
   {
-   "name": "Sirkeci şou salonu",
+   "name": "Sirkeci Gösteri Salonu",
    "category": "bilet",
    "sub": "sou",
    "service": "Miniatürk",
@@ -4724,7 +6185,7 @@
    "lon": 28.97681
   },
   {
-   "name": "Taksim şou salonu",
+   "name": "Taksim Gösteri Salonu",
    "category": "bilet",
    "sub": "sou",
    "service": "Çamlıca qülləsi seyr terası",
@@ -4737,7 +6198,7 @@
    "lon": 28.98089
   },
   {
-   "name": "Fatih hamamı",
+   "name": "Fatih Hamamı",
    "category": "hamam",
    "sub": "hamam",
    "service": "Tarixi hamam paketi (kese + köpük + masaj)",
@@ -4750,7 +6211,7 @@
    "lon": 28.94407
   },
   {
-   "name": "Üsküdar hamamı",
+   "name": "Üsküdar Hamamı",
    "category": "hamam",
    "sub": "hamam",
    "service": "Tarixi hamam paketi (kese + köpük + masaj)",
@@ -4763,7 +6224,7 @@
    "lon": 29.01027
   },
   {
-   "name": "Üsküdar hamamı",
+   "name": "Üsküdar Hamamı",
    "category": "hamam",
    "sub": "hamam",
    "service": "Məhəllə hamamı (kese + köpük)",
@@ -4776,7 +6237,7 @@
    "lon": 29.01742
   },
   {
-   "name": "Fatih hamamı",
+   "name": "Fatih Hamamı",
    "category": "hamam",
    "sub": "hamam",
    "service": "Məhəllə hamamı (kese + köpük)",
@@ -4789,7 +6250,7 @@
    "lon": 28.93884
   },
   {
-   "name": "Üsküdar hamamı",
+   "name": "Üsküdar Hamamı",
    "category": "hamam",
    "sub": "hamam",
    "service": "Yalnız hamam girişi",
@@ -4802,7 +6263,7 @@
    "lon": 29.01401
   },
   {
-   "name": "Sultanahmet hamamı",
+   "name": "Sultanahmet Hamamı",
    "category": "hamam",
    "sub": "hamam",
    "service": "Yalnız hamam girişi",
@@ -4815,7 +6276,7 @@
    "lon": 28.97909
   },
   {
-   "name": "Moda SPA mərkəzi",
+   "name": "Moda Spa",
    "category": "hamam",
    "sub": "spa",
    "service": "Klassik masaj (1 saat)",
@@ -4828,7 +6289,7 @@
    "lon": 29.02328
   },
   {
-   "name": "Şişli SPA mərkəzi",
+   "name": "Şişli Spa",
    "category": "hamam",
    "sub": "spa",
    "service": "Aromaterapiya masajı",
@@ -4841,7 +6302,7 @@
    "lon": 28.98708
   },
   {
-   "name": "Eminönü SPA mərkəzi",
+   "name": "Eminönü Spa",
    "category": "hamam",
    "sub": "spa",
    "service": "Ayaq masajı (30 dəq)",
@@ -4854,7 +6315,7 @@
    "lon": 28.97193
   },
   {
-   "name": "Laleli bərbəri",
+   "name": "Laleli Berberi",
    "category": "berber",
    "sub": "berber",
    "service": "Saç kəsimi",
@@ -4867,7 +6328,7 @@
    "lon": 28.95654
   },
   {
-   "name": "Cihangir bərbəri",
+   "name": "Cihangir Berberi",
    "category": "berber",
    "sub": "berber",
    "service": "Saç kəsimi",
@@ -4880,7 +6341,7 @@
    "lon": 28.97993
   },
   {
-   "name": "Sirkeci bərbəri",
+   "name": "Sirkeci Berberi",
    "category": "berber",
    "sub": "berber",
    "service": "Saqqal düzəltmə",
@@ -4893,7 +6354,7 @@
    "lon": 28.9752
   },
   {
-   "name": "Eminönü bərbəri",
+   "name": "Eminönü Berberi",
    "category": "berber",
    "sub": "berber",
    "service": "Saqqal düzəltmə",
@@ -4906,7 +6367,7 @@
    "lon": 28.9691
   },
   {
-   "name": "Laleli bərbəri",
+   "name": "Laleli Berberi",
    "category": "berber",
    "sub": "berber",
    "service": "Saç + saqqal",
@@ -4919,7 +6380,7 @@
    "lon": 28.95728
   },
   {
-   "name": "Cihangir bərbəri",
+   "name": "Cihangir Berberi",
    "category": "berber",
    "sub": "berber",
    "service": "Saç + saqqal",
@@ -4932,7 +6393,7 @@
    "lon": 28.98338
   },
   {
-   "name": "Karaköy bərbəri",
+   "name": "Karaköy Berberi",
    "category": "berber",
    "sub": "berber",
    "service": "Üz təmizliyi (iplə / ağda)",
@@ -4945,7 +6406,7 @@
    "lon": 28.98054
   },
   {
-   "name": "Beşiktaş bərbəri",
+   "name": "Beşiktaş Berberi",
    "category": "berber",
    "sub": "berber",
    "service": "Üz təmizliyi (iplə / ağda)",
@@ -4958,7 +6419,7 @@
    "lon": 29.00673
   },
   {
-   "name": "Eminönü bərbəri",
+   "name": "Eminönü Berberi",
    "category": "berber",
    "sub": "berber",
    "service": "Türk bərbər paketi (saç, saqqal, maska)",
@@ -4971,7 +6432,7 @@
    "lon": 28.97422
   },
   {
-   "name": "Galata bərbəri",
+   "name": "Galata Berberi",
    "category": "berber",
    "sub": "berber",
    "service": "Türk bərbər paketi (saç, saqqal, maska)",
@@ -4984,7 +6445,7 @@
    "lon": 28.97752
   },
   {
-   "name": "Ortaköy gözəllik salonu",
+   "name": "Ortaköy Güzellik Salonu",
    "category": "berber",
    "sub": "gozellik",
    "service": "Manikür",
@@ -4997,7 +6458,7 @@
    "lon": 29.02737
   },
   {
-   "name": "Fatih gözəllik salonu",
+   "name": "Fatih Güzellik Salonu",
    "category": "berber",
    "sub": "gozellik",
    "service": "Pedikür",
@@ -5010,7 +6471,7 @@
    "lon": 28.9441
   },
   {
-   "name": "Kadıköy gözəllik salonu",
+   "name": "Kadıköy Güzellik Salonu",
    "category": "berber",
    "sub": "gozellik",
    "service": "Fön (saç düzümü)",
@@ -5023,7 +6484,7 @@
    "lon": 29.02828
   },
   {
-   "name": "Sirkeci gözəllik salonu",
+   "name": "Sirkeci Güzellik Salonu",
    "category": "berber",
    "sub": "gozellik",
    "service": "Qaş dizaynı",
@@ -5036,7 +6497,7 @@
    "lon": 28.98117
   },
   {
-   "name": "Eminönü gözəllik salonu",
+   "name": "Eminönü Güzellik Salonu",
    "category": "berber",
    "sub": "gozellik",
    "service": "Makiyaj",
@@ -5049,7 +6510,7 @@
    "lon": 28.96626
   },
   {
-   "name": "Bakırköy diş klinikası",
+   "name": "Bakırköy Diş Kliniği",
    "category": "saglamliq",
    "sub": "dis",
    "service": "Diş müayinəsi",
@@ -5062,7 +6523,7 @@
    "lon": 28.86859
   },
   {
-   "name": "Nişantaşı diş klinikası",
+   "name": "Nişantaşı Diş Kliniği",
    "category": "saglamliq",
    "sub": "dis",
    "service": "Diş ağartma",
@@ -5075,7 +6536,7 @@
    "lon": 28.99554
   },
   {
-   "name": "Fatih diş klinikası",
+   "name": "Fatih Diş Kliniği",
    "category": "saglamliq",
    "sub": "dis",
    "service": "Diş implantı (1 ədəd)",
@@ -5088,7 +6549,7 @@
    "lon": 28.93636
   },
   {
-   "name": "Kadıköy diş klinikası",
+   "name": "Kadıköy Diş Kliniği",
    "category": "saglamliq",
    "sub": "dis",
    "service": "Zirkon tac (1 diş)",
@@ -5101,7 +6562,7 @@
    "lon": 29.0277
   },
   {
-   "name": "Şişli klinikası",
+   "name": "Şişli Klinik",
    "category": "saglamliq",
    "sub": "klinika",
    "service": "Saç əkimi (FUE paketi)",
@@ -5114,7 +6575,7 @@
    "lon": 28.98449
   },
   {
-   "name": "Kadıköy klinikası",
+   "name": "Kadıköy Klinik",
    "category": "saglamliq",
    "sub": "klinika",
    "service": "Lazer göz əməliyyatı",
@@ -5127,7 +6588,7 @@
    "lon": 29.02381
   },
   {
-   "name": "Kadıköy klinikası",
+   "name": "Kadıköy Klinik",
    "category": "saglamliq",
    "sub": "klinika",
    "service": "Həkim müayinəsi (özəl klinika)",
@@ -5140,7 +6601,7 @@
    "lon": 29.02505
   },
   {
-   "name": "Şişli klinikası",
+   "name": "Şişli Klinik",
    "category": "saglamliq",
    "sub": "klinika",
    "service": "Check-up paketi",
@@ -5153,7 +6614,7 @@
    "lon": 28.98714
   },
   {
-   "name": "Sirkeci apteki",
+   "name": "Sirkeci Eczanesi",
    "category": "aptek",
    "sub": "aptek",
    "service": "Parasetamol (ağrıkəsici)",
@@ -5166,7 +6627,7 @@
    "lon": 28.97345
   },
   {
-   "name": "Beşiktaş apteki",
+   "name": "Beşiktaş Eczanesi",
    "category": "aptek",
    "sub": "aptek",
    "service": "İbuprofen",
@@ -5179,7 +6640,7 @@
    "lon": 29.00261
   },
   {
-   "name": "Sultanahmet apteki",
+   "name": "Sultanahmet Eczanesi",
    "category": "aptek",
    "sub": "aptek",
    "service": "Günəş kremi (SPF 50)",
@@ -5192,7 +6653,7 @@
    "lon": 28.97416
   },
   {
-   "name": "Eminönü apteki",
+   "name": "Eminönü Eczanesi",
    "category": "aptek",
    "sub": "aptek",
    "service": "Plaster dəsti",
@@ -5205,7 +6666,7 @@
    "lon": 28.96676
   },
   {
-   "name": "Üsküdar apteki",
+   "name": "Üsküdar Eczanesi",
    "category": "aptek",
    "sub": "aptek",
    "service": "İshala qarşı dərman",
@@ -5218,7 +6679,7 @@
    "lon": 29.01982
   },
   {
-   "name": "Balat apteki",
+   "name": "Balat Eczanesi",
    "category": "aptek",
    "sub": "aptek",
    "service": "Termometr",
@@ -5231,7 +6692,7 @@
    "lon": 28.95394
   },
   {
-   "name": "Ortaköy apteki",
+   "name": "Ortaköy Eczanesi",
    "category": "aptek",
    "sub": "aptek",
    "service": "Ağcaqanad əleyhinə sprey",
@@ -5244,7 +6705,7 @@
    "lon": 29.02903
   },
   {
-   "name": "Beyazıt apteki",
+   "name": "Beyazıt Eczanesi",
    "category": "aptek",
    "sub": "aptek",
    "service": "Ağrıkəsici gel",
@@ -5257,7 +6718,7 @@
    "lon": 28.97285
   },
   {
-   "name": "Sabiha Gökçen rabitə mağazası",
+   "name": "Sabiha Gökçen İletişim",
    "category": "rabite",
    "sub": "sim",
    "service": "eSIM 10 GB (30 gün)",
@@ -5270,7 +6731,7 @@
    "lon": 29.31303
   },
   {
-   "name": "Şişli rabitə mağazası",
+   "name": "Şişli İletişim",
    "category": "rabite",
    "sub": "sim",
    "service": "eSIM limitsiz (7 gün)",
@@ -5283,7 +6744,7 @@
    "lon": 28.98782
   },
   {
-   "name": "Sultanahmet rabitə mağazası",
+   "name": "Sultanahmet İletişim",
    "category": "rabite",
    "sub": "sim",
    "service": "Turist SIM kartı (20 GB)",
@@ -5296,7 +6757,7 @@
    "lon": 28.97705
   },
   {
-   "name": "Taksim rabitə mağazası",
+   "name": "Taksim İletişim",
    "category": "rabite",
    "sub": "sim",
    "service": "Portativ Wi‑Fi cihazı icarəsi",
@@ -5309,7 +6770,7 @@
    "lon": 28.98377
   },
   {
-   "name": "Eminönü telefon ustası",
+   "name": "Eminönü Telefon Tamiri",
    "category": "rabite",
    "sub": "cihaz",
    "service": "Telefon ekranı təmiri",
@@ -5322,7 +6783,7 @@
    "lon": 28.97418
   },
   {
-   "name": "Balat telefon ustası",
+   "name": "Balat Telefon Tamiri",
    "category": "rabite",
    "sub": "cihaz",
    "service": "Batareya dəyişmə",
@@ -5335,7 +6796,7 @@
    "lon": 28.95243
   },
   {
-   "name": "Şişli telefon ustası",
+   "name": "Şişli Telefon Tamiri",
    "category": "rabite",
    "sub": "cihaz",
    "service": "Powerbank icarəsi",
@@ -5348,7 +6809,7 @@
    "lon": 28.99105
   },
   {
-   "name": "Ortaköy telefon ustası",
+   "name": "Ortaköy Telefon Tamiri",
    "category": "rabite",
    "sub": "cihaz",
    "service": "Adapter / şarj kabeli",
@@ -5361,7 +6822,7 @@
    "lon": 29.02285
   },
   {
-   "name": "Eminönü valyuta məntəqəsi",
+   "name": "Eminönü Döviz",
    "category": "pul",
    "sub": "pul",
    "service": "Valyuta mübadiləsi (komissiya)",
@@ -5374,7 +6835,7 @@
    "lon": 28.97211
   },
   {
-   "name": "Eminönü valyuta məntəqəsi",
+   "name": "Eminönü Döviz",
    "category": "pul",
    "sub": "pul",
    "service": "Pul köçürməsi (xaricdən / xaricə)",
@@ -5387,7 +6848,7 @@
    "lon": 28.9712
   },
   {
-   "name": "Beyazıt valyuta məntəqəsi",
+   "name": "Beyazıt Döviz",
    "category": "pul",
    "sub": "pul",
    "service": "Tax Free (ƏDV) qaytarma xidməti",
@@ -5400,7 +6861,7 @@
    "lon": 28.96837
   },
   {
-   "name": "Üsküdar suvenir mağazası",
+   "name": "Üsküdar Hediyelik",
    "category": "suvenir",
    "sub": "suvenir",
    "service": "Lokum (1 kq)",
@@ -5413,7 +6874,7 @@
    "lon": 29.01482
   },
   {
-   "name": "Ortaköy suvenir mağazası",
+   "name": "Ortaköy Hediyelik",
    "category": "suvenir",
    "sub": "suvenir",
    "service": "Lokum (1 kq)",
@@ -5426,7 +6887,7 @@
    "lon": 29.03011
   },
   {
-   "name": "Üsküdar suvenir mağazası",
+   "name": "Üsküdar Hediyelik",
    "category": "suvenir",
    "sub": "suvenir",
    "service": "Fıstıqlı lokum (1 kq)",
@@ -5439,7 +6900,7 @@
    "lon": 29.01766
   },
   {
-   "name": "Galata suvenir mağazası",
+   "name": "Galata Hediyelik",
    "category": "suvenir",
    "sub": "suvenir",
    "service": "Fıstıqlı lokum (1 kq)",
@@ -5452,7 +6913,7 @@
    "lon": 28.96976
   },
   {
-   "name": "Eminönü suvenir mağazası",
+   "name": "Eminönü Hediyelik",
    "category": "suvenir",
    "sub": "suvenir",
    "service": "Türk qəhvəsi (250 q)",
@@ -5465,7 +6926,7 @@
    "lon": 28.97498
   },
   {
-   "name": "Ortaköy suvenir mağazası",
+   "name": "Ortaköy Hediyelik",
    "category": "suvenir",
    "sub": "suvenir",
    "service": "Türk qəhvəsi (250 q)",
@@ -5478,7 +6939,7 @@
    "lon": 29.02488
   },
   {
-   "name": "Galata suvenir mağazası",
+   "name": "Galata Hediyelik",
    "category": "suvenir",
    "sub": "suvenir",
    "service": "Türk çayı (1 kq)",
@@ -5491,7 +6952,7 @@
    "lon": 28.97763
   },
   {
-   "name": "Eminönü suvenir mağazası",
+   "name": "Eminönü Hediyelik",
    "category": "suvenir",
    "sub": "suvenir",
    "service": "Türk çayı (1 kq)",
@@ -5504,7 +6965,7 @@
    "lon": 28.97252
   },
   {
-   "name": "Eminönü suvenir mağazası",
+   "name": "Eminönü Hediyelik",
    "category": "suvenir",
    "sub": "suvenir",
    "service": "Nar çayı / meyvə çayı",
@@ -5517,7 +6978,7 @@
    "lon": 28.96893
   },
   {
-   "name": "Sultanahmet suvenir mağazası",
+   "name": "Sultanahmet Hediyelik",
    "category": "suvenir",
    "sub": "suvenir",
    "service": "Nar çayı / meyvə çayı",
@@ -5530,7 +6991,7 @@
    "lon": 28.97933
   },
   {
-   "name": "Ortaköy suvenir mağazası",
+   "name": "Ortaköy Hediyelik",
    "category": "suvenir",
    "sub": "suvenir",
    "service": "Ədviyyat dəsti",
@@ -5543,7 +7004,7 @@
    "lon": 29.028
   },
   {
-   "name": "Beyazıt suvenir mağazası",
+   "name": "Beyazıt Hediyelik",
    "category": "suvenir",
    "sub": "suvenir",
    "service": "Ədviyyat dəsti",
@@ -5556,7 +7017,7 @@
    "lon": 28.97228
   },
   {
-   "name": "Kadıköy suvenir mağazası",
+   "name": "Kadıköy Hediyelik",
    "category": "suvenir",
    "sub": "suvenir",
    "service": "Nazar muncuğu",
@@ -5569,7 +7030,7 @@
    "lon": 29.02671
   },
   {
-   "name": "Üsküdar suvenir mağazası",
+   "name": "Üsküdar Hediyelik",
    "category": "suvenir",
    "sub": "suvenir",
    "service": "Nazar muncuğu",
@@ -5582,7 +7043,7 @@
    "lon": 29.01511
   },
   {
-   "name": "Kadıköy suvenir mağazası",
+   "name": "Kadıköy Hediyelik",
    "category": "suvenir",
    "sub": "suvenir",
    "service": "Mozaik lampa",
@@ -5595,7 +7056,7 @@
    "lon": 29.02422
   },
   {
-   "name": "Üsküdar suvenir mağazası",
+   "name": "Üsküdar Hediyelik",
    "category": "suvenir",
    "sub": "suvenir",
    "service": "Mozaik lampa",
@@ -5608,7 +7069,7 @@
    "lon": 29.01263
   },
   {
-   "name": "Kadıköy suvenir mağazası",
+   "name": "Kadıköy Hediyelik",
    "category": "suvenir",
    "sub": "suvenir",
    "service": "Keramika boşqab (İznik üslubu)",
@@ -5621,7 +7082,7 @@
    "lon": 29.02685
   },
   {
-   "name": "Sultanahmet suvenir mağazası",
+   "name": "Sultanahmet Hediyelik",
    "category": "suvenir",
    "sub": "suvenir",
    "service": "Keramika boşqab (İznik üslubu)",
@@ -5634,7 +7095,7 @@
    "lon": 28.97286
   },
   {
-   "name": "Eminönü suvenir mağazası",
+   "name": "Eminönü Hediyelik",
    "category": "suvenir",
    "sub": "suvenir",
    "service": "Mis cezvə",
@@ -5647,7 +7108,7 @@
    "lon": 28.97184
   },
   {
-   "name": "Sultanahmet suvenir mağazası",
+   "name": "Sultanahmet Hediyelik",
    "category": "suvenir",
    "sub": "suvenir",
    "service": "Mis cezvə",
@@ -5660,7 +7121,7 @@
    "lon": 28.97954
   },
   {
-   "name": "Ortaköy suvenir mağazası",
+   "name": "Ortaköy Hediyelik",
    "category": "suvenir",
    "sub": "suvenir",
    "service": "Peştamal (hamam dəsmalı)",
@@ -5673,7 +7134,7 @@
    "lon": 29.03043
   },
   {
-   "name": "Kadıköy suvenir mağazası",
+   "name": "Kadıköy Hediyelik",
    "category": "suvenir",
    "sub": "suvenir",
    "service": "Peştamal (hamam dəsmalı)",
@@ -5686,7 +7147,7 @@
    "lon": 29.02765
   },
   {
-   "name": "Sultanahmet suvenir mağazası",
+   "name": "Sultanahmet Hediyelik",
    "category": "suvenir",
    "sub": "suvenir",
    "service": "Zeytun yağı sabunu",
@@ -5699,7 +7160,7 @@
    "lon": 28.97637
   },
   {
-   "name": "Beyazıt suvenir mağazası",
+   "name": "Beyazıt Hediyelik",
    "category": "suvenir",
    "sub": "suvenir",
    "service": "Zeytun yağı sabunu",
@@ -5712,7 +7173,7 @@
    "lon": 28.97112
   },
   {
-   "name": "Beyazıt suvenir mağazası",
+   "name": "Beyazıt Hediyelik",
    "category": "suvenir",
    "sub": "suvenir",
    "service": "Kilim (kiçik)",
@@ -5725,7 +7186,7 @@
    "lon": 28.96403
   },
   {
-   "name": "Eminönü suvenir mağazası",
+   "name": "Eminönü Hediyelik",
    "category": "suvenir",
    "sub": "suvenir",
    "service": "Kilim (kiçik)",
@@ -5738,7 +7199,7 @@
    "lon": 28.97312
   },
   {
-   "name": "Sultanahmet suvenir mağazası",
+   "name": "Sultanahmet Hediyelik",
    "category": "suvenir",
    "sub": "suvenir",
    "service": "Əl toxuması xalça (1×1,5 m)",
@@ -5751,7 +7212,7 @@
    "lon": 28.97285
   },
   {
-   "name": "Galata suvenir mağazası",
+   "name": "Galata Hediyelik",
    "category": "suvenir",
    "sub": "suvenir",
    "service": "Əl toxuması xalça (1×1,5 m)",
@@ -5764,7 +7225,7 @@
    "lon": 28.97115
   },
   {
-   "name": "Kadıköy suvenir mağazası",
+   "name": "Kadıköy Hediyelik",
    "category": "suvenir",
    "sub": "suvenir",
    "service": "Nargilə dəsti",
@@ -5777,7 +7238,7 @@
    "lon": 29.02337
   },
   {
-   "name": "Sultanahmet suvenir mağazası",
+   "name": "Sultanahmet Hediyelik",
    "category": "suvenir",
    "sub": "suvenir",
    "service": "Nargilə dəsti",
@@ -5790,7 +7251,7 @@
    "lon": 28.97241
   },
   {
-   "name": "Fatih dərzisi",
+   "name": "Fatih Terzisi",
    "category": "geyim",
    "sub": "derzi",
    "service": "Şalvar qısaltma",
@@ -5803,7 +7264,7 @@
    "lon": 28.94068
   },
   {
-   "name": "Kadıköy dərzisi",
+   "name": "Kadıköy Terzisi",
    "category": "geyim",
    "sub": "derzi",
    "service": "Fermuar dəyişmə",
@@ -5816,7 +7277,7 @@
    "lon": 29.02621
   },
   {
-   "name": "Şişli dərzisi",
+   "name": "Şişli Terzisi",
    "category": "geyim",
    "sub": "derzi",
    "service": "Paltar daraltma",
@@ -5829,7 +7290,7 @@
    "lon": 28.98497
   },
   {
-   "name": "Kadıköy dərzisi",
+   "name": "Kadıköy Terzisi",
    "category": "geyim",
    "sub": "derzi",
    "service": "Kostyum tikişi (1–3 gün)",
@@ -5842,7 +7303,7 @@
    "lon": 29.03249
   },
   {
-   "name": "Kadıköy butiki",
+   "name": "Kadıköy Butik",
    "category": "geyim",
    "sub": "magaza",
    "service": "Dəri gödəkçə",
@@ -5855,7 +7316,7 @@
    "lon": 29.02764
   },
   {
-   "name": "Şişli butiki",
+   "name": "Şişli Butik",
    "category": "geyim",
    "sub": "magaza",
    "service": "Toptan geyim (Laleli, paket)",
@@ -5868,7 +7329,7 @@
    "lon": 28.98565
   },
   {
-   "name": "Taksim butiki",
+   "name": "Taksim Butik",
    "category": "geyim",
    "sub": "magaza",
    "service": "Ayaqqabı təmiri",
@@ -5881,7 +7342,7 @@
    "lon": 28.98338
   },
   {
-   "name": "Taksim butiki",
+   "name": "Taksim Butik",
    "category": "geyim",
    "sub": "magaza",
    "service": "Futbol forması",
@@ -5894,7 +7355,7 @@
    "lon": 28.98962
   },
   {
-   "name": "Beyazıt marketi",
+   "name": "Beyazıt Market",
    "category": "market",
    "sub": "market",
    "service": "Su 0,5 litr",
@@ -5907,7 +7368,7 @@
    "lon": 28.96864
   },
   {
-   "name": "Fatih marketi",
+   "name": "Fatih Market",
    "category": "market",
    "sub": "market",
    "service": "Su 5 litr",
@@ -5920,7 +7381,7 @@
    "lon": 28.94079
   },
   {
-   "name": "Laleli marketi",
+   "name": "Laleli Market",
    "category": "market",
    "sub": "market",
    "service": "Çörək",
@@ -5933,7 +7394,7 @@
    "lon": 28.95437
   },
   {
-   "name": "Balat marketi",
+   "name": "Balat Market",
    "category": "market",
    "sub": "market",
    "service": "Süd 1 litr",
@@ -5946,7 +7407,7 @@
    "lon": 28.94725
   },
   {
-   "name": "Ortaköy marketi",
+   "name": "Ortaköy Market",
    "category": "market",
    "sub": "market",
    "service": "Meyvə (mövsümi)",
@@ -5959,7 +7420,7 @@
    "lon": 29.02288
   },
   {
-   "name": "Galata marketi",
+   "name": "Galata Market",
    "category": "market",
    "sub": "market",
    "service": "Ayran (market)",
@@ -5972,7 +7433,7 @@
    "lon": 28.97496
   },
   {
-   "name": "Beşiktaş xidmət nöqtəsi",
+   "name": "Beşiktaş Turist Noktası",
    "category": "xidmet",
    "sub": "xidmet",
    "service": "Baqaj saxlama",
@@ -5985,7 +7446,7 @@
    "lon": 29.00674
   },
   {
-   "name": "Kadıköy xidmət nöqtəsi",
+   "name": "Kadıköy Turist Noktası",
    "category": "xidmet",
    "sub": "xidmet",
    "service": "Camaşırxana (yuma + qurutma)",
@@ -5998,7 +7459,7 @@
    "lon": 29.02583
   },
   {
-   "name": "Moda xidmət nöqtəsi",
+   "name": "Moda Turist Noktası",
    "category": "xidmet",
    "sub": "xidmet",
    "service": "Ütü (köynək)",
@@ -6011,7 +7472,7 @@
    "lon": 29.02252
   },
   {
-   "name": "Moda xidmət nöqtəsi",
+   "name": "Moda Turist Noktası",
    "category": "xidmet",
    "sub": "xidmet",
    "service": "Tərcüməçi",
@@ -6024,7 +7485,7 @@
    "lon": 29.02101
   },
   {
-   "name": "Balat xidmət nöqtəsi",
+   "name": "Balat Turist Noktası",
    "category": "xidmet",
    "sub": "xidmet",
    "service": "Kargo / poçt (xaricə kiçik paket)",
@@ -6037,7 +7498,7 @@
    "lon": 28.95285
   },
   {
-   "name": "Cihangir xidmət nöqtəsi",
+   "name": "Cihangir Turist Noktası",
    "category": "xidmet",
    "sub": "xidmet",
    "service": "Notarial tərcümə (1 səhifə)",
@@ -6050,7 +7511,7 @@
    "lon": 28.9821
   },
   {
-   "name": "Sultanahmet xidmət nöqtəsi",
+   "name": "Sultanahmet Turist Noktası",
    "category": "xidmet",
    "sub": "xidmet",
    "service": "Uşaq baxıcısı",
@@ -6063,7 +7524,7 @@
    "lon": 28.97736
   },
   {
-   "name": "Fatih avto servisi",
+   "name": "Fatih Oto Servis",
    "category": "avtomobil",
    "sub": "avto",
    "service": "Təkər zənciri",
@@ -6076,7 +7537,7 @@
    "lon": 28.94246
   },
   {
-   "name": "Kadıköy avto servisi",
+   "name": "Kadıköy Oto Servis",
    "category": "avtomobil",
    "sub": "avto",
    "service": "Yağ dəyişmə",
@@ -6089,7 +7550,7 @@
    "lon": 29.02354
   },
   {
-   "name": "Eyüpsultan avto servisi",
+   "name": "Eyüpsultan Oto Servis",
    "category": "avtomobil",
    "sub": "avto",
    "service": "Avtomobil yuma",
@@ -6102,7 +7563,7 @@
    "lon": 28.93323
   },
   {
-   "name": "Şişli avto servisi",
+   "name": "Şişli Oto Servis",
    "category": "avtomobil",
    "sub": "avto",
    "service": "Təkər təmiri",
@@ -6115,7 +7576,7 @@
    "lon": 28.98361
   },
   {
-   "name": "Kadıköy avto servisi",
+   "name": "Kadıköy Oto Servis",
    "category": "avtomobil",
    "sub": "avto",
    "service": "Evakuator (yol yardımı)",

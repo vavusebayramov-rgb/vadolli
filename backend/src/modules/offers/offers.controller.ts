@@ -1,11 +1,11 @@
-import { Body, Controller, Delete, Get, Header, HttpCode, Param, Post, Query, Res } from '@nestjs/common';
+import { Body, Controller, Delete, Get, Header, HttpCode, Param, Patch, Post, Query, Res } from '@nestjs/common';
 import { ApiTags } from '@nestjs/swagger';
 import { Throttle } from '@nestjs/throttler';
 import type { Response } from 'express';
 import { AuthUser, CurrentUser } from '../../common/current-user.decorator';
 import { UuidParam } from '../../common/uuid.pipe';
 import { Authenticated } from '../auth/auth.decorators';
-import { CreateOfferDto, CreateReportDto, ListOffersQuery } from './offer.dto';
+import { CreateOfferDto, CreateReportDto, ListOffersQuery, UpdateOfferDto } from './offer.dto';
 import { OffersService } from './offers.service';
 
 @ApiTags('offers')
@@ -54,6 +54,13 @@ export class OffersController {
   @Post()
   create(@Body() body: CreateOfferDto, @CurrentUser() user: AuthUser) {
     return this.offers.create(body, user);
+  }
+
+  @Authenticated()
+  @Throttle({ default: { limit: 30, ttl: 60_000 } })
+  @Patch(':id')
+  update(@Param('id', UuidParam) id: string, @Body() body: UpdateOfferDto, @CurrentUser() user: AuthUser) {
+    return this.offers.update(id, body, user);
   }
 
   @Authenticated()

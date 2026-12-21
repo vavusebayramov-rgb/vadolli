@@ -35,7 +35,7 @@ export class AuthGuard implements CanActivate {
     const roles = this.reflector.getAllAndOverride<Role[] | undefined>(ROLES_KEY, targets);
     if ((authMessage || roles) && !req.user) throw new UnauthorizedException(authMessage ?? 'Əvvəl hesabına daxil ol.');
     if (roles?.length && req.user.role !== 'admin' && !roles.includes(req.user.role)) {
-      throw new ForbiddenException('Bu bölmə yalnız moderatorlar üçündür.');
+      throw new ForbiddenException(roles.includes('moderator') ? 'Bu bölmə yalnız moderatorlar üçündür.' : 'Bu bölmə yalnız adminlər üçündür.');
     }
     return true;
   }

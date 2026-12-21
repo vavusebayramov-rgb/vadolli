@@ -293,4 +293,181 @@ describe('Vadolli API (e2e)', { skip: !TEST_DB && 'TEST_DATABASE_URL verilməyib
     // Sosial hesabın şifrəsi yoxdur: şifrə ilə daxil olmaq alınmır.
     await http.post('/api/auth/login').send({ username: first.body.user.username, password: 'uzun-sinaq-sifresi' }).expect(401);
   });
+
+  it('translates errors by Accept-Language and finds offers by translated names', async () => {
+    const en = await http.get('/api/offers/00000000-0000-4000-8000-000000000000').set('Accept-Language', 'en-US,en;q=0.9').expect(404);
+    expect(en.body.error).toBe('Listing not found.');
+    const ru = await http.get('/api/nope').set('Accept-Language', 'ru').expect(404);
+    expect(ru.body.error).toBe('Страница не найдена.');
+    const meta = await http.get('/api/meta').expect(200);
+    expect(meta.body.languages).toEqual(['az', 'en', 'tr', 'ru']);
+    expect(meta.body.categories.find((c: { slug: string }) => c.slug === 'yemek').i18n).toEqual({ en: 'Food', tr: 'Yemek', ru: 'Еда' });
+    for (const q of ['chicken doner', 'tavuk dürüm', 'донер']) {
+      const res = await http.get('/api/offers').query({ q }).expect(200);
+      expect(res.body.total).toBeGreaterThan(0);
+    }
+    const sample = (await http.get('/api/offers').query({ q: 'toyuq doner' })).body.items.find((o: { isDemo: boolean }) => o.isDemo);
+    expect(sample.notes).toContain('TEST obyekti');
+    expect(sample).toMatchObject({ seller: null, phone: '', rating: { avg: null, count: 0 } });
+  });
+
+  it('stores seller contacts, lets only the owner edit, and edits go back to review', async () => {
+    const seller = await signup('edit_seller');
+    const other = await signup('edit_other');
+    const mod = await signup('edit_mod');
+    await setRole('edit_mod', 'moderator');
+    await http.post('/api/offers').set(auth(seller)).send(offer({ website: 'http://insecure.example' })).expect(400);
+    await http.post('/api/offers').set(auth(seller)).send(offer({ phone: 'zəng et' })).expect(400);
+    const x = await http.post('/api/offers').set(auth(seller))
+      .send(offer({ phone: '+90 532 000 00 00', whatsapp: '+90 532 000 00 00', website: 'https://example.com' })).expect(201);
+    const id = x.body.id;
+    await http.post(`/api/moderation/offers/${id}/decision`).set(auth(mod)).send({ decision: 'approved' }).expect(200);
+    const pub = await http.get(`/api/offers/${id}`).expect(200);
+    expect(pub.body).toMatchObject({ phone: '+90 532 000 00 00', website: 'https://example.com', seller: { username: 'edit_seller' } });
+    const bySeller = await http.get('/api/offers').query({ seller: 'edit_seller' }).expect(200);
+    expect(bySeller.body.items.map((o: { id: string }) => o.id)).toEqual([id]);
+
+    await http.patch(`/api/offers/${id}`).send({ price: 70 }).expect(401);
+    await http.patch(`/api/offers/${id}`).set(auth(other)).send({ price: 70 }).expect(404);
+    await http.patch(`/api/offers/${id}`).set(auth(seller)).send({ price: -5 }).expect(400);
+    const edited = await http.patch(`/api/offers/${id}`).set(auth(seller)).send({ price: 70, service: 'Ət dönər' }).expect(200);
+    expect(edited.body).toMatchObject({ price: 70, service: 'Ət dönər', state: 'pending', phone: '+90 532 000 00 00' });
+    await http.get(`/api/offers/${id}`).expect(404);
+    await http.post(`/api/moderation/offers/${id}/decision`).set(auth(mod)).send({ decision: 'approved' }).expect(200);
+    expect((await http.get('/api/offers').query({ q: 'et doner', seller: 'edit_seller' })).body.total).toBe(1);
+
+    const n = await http.get('/api/notifications').set(auth(seller)).expect(200);
+    expect(n.body.items.map((i: { type: string }) => i.type)).toEqual(['offer_approved', 'offer_approved']);
+    expect(n.body.unread).toBe(2);
+    await http.post('/api/notifications/read-all').set(auth(seller)).expect(200);
+    expect((await http.get('/api/notifications/unread').set(auth(seller))).body.unread).toBe(0);
+    await http.get('/api/notifications').expect(401);
+  });
+
+  it('rates offers: one rating per user, not on own offer, average and moderator delete', async () => {
+    const seller = await signup('rate_seller');
+    const a = await signup('rate_a');
+    const b = await signup('rate_b');
+    const mod = await signup('rate_mod');
+    await setRole('rate_mod', 'moderator');
+    const x = await http.post('/api/offers').set(auth(seller)).send(offer()).expect(201);
+    const id = x.body.id;
+    await http.post(`/api/offers/${id}/ratings`).set(auth(a)).send({ stars: 5 }).expect(404); // hələ pending
+    await http.post(`/api/moderation/offers/${id}/decision`).set(auth(mod)).send({ decision: 'approved' }).expect(200);
+    await http.post(`/api/offers/${id}/ratings`).send({ stars: 5 }).expect(401);
+    await http.post(`/api/offers/${id}/ratings`).set(auth(seller)).send({ stars: 5 }).expect(403);
+    await http.post(`/api/offers/${id}/ratings`).set(auth(a)).send({ stars: 6 }).expect(400);
+    await http.post(`/api/offers/${id}/ratings`).set(auth(a)).send({ stars: 2, text: 'Soyuq idi' }).expect(200);
+    await http.post(`/api/offers/${id}/ratings`).set(auth(a)).send({ stars: 4, text: 'Yaxşılaşıb' }).expect(200);
+    const r = await http.post(`/api/offers/${id}/ratings`).set(auth(b)).send({ stars: 5 }).expect(200);
+    expect(r.body).toMatchObject({ avg: 4.5, count: 2 });
+    expect(r.body.items.find((i: { author: string }) => i.author === 'rate_a')).toMatchObject({ stars: 4, text: 'Yaxşılaşıb', mine: false });
+    expect((await http.get(`/api/offers/${id}`)).body.rating).toEqual({ avg: 4.5, count: 2 });
+    const bRating = r.body.items.find((i: { author: string }) => i.author === 'rate_b');
+    await http.delete(`/api/offers/${id}/ratings/${bRating.id}`).set(auth(a)).expect(404);
+    await http.delete(`/api/offers/${id}/ratings/${bRating.id}`).set(auth(mod)).expect(204);
+    expect((await http.get(`/api/offers/${id}/ratings`)).body).toMatchObject({ avg: 4, count: 1 });
+    const n = await http.get('/api/notifications').set(auth(seller)).expect(200);
+    expect(n.body.items.filter((i: { type: string }) => i.type === 'rating_new')).toHaveLength(3);
+  });
+
+  it('sends booking requests: TEST objects refuse, seller accepts, customer cancels, both get notified', async () => {
+    const seller = await signup('req_seller');
+    const buyer = await signup('req_buyer');
+    const stranger = await signup('req_stranger');
+    const mod = await signup('req_mod');
+    await setRole('req_mod', 'moderator');
+    const demo = (await http.get('/api/offers').query({ q: 'hostel' })).body.items.find((o: { isDemo: boolean }) => o.isDemo);
+    const testRes = await http.post(`/api/offers/${demo.id}/requests`).set(auth(buyer)).send({}).expect(409);
+    expect(testRes.body.error).toContain('TEST');
+
+    const x = await http.post('/api/offers').set(auth(seller)).send(offer({ category: 'qalma', sub: 'hostel', unit: 'gecə', service: 'Yataq' })).expect(201);
+    await http.post(`/api/moderation/offers/${x.body.id}/decision`).set(auth(mod)).send({ decision: 'approved' }).expect(200);
+    await http.post(`/api/offers/${x.body.id}/requests`).set(auth(seller)).send({}).expect(403);
+    await http.post(`/api/offers/${x.body.id}/requests`).set(auth(buyer)).send({ date: '2020-01-01' }).expect(400);
+    await http.post(`/api/offers/${x.body.id}/requests`).set(auth(buyer)).send({ time: '25:00' }).expect(400);
+    const req = await http.post(`/api/offers/${x.body.id}/requests`).set(auth(buyer))
+      .send({ date: '2030-05-01', time: '14:00', quantity: 2, note: '2 gecə', contact: 'WhatsApp +90 555' }).expect(201);
+    expect(req.body).toMatchObject({ status: 'new', quantity: 2, date: '2030-05-01', customer: 'req_buyer', seller: 'req_seller' });
+    const rid = req.body.id;
+
+    const incoming = await http.get('/api/requests/incoming').set(auth(seller)).expect(200);
+    expect(incoming.body.map((r: { id: string }) => r.id)).toEqual([rid]);
+    expect((await http.get('/api/requests/mine').set(auth(buyer))).body).toHaveLength(1);
+    expect((await http.get('/api/requests/incoming').set(auth(stranger))).body).toHaveLength(0);
+
+    await http.post(`/api/requests/${rid}/status`).set(auth(stranger)).send({ status: 'accepted' }).expect(404);
+    await http.post(`/api/requests/${rid}/status`).set(auth(buyer)).send({ status: 'accepted' }).expect(403);
+    await http.post(`/api/requests/${rid}/status`).set(auth(seller)).send({ status: 'accepted', note: 'Gözləyirik' }).expect(200);
+    await http.post(`/api/requests/${rid}/status`).set(auth(seller)).send({ status: 'declined' }).expect(409);
+    const cancelled = await http.post(`/api/requests/${rid}/status`).set(auth(buyer)).send({ status: 'cancelled' }).expect(200);
+    expect(cancelled.body).toMatchObject({ status: 'cancelled', sellerNote: 'Gözləyirik' });
+
+    const sn = (await http.get('/api/notifications').set(auth(seller))).body.items.map((i: { type: string }) => i.type);
+    expect(sn).toContain('request_new');
+    expect(sn).toContain('request_status');
+    const bn = (await http.get('/api/notifications').set(auth(buyer))).body.items;
+    expect(bn[0]).toMatchObject({ type: 'request_status' });
+    expect(bn[0].data).toMatchObject({ status: 'accepted', by: 'req_seller' });
+  });
+
+  it('admin panel: users, roles and stats are admin-only', async () => {
+    const admin = await signup('boss_admin');
+    const mod = await signup('boss_mod');
+    await setRole('boss_mod', 'moderator');
+    await http.get('/api/admin/stats').set(auth(mod)).expect(403);
+    await setRole('boss_admin', 'admin');
+    const stats = await http.get('/api/admin/stats').set(auth(admin)).expect(200);
+    expect(stats.body.testOffers).toBeGreaterThan(300);
+    expect(stats.body.byCategory.length).toBeGreaterThan(10);
+    const users = await http.get('/api/admin/users').query({ q: 'boss' }).set(auth(admin)).expect(200);
+    expect(users.body.map((u: { username: string }) => u.username).sort()).toEqual(['boss_admin', 'boss_mod']);
+    expect(JSON.stringify(users.body)).not.toContain('password');
+    const m = users.body.find((u: { username: string }) => u.username === 'boss_mod');
+    const me = users.body.find((u: { username: string }) => u.username === 'boss_admin');
+    await http.post(`/api/admin/users/${me.id}/role`).set(auth(admin)).send({ role: 'user' }).expect(400);
+    await http.post(`/api/admin/users/${m.id}/role`).set(auth(admin)).send({ role: 'king' }).expect(400);
+    await http.post(`/api/admin/users/${m.id}/role`).set(auth(admin)).send({ role: 'user' }).expect(200);
+    await http.get('/api/moderation/queue').set(auth(mod)).expect(403);
+  });
+
+  it('voice/text assistant, open-now and map-window filters', async () => {
+    const p = await http.post('/api/assistant/parse').send({ text: 'cheapest hostel near Taksim', lang: 'en' }).expect(200);
+    expect(p.body).toMatchObject({ category: 'qalma', sub: 'hostel', sort: 'price', near: true });
+    expect(p.body.total).toBeGreaterThan(0);
+    const r = await http.post('/api/assistant/parse').send({ text: 'sim kart blabla', lang: 'az' }).expect(200);
+    expect(r.body).toMatchObject({ sub: 'sim', q: '', relaxed: true });
+    await http.post('/api/assistant/parse').send({ text: '' }).expect(400);
+
+    const open = await http.get('/api/offers').query({ openNow: 'true', limit: 500 }).expect(200);
+    assert.ok(open.body.items.every((o: { openNow: boolean }) => o.openNow === true));
+    const all = await http.get('/api/offers').query({ limit: 500 }).expect(200);
+    assert.ok(open.body.total <= all.body.total);
+
+    const box = await http.get('/api/offers').query({ bbox: '41.000,28.970,41.012,28.985', limit: 500 }).expect(200);
+    expect(box.body.total).toBeGreaterThan(0);
+    assert.ok(box.body.items.every((o: { lat: number; lon: number }) => o.lat >= 41 && o.lat <= 41.012 && o.lon >= 28.97 && o.lon <= 28.985));
+    await http.get('/api/offers').query({ bbox: '41.1234567,1,2,3' }).expect(400);
+  });
+
+  it('is discoverable by AI assistants: llms.txt and an MCP server', async () => {
+    const txt = await http.get('/llms.txt').expect(200).expect('Content-Type', /text\/plain/);
+    expect(txt.text).toContain('/api/mcp');
+    const init = await http.post('/api/mcp').send({ jsonrpc: '2.0', id: 1, method: 'initialize', params: { protocolVersion: '2025-06-18' } }).expect(200);
+    expect(init.body.result.serverInfo.name).toBe('vadolli');
+    await http.post('/api/mcp').send({ jsonrpc: '2.0', method: 'notifications/initialized' }).expect(202);
+    const tools = await http.post('/api/mcp').send({ jsonrpc: '2.0', id: 2, method: 'tools/list' }).expect(200);
+    expect(tools.body.result.tools.map((t: { name: string }) => t.name)).toEqual(['search_offers', 'compare_prices', 'list_categories']);
+    const call = await http.post('/api/mcp').send({
+      jsonrpc: '2.0', id: 3, method: 'tools/call',
+      params: { name: 'search_offers', arguments: { query: 'chicken doner', district: 'Sultanahmet', limit: 5 } },
+    }).expect(200);
+    const found = call.body.result.structuredContent;
+    expect(found.offers.length).toBeGreaterThan(0);
+    assert.ok(found.offers.every((o: { district: string; isTest: boolean }) => o.isTest));
+    const prices = found.offers.map((o: { price: number }) => o.price);
+    assert.ok(prices.every((x: number, i: number) => i === 0 || prices[i - 1] <= x));
+    const bad = await http.post('/api/mcp').send({ jsonrpc: '2.0', id: 4, method: 'nope' }).expect(200);
+    expect(bad.body.error.code).toBe(-32601);
+  });
 });

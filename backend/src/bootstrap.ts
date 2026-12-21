@@ -4,11 +4,13 @@ import { json } from 'express';
 import helmet from 'helmet';
 import { readConfig } from './config/env';
 import { HttpExceptionFilter } from './common/http-exception.filter';
+import { llmsTxt } from './common/llms';
 
 /** main.ts və e2e testləri eyni konfiqurasiyanı istifadə edir. */
 export function configureApp(app: INestApplication) {
   const config = readConfig();
   app.setGlobalPrefix('api');
+  app.getHttpAdapter().get('/llms.txt', llmsTxt);
   app.use(json({ limit: '1600kb' }));
   app.use(helmet({
     contentSecurityPolicy: {
@@ -28,7 +30,7 @@ export function configureApp(app: INestApplication) {
   app.enableCors({
     origin: config.corsOrigins === '*' ? true : config.corsOrigins,
     methods: ['GET', 'POST', 'PATCH', 'DELETE'],
-    allowedHeaders: ['Authorization', 'Content-Type'],
+    allowedHeaders: ['Authorization', 'Content-Type', 'Accept-Language', 'Mcp-Protocol-Version', 'Mcp-Session-Id'],
     maxAge: 600,
   });
   app.useGlobalPipes(new ValidationPipe({ whitelist: true, forbidNonWhitelisted: false, transform: true }));

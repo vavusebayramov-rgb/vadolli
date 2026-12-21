@@ -3,6 +3,7 @@ import { InjectDataSource, InjectRepository } from '@nestjs/typeorm';
 import { DataSource, Not, Repository } from 'typeorm';
 import { AuthUser } from '../../common/current-user.decorator';
 import { Offer } from '../offers/offer.entity';
+import { NotificationsService } from '../notifications/notifications.service';
 import { OffersService } from '../offers/offers.service';
 
 @Injectable()
@@ -11,6 +12,7 @@ export class ModerationService {
     @InjectRepository(Offer) private readonly offers: Repository<Offer>,
     @InjectDataSource() private readonly ds: DataSource,
     private readonly offersService: OffersService,
+    private readonly notifications: NotificationsService,
   ) {}
 
   /** Yoxlama növbəsi: köhnədən yeniyə; moderator öz elanını görmür. */
@@ -40,6 +42,9 @@ export class ModerationService {
       if (!res.affected) throw new ConflictException('Elan gözləmədə deyil və ya bu elana qərar verə bilməzsən.');
       await m.query(`INSERT INTO reviews(offer_id, reviewer_id, decision, reason) VALUES($1,$2,$3,$4)`,
         [id, mod.id, decision, reason]);
+      const [o] = await m.query('SELECT owner_id, name FROM offers WHERE id = $1', [id]);
+      await this.notifications.notify(o?.owner_id, decision === 'approved' ? 'offer_approved' : 'offer_rejected',
+        { offerId: id, offerName: o?.name ?? '', reason }, m);
       return { id, state: decision };
     });
   }

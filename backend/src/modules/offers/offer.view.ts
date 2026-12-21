@@ -1,3 +1,4 @@
+import { isOpenAt, istanbulMinute } from '../../common/hours';
 import type { Offer } from './offer.entity';
 
 export type OfferVisibleState = 'pending' | 'approved' | 'rejected' | 'hidden';
@@ -23,11 +24,20 @@ export interface OfferView {
   isDemo: boolean;
   mine: boolean;
   photoUrl: string | null;
+  /** Satıcı ilə əlaqə (boş ola bilər). TEST obyektlərində boşdur. */
+  phone: string;
+  whatsapp: string;
+  website: string;
+  rating: { avg: number | null; count: number };
+  /** İş saatına görə indi açıqdır? (İstanbul vaxtı); saat formatı tanınmırsa null. */
+  openNow: boolean | null;
+  /** Satıcının ictimai hesab adı (profil səhifəsi üçün); nümunə obyektlərdə null. */
+  seller: { username: string } | null;
   createdAt: string;
   updatedAt: string;
 }
 
-export function toView(o: Offer, viewerId: string | undefined, photoUrl: string | null): OfferView {
+export function toView(o: Offer, viewerId: string | undefined, photoUrl: string | null, sellerName?: string | null): OfferView {
   return {
     id: o.id,
     name: o.name,
@@ -48,6 +58,12 @@ export function toView(o: Offer, viewerId: string | undefined, photoUrl: string 
     isDemo: o.isDemo,
     mine: !!viewerId && o.ownerId === viewerId,
     photoUrl,
+    phone: o.phone,
+    whatsapp: o.whatsapp,
+    website: o.website,
+    rating: { avg: o.ratingCount ? Math.round((o.ratingSum / o.ratingCount) * 10) / 10 : null, count: o.ratingCount },
+    seller: sellerName ? { username: sellerName } : null,
+    openNow: isOpenAt(o.hours, istanbulMinute()),
     createdAt: o.createdAt.toISOString(),
     updatedAt: o.updatedAt.toISOString(),
   };

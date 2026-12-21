@@ -6,9 +6,14 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 import { existsSync } from 'node:fs';
 import { webDistPath } from './config/env';
 import { dataSourceOptions } from './database/data-source';
+import { AdminModule } from './modules/admin/admin.module';
+import { AssistantModule } from './modules/assistant/assistant.module';
 import { AuthModule } from './modules/auth/auth.module';
 import { HealthModule } from './modules/health/health.module';
 import { MetaModule } from './modules/meta/meta.module';
+import { NotificationsModule } from './modules/notifications/notifications.module';
+import { RatingsModule } from './modules/ratings/ratings.module';
+import { RequestsModule } from './modules/requests/requests.module';
 import { ModerationModule } from './modules/moderation/moderation.module';
 import { OffersModule } from './modules/offers/offers.module';
 import { SettingsModule } from './modules/settings/settings.module';
@@ -23,7 +28,7 @@ function webApp(): DynamicModule[] {
 
 /**
  * Yeni funksionallıq = yeni modul (modules/<ad>/) + bu siyahıya əlavə.
- * Məs.: FavoritesModule, ReviewsModule (rəylər), NotificationsModule, PaymentsModule.
+ * Məs.: FavoritesModule, PaymentsModule.
  */
 @Module({
   imports: [
@@ -35,6 +40,11 @@ function webApp(): DynamicModule[] {
     MetaModule,
     OffersModule,
     ModerationModule,
+    NotificationsModule,
+    RatingsModule,
+    RequestsModule,
+    AdminModule,
+    AssistantModule,
     HealthModule,
     ...webApp(),
   ],
