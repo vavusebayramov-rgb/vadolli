@@ -1,5 +1,6 @@
 # Bütün platformalar üçün demo qurulması (serversiz, --dart-define=DEMO=true) və GitHub Release.
-# İşə salma: v* teqi push et (git tag v1.2.0 && git push origin v1.2.0) və ya Actions → Release → Run workflow.
+# İşə salma: GitHub → Actions → Release → Run workflow (və ya v* teqi push et).
+# Release adı/teqi mobile/pubspec.yaml-dakı versiyadan götürülür (məs. v1.2.0).
 # İmzasız qurulmalardır: macOS-da ilk açılışda sağ klik → Open; iOS .ipa yalnız imza ilə (Apple Developer) quraşdırılır,
 # iOS simulator .zip isə Appetize.io kimi xidmətlərdə brauzerdə açılır.
 name: Release
@@ -90,15 +91,20 @@ jobs:
 
   release:
     needs: [android, linux, windows, macos, ios]
-    if: always() && startsWith(github.ref, 'refs/tags/')
+    if: always() && (startsWith(github.ref, 'refs/tags/') || github.event_name == 'workflow_dispatch')
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
+      - id: v
+        run: echo "tag=v$(grep '^version:' mobile/pubspec.yaml | sed 's/version: *//; s/+.*//')" >> "$GITHUB_OUTPUT"
       - uses: actions/download-artifact@v4
         with: { path: dist, merge-multiple: true }
       - uses: softprops/action-gh-release@v2
         with:
           files: dist/*
-          name: Vadolli ${{ github.ref_name }} (demo)
+          tag_name: ${{ steps.v.outputs.tag }}
+          target_commitish: ${{ github.sha }}
+          name: Vadolli ${{ steps.v.outputs.tag }} (demo)
           body: |
             Sınaq (demo) versiyası — server lazım deyil, məlumat cihazda saxlanılır. **TEST** işarəli obyektlər nümunədir.
             - **Android:** Vadolli-android.apk
