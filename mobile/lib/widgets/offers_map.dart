@@ -9,7 +9,7 @@ import '../utils/format.dart';
 import '../utils/geo.dart';
 import 'common.dart';
 
-/// Elanlar xəritəsi (flutter_map + CARTO/OpenStreetMap plitələri).
+/// Elanlar xəritəsi (flutter_map + OpenStreetMap plitələri).
 /// Alıcının mövqeyi yalnız bu cihazda istifadə olunur: mavi nöqtə, radius dairəsi, məsafə xətti.
 class OffersMap extends StatefulWidget {
   const OffersMap({
@@ -86,7 +86,6 @@ class _OffersMapState extends State<OffersMap> {
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
-    final dark = Theme.of(context).brightness == Brightness.dark;
     final pos = widget.position;
     final sel = widget.selected;
 
@@ -113,9 +112,8 @@ class _OffersMapState extends State<OffersMap> {
         ),
         children: [
           TileLayer(
-            urlTemplate: 'https://{s}.basemaps.cartocdn.com/${dark ? 'dark_all' : 'rastertiles/voyager'}/{z}/{x}/{y}{r}.png',
-            subdomains: const ['a', 'b', 'c', 'd'],
-            retinaMode: RetinaMode.isHighDensity(context),
+            // OpenStreetMap standart plitələri: açar tələb etmir (CARTO artıq API açarı istəyir).
+            urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
             userAgentPackageName: 'app.vadolli.vadolli',
             maxZoom: 19,
           ),
@@ -159,7 +157,7 @@ class _OffersMapState extends State<OffersMap> {
           child: Container(
             padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
             color: scheme.surface.withValues(alpha: 0.8),
-            child: Text('© OpenStreetMap · © CARTO', style: TextStyle(fontSize: 11, color: scheme.onSurfaceVariant)),
+            child: Text('© OpenStreetMap', style: TextStyle(fontSize: 11, color: scheme.onSurfaceVariant)),
           ),
         ),
       ),

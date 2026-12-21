@@ -130,7 +130,7 @@ class _OfferDetailState extends State<_OfferDetail> {
                       '${formatDistance(distance)} ${tr('(düz xətt · ~{n} dəq piyada)', {'n': walkMinutes(distance)})}'),
                 ],
                 const Divider(),
-                fact(Icons.schedule_rounded, tr('İş saatları'), offer.hours.isEmpty ? tr('Göstərilməyib') : offer.hours),
+                fact(Icons.schedule_rounded, tr('İş saatları'), offer.hours.isEmpty ? tr('Göstərilməyib') : tr(offer.hours)),
                 if (offer.seller != null) ...[
                   const Divider(),
                   fact(Icons.person_outline_rounded, tr('Satıcı'), '@${offer.seller} · ${tr('bütün elanları')}', onTap: () {
@@ -140,7 +140,7 @@ class _OfferDetailState extends State<_OfferDetail> {
                 ],
               ]),
             ),
-            if (offer.notes.isNotEmpty) ...[const SizedBox(height: VSpace.s4), Text(offer.notes)],
+            if (offer.notes.isNotEmpty && !offer.isDemo) ...[const SizedBox(height: VSpace.s4), Text(offer.notes)],
             if (hasContact) ...[
               const SizedBox(height: VSpace.s4),
               Wrap(spacing: VSpace.s2, runSpacing: VSpace.s2, children: [
@@ -588,7 +588,7 @@ class _CompareSheet extends StatelessWidget {
                     if (o.isDemo) ...[const TestBadge(), const SizedBox(width: 6)],
                     Expanded(child: Text(o.name, style: const TextStyle(fontWeight: FontWeight.w700), overflow: TextOverflow.ellipsis)),
                   ]),
-                  Text('${o.area} · ${o.hours.isEmpty ? tr('Saat göstərilməyib') : o.hours}', style: TextStyle(color: scheme.onSurfaceVariant, fontSize: 13)),
+                  Text('${o.area} · ${o.hours.isEmpty ? tr('Saat göstərilməyib') : tr(o.hours)}', style: TextStyle(color: scheme.onSurfaceVariant, fontSize: 13)),
                   const SizedBox(height: VSpace.s1),
                   ClipRRect(
                     borderRadius: BorderRadius.circular(6),

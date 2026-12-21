@@ -17,7 +17,7 @@ export function configureApp(app: INestApplication) {
       directives: {
         defaultSrc: ["'self'"],
         // Xəritə plitələri (CARTO / OpenStreetMap) və Google ilə giriş (Google Identity Services).
-        imgSrc: ["'self'", 'data:', 'blob:', 'https://*.basemaps.cartocdn.com', 'https://*.googleusercontent.com'],
+        imgSrc: ["'self'", 'data:', 'blob:', 'https://tile.openstreetmap.org', 'https://*.googleusercontent.com'],
         connectSrc: ["'self'", 'https://accounts.google.com'],
         styleSrc: ["'self'", "'unsafe-inline'", 'https://accounts.google.com'],
         scriptSrc: ["'self'", 'https://accounts.google.com'],

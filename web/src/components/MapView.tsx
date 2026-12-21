@@ -23,7 +23,6 @@ interface Props {
 }
 
 const ISTANBUL: L.LatLngTuple = [41.0136, 28.9790];
-const dark = () => window.matchMedia?.('(prefers-color-scheme: dark)').matches;
 // İkon açarı → qısa emoji (marker içində; ikon şriftinə ehtiyac yoxdur).
 const GLYPH: Record<string, string> = {
   restaurant: '🍽', cafe: '☕', hotel: '🛏', directions_bus: '🚌', tour: '🧭', museum: '🏛', spa: '♨', content_cut: '✂',
@@ -32,7 +31,7 @@ const GLYPH: Record<string, string> = {
 };
 
 /**
- * Leaflet + CARTO/OSM plitələri. Alıcının mövqeyi yalnız brauzerdə istifadə olunur (marker, radius, məsafə).
+ * Leaflet + OpenStreetMap plitələri. Alıcının mövqeyi yalnız brauzerdə istifadə olunur (marker, radius, məsafə).
  * Xəritəyə uzun basmaq / sağ klik → "mövqeyimi buradan say" (GPS olmayanda).
  */
 export function MapView({ items, position, radiusKm, catBy, selectedId, onSelect, onPickPosition, onBounds, focus }: Props) {
@@ -47,9 +46,9 @@ export function MapView({ items, position, radiusKm, catBy, selectedId, onSelect
   useEffect(() => {
     if (!box.current || map.current) return;
     const m = L.map(box.current, { zoomControl: true, attributionControl: true, center: ISTANBUL, zoom: 12 });
-    L.tileLayer(`https://{s}.basemaps.cartocdn.com/${dark() ? 'dark_all' : 'rastertiles/voyager'}/{z}/{x}/{y}{r}.png`, {
-      maxZoom: 19, subdomains: 'abcd',
-      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>',
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19,
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
     }).addTo(m);
     m.on('contextmenu', (e: L.LeafletMouseEvent) => onPickPosition({ lat: e.latlng.lat, lon: e.latlng.lng }));
     m.on('click', () => onSelect(null));

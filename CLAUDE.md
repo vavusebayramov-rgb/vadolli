@@ -61,7 +61,7 @@ mobile → `flutter analyze && flutter test`. Hamısı yaşıl olmalıdır.
   (Flutter demo backend). JSON-u əl ilə dəyişmə. Elanın `sub` sahəsi qrup slug-ıdır (`doner`, `hostel`…).
   Kataloq dəyişikliyini bazaya çatdırmaq = `seedCatalog(q)` çağıran yeni miqrasiya.
 - **Xəritə:** veb `components/MapView.tsx` (Leaflet), mobil `widgets/offers_map.dart` (flutter_map). Plitələr
-  `*.basemaps.cartocdn.com` (helmet CSP-də icazəli). Radius filtri və məsafə **müştəridə** hesablanır.
+  `tile.openstreetmap.org` (açarsız; helmet CSP-də icazəli; CARTO açar tələb etdiyi üçün çıxarıldı). Radius filtri və məsafə **müştəridə** hesablanır.
 - **Axtarış:** `common/search.ts` `searchWords()` — veb prototipindəki eyni normallaşdırma. `offers.search_text`
   yazılarkən hesablanır; sorğu hər söz üçün `search_text ~ '(^| )söz'`. Normallaşdırmanı dəyişsən mövcud sətirləri
   yeniləyən migrasiya lazımdır.
