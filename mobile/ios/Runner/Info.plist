@@ -8,6 +8,10 @@
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string>Yaxınlıqdakı elanları məsafəyə görə sıralamaq üçün. Mövqeyin serverə göndərilmir.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Səsli axtarış üçün mikrofon lazımdır. Səs serverə göndərilmir.</string>
+	<key>NSSpeechRecognitionUsageDescription</key>
+	<string>Danışığını axtarış mətninə çevirmək üçün.</string>
 	<key>NSCameraUsageDescription</key>
 	<string>Elan üçün şəkil çəkmək üçün.</string>
 	<key>NSPhotoLibraryUsageDescription</key>

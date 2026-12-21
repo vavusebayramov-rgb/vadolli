@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import '../data/api.dart';
 import '../data/app_state.dart';
 import '../data/models.dart';
+import '../l10n/l10n.dart';
 import '../theme/tokens.dart';
 import '../widgets/common.dart';
 import '../widgets/offer_card.dart';
@@ -50,16 +51,16 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
   Widget build(BuildContext context) {
     final items = _items;
     return Scaffold(
-      appBar: AppBar(title: const Text('Seçilmişlər')),
+      appBar: AppBar(title: Text(tr('Seçilmişlər'))),
       body: items == null
           ? const Center(child: CircularProgressIndicator())
           : items.isEmpty
               ? Center(
                   child: EmptyState(
                     icon: Icons.favorite_border_rounded,
-                    title: 'Hələ seçilmiş yoxdur',
-                    text: 'Bəyəndiyin elanda ♡ düyməsini seç ki, sonra tez tapasan.',
-                    action: FilledButton(onPressed: widget.onExplore, child: const Text('Kəşf etməyə başla')),
+                    title: tr('Hələ seçilmiş yoxdur'),
+                    text: tr('Bəyəndiyin elanda ♡ düyməsini seç ki, sonra tez tapasan.'),
+                    action: FilledButton(onPressed: widget.onExplore, child: Text(tr('Kəşf etməyə başla'))),
                   ),
                 )
               : RefreshIndicator(

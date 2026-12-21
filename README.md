@@ -21,10 +21,11 @@ Yaxınlıqdakı məhsul və xidmətləri tapmaq, qiymətləri müqayisə etmək 
 
 ## 📱 Telefonda sına (Android, demo)
 
-**[⬇️ Vadolli-1.1-demo.apk endir](https://github.com/vavusebayramov-rgb/vadolli/raw/main/releases/Vadolli-1.1-demo.apk)** — Android 7.0+ (64-bit)
+**[⬇️ Vadolli-1.2-demo.apk endir](https://github.com/vavusebayramov-rgb/vadolli/raw/main/releases/Vadolli-1.2-demo.apk)** — Android 7.0+ (64-bit)
 
 Demo rejimi: server lazım deyil, məlumat telefonda saxlanılır və tətbiq bağlananda sıfırlanır.
-Yeni hesab moderator kimi açılır. Quraşdırma: faylı aç → “Bu mənbəyə icazə ver” → **Quraşdır**
+Yeni hesab **admin** kimi açılır (elan, moderasiya, sorğu, admin paneli). **TEST** işarəli 323 obyekt
+nümunədir, real satıcı deyil; demoda TEST obyektinə göndərilən sorğu bir neçə saniyəyə avtomatik qəbul edilir. Quraşdırma: faylı aç → “Bu mənbəyə icazə ver” → **Quraşdır**
 (Play Protect xəbərdarlıq edərsə: **Yenə də quraşdır**).
 
 ## Funksiyalar
@@ -46,6 +47,18 @@ Yeni hesab moderator kimi açılır. Quraşdırma: faylı aç → “Bu mənbəy
   GPS yoxdursa xəritəyə uzun bas — mövqe həmin nöqtə sayılır. Mövqe yenə də **yalnız cihazda** qalır.
 - **Google ilə giriş** (Android, iOS, veb) və **Apple ilə giriş** (iOS) — server ID token-i provayderin açarları ilə yoxlayır.
   Qurulması: aşağıda “Google və Apple ilə giriş”.
+- **4 dil:** Azərbaycan, English, Türkçe, Русский — interfeys, kataloq adları (234 növ), xəta mesajları (`Accept-Language`),
+  bildirişlər. Axtarış istənilən dildə işləyir: `doner`, `kebab`, `хостел`.
+- **Ağıllı və səsli axtarış:** “Taksimdə ucuz hostel”, “300 liradan ucuz dönər”, “cheap kebab open now”, “хостел рядом” →
+  kateqoriya, qrup, rayon, qiymət həddi, “indi açıq”, “yaxın”. Səs cihazda mətnə çevrilir, serverə yalnız mətn gedir.
+- **İndi açıq** filtri (İstanbul vaxtı ilə iş saatı), **xəritədə “Bu ərazidə axtar”**, markerlərin qruplaşdırılması (klaster)
+- **Reytinq və rəylər** (1–5 ulduz; öz elanına yox), **satıcı profili** (bütün elanları), **əlaqə**: zəng, WhatsApp, sayt
+- **Rezervasiya / sifariş sorğusu:** tarix, saat, say, qeyd → satıcı qəbul / imtina edir, alıcı ləğv edir; ödəniş yerində
+- **Bildirişlər** (elan təsdiqi/imtinası, yeni sorğu, sorğu cavabı, yeni rəy), **elanı redaktə** (yenidən moderasiyaya düşür)
+- **Admin paneli:** göstəricilər (istifadəçilər, elanlar, sorğular, rəylər, kateqoriyalar üzrə), istifadəçilər və rollar
+- **AI assistentlər üçün:** `/llms.txt` və `POST /api/mcp` (Model Context Protocol: `search_offers`, `compare_prices`,
+  `list_categories`) — ChatGPT/Claude kimi assistentlər Vadolli-dən birbaşa qiymət soruşa bilər
+- **TEST işarələri:** nümunə obyektlər hər yerdə “TEST” nişanı ilə; sınaq versiyası zolağı
 
 ---
 
@@ -102,6 +115,7 @@ Hesabı əvvəl tətbiqdə yarat, sonra:
 cd backend
 npm run moderator:grant -- hesab_adi
 npm run moderator:revoke -- hesab_adi   # geri almaq
+npm run admin:grant -- hesab_adi        # admin (rolları idarə edir, göstəriciləri görür)
 ```
 
 Rol hər sorğuda bazadan oxunur — dəyişiklik dərhal qüvvəyə minir.
@@ -150,8 +164,8 @@ hesaba avtomatik bağlanmır (hesabın ələ keçirilməsinin qarşısını alma
 ```bash
 cd backend && npm test                      # unit (axtarış, şifrə hash, kataloq sinxronluğu)
 TEST_DATABASE_URL=postgresql://user:pass@localhost:5432/vadolli_test npm run test:e2e
-cd web && npm run typecheck
-cd mobile && flutter analyze && flutter test
+cd web && npm run build                     # i18n yoxlaması + typecheck + build
+cd mobile && flutter analyze && flutter test  # o cümlədən: hər tr('…') açarının tərcüməsi var
 ```
 
 > ⚠️ e2e testləri `TEST_DATABASE_URL` bazasının `public` sxemini **silir**. Supabase-in əsas bazasını vermə —
@@ -160,7 +174,15 @@ cd mobile && flutter analyze && flutter test
 E2E testləri 0.7 prototipinin bütün ssenarilərini əhatə edir: qeydiyyat/giriş, elan validasiyası,
 moderasiya axını, şəkil görünürlüyü, imtina səbəbi, öz elanına qərar qadağası, icazənin geri alınması,
 şikayət məxfiliyi və dublikatı, gizlətmə, qiymət müqayisəsi, silinmədə şikayətlərin bağlanması,
-kataloq və alt qrup filtri, Google ID token yoxlaması (imza, audience, saxta açar).
+kataloq və alt qrup filtri, Google ID token yoxlaması (imza, audience, saxta açar), çoxdillilik, redaktə,
+reytinq, sorğular, bildirişlər, admin, ağıllı axtarış, “indi açıq”, bbox, llms.txt və MCP.
+
+### Tərcümələr
+
+Açar Azərbaycan mətninin özüdür: veb `t('Kəşf et')`, mobil `tr('Kəşf et')`. Lüğət TSV fayllarındadır
+(`az<TAB>en<TAB>tr<TAB>ru`): ümumi mətnlər `web/i18n/*.tsv`, yalnız mobil mətnlər `mobile/i18n/mobile.tsv`.
+Dəyişdikdən sonra: `cd web && npm run i18n:build`, `cd mobile && python3 tool/i18n_build.py`.
+Çatışmayan açarlar: `npm run i18n:check` (veb), `python3 tool/i18n_keys.py` (mobil).
 
 ## 5. Yayımlama (deploy)
 
@@ -183,11 +205,18 @@ DATABASE_URL=... NODE_ENV=production npm start
 | POST | `/api/auth/register`, `/api/auth/login` | — `{ username, password }` → `{ accessToken, user }` |
 | POST | `/api/auth/google`, `/api/auth/apple` | — `{ idToken }` → `{ accessToken, user, created }` |
 | GET | `/api/auth/me` | Bearer |
-| GET | `/api/offers?q=&category=&sub=&kind=&maxPrice=&sort=recent\|price&limit=` | — (limit ≤ 500) |
+| GET | `/api/offers?q=&category=&sub=&kind=&maxPrice=&openNow=&bbox=s,w,n,e&seller=&sort=recent\|price&limit=` | — (limit ≤ 500) |
 | GET | `/api/offers/:id`, `/api/offers/:id/compare`, `/api/offers/:id/photo` | — |
 | GET | `/api/offers/mine` | Bearer |
 | POST | `/api/offers` | Bearer — şəkil `data:image/...;base64` |
-| DELETE | `/api/offers/:id` | Bearer (sahib) |
+| PATCH, DELETE | `/api/offers/:id` | Bearer (sahib); redaktə → yenidən moderasiya |
+| GET, POST | `/api/offers/:id/ratings`; DELETE `/api/offers/:id/ratings/:ratingId` | POST/DELETE: Bearer |
+| POST | `/api/offers/:id/requests` | Bearer — rezervasiya / sifariş sorğusu |
+| GET | `/api/requests/mine`, `/api/requests/incoming`; POST `/api/requests/:id/status` | Bearer |
+| GET | `/api/notifications`, `/api/notifications/unread`; POST `/api/notifications/read-all` | Bearer |
+| POST | `/api/assistant/parse` | — `{ text, lang }` → filtrlər (ağıllı / səsli axtarış) |
+| GET | `/api/admin/stats`, `/api/admin/users?q=`; POST `/api/admin/users/:id/role` | Admin |
+| POST | `/api/mcp` | — MCP (JSON-RPC 2.0) AI assistentlər üçün; `/llms.txt` — təsvir |
 | POST | `/api/offers/:id/reports` | Bearer |
 | GET | `/api/moderation/queue`, `/history`, `/reports` | Moderator |
 | POST | `/api/moderation/offers/:id/decision`, `/api/moderation/reports/:id/decision` | Moderator |
@@ -203,6 +232,6 @@ Mövcud bazaya tətbiq etmək üçün `seedCatalog()` çağıran yeni miqrasiya 
 
 ## 7. Növbəti mərhələlər
 
-Apple girişinin veb versiyası · şəkillərin Supabase Storage-ə köçürülməsi · PostGIS ilə server tərəfli “yaxınlıq” ·
-rəy və reytinq · iş saatına görə “indi açıqdır” filtri · push bildirişlər · çoxdillilik (tr, en) ·
-AI səsli axtarış · yolüstü axtarış.
+Onlayn ödəniş (Stripe / iyzico) · push bildirişlər (FCM/APNs) · Apple girişinin veb versiyası ·
+şəkillərin Supabase Storage-ə köçürülməsi · PostGIS ilə server tərəfli “yaxınlıq” · LLM ilə sərbəst dialoq ·
+yolüstü axtarış · yeni şəhərlər (Antalya, Bakı, Tbilisi).

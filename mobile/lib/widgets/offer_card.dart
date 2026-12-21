@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import '../data/app_state.dart';
 import '../data/models.dart';
+import '../l10n/l10n.dart';
 import '../theme/tokens.dart';
 import '../utils/format.dart';
 import '../utils/geo.dart';
@@ -24,7 +25,7 @@ class OfferCard extends StatelessWidget {
 
     return Semantics(
       button: true,
-      label: '${offer.name}, ${offer.service}, ${formatPrice(offer.price, offer.currency)}',
+      label: '${offer.isDemo ? 'TEST, ' : ''}${offer.name}, ${app.meta?.serviceLabel(offer) ?? offer.service}, ${formatPrice(offer.price, offer.currency)}',
       child: Card(
         child: InkWell(
           onTap: onTap,
@@ -40,7 +41,7 @@ class OfferCard extends StatelessWidget {
                       top: 6,
                       child: showState
                           ? StatusBadge(offer.state)
-                          : Pill(label: 'Nümunə', background: scheme.surface.withValues(alpha: 0.92), foreground: scheme.onSurface),
+                          : const TestBadge(),
                     ),
                 ]),
               ),
@@ -48,16 +49,23 @@ class OfferCard extends StatelessWidget {
                 child: Padding(
                   padding: const EdgeInsets.fromLTRB(VSpace.s3, VSpace.s3, 0, VSpace.s3),
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                    Text('${azUpper(cat?.name ?? offer.category)} · ${azUpper(offer.kind)}',
+                    Text('${upper(cat?.label ?? offer.category)} · ${upper(kindLabel(offer.kind))}',
                         style: muted.copyWith(fontSize: 11, fontWeight: FontWeight.w700, letterSpacing: 0.5)),
                     const SizedBox(height: 2),
                     Text(offer.name, maxLines: 1, overflow: TextOverflow.ellipsis, style: Theme.of(context).textTheme.titleMedium),
-                    Text(offer.service, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(color: scheme.onSurface.withValues(alpha: 0.8))),
+                    Text(app.meta?.serviceLabel(offer) ?? offer.service, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(color: scheme.onSurface.withValues(alpha: 0.8))),
                     const SizedBox(height: VSpace.s1),
                     Text.rich(TextSpan(children: [
                       TextSpan(text: formatPrice(offer.price, offer.currency), style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800)),
                       TextSpan(text: ' ${unitLabel(offer.unit)}', style: muted),
                     ])),
+                    if (offer.ratingAvg != null || offer.openNow != null) ...[
+                      const SizedBox(height: VSpace.s1),
+                      Wrap(spacing: VSpace.s2, runSpacing: 4, crossAxisAlignment: WrapCrossAlignment.center, children: [
+                        if (offer.openNow != null) OpenBadge(offer.openNow!),
+                        if (offer.ratingAvg != null) RatingBadge(avg: offer.ratingAvg!, count: offer.ratingCount),
+                      ]),
+                    ],
                     const SizedBox(height: VSpace.s1),
                     Row(children: [
                       Icon(Icons.place_outlined, size: 16, color: scheme.onSurfaceVariant),
@@ -74,7 +82,7 @@ class OfferCard extends StatelessWidget {
                 ),
               ),
               IconButton(
-                tooltip: fav ? 'Seçilmişlərdən çıxar' : 'Seçilmişlərə əlavə et',
+                tooltip: fav ? tr('Seçilmişlərdən çıxar') : tr('Seçilmişlərə əlavə et'),
                 onPressed: () => app.toggleFavorite(offer.id),
                 icon: Icon(fav ? Icons.favorite_rounded : Icons.favorite_border_rounded,
                     color: fav ? const Color(0xFFD93A3A) : scheme.onSurfaceVariant),

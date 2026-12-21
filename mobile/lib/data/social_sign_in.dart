@@ -1,4 +1,5 @@
 import 'dart:io' show Platform;
+import '../l10n/l10n.dart';
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:sign_in_with_apple/sign_in_with_apple.dart';
@@ -16,8 +17,8 @@ class SocialSignIn {
   static Future<String?> googleIdToken(String? serverClientIdFromMeta) async {
     final serverClientId = kGoogleServerClientId.isNotEmpty ? kGoogleServerClientId : serverClientIdFromMeta;
     if (serverClientId == null || serverClientId.isEmpty) {
-      throw const SocialSignInException(
-          'Google ilə giriş hələ qoşulmayıb: serverdə GOOGLE_CLIENT_IDS təyin olunmalıdır (README → Google ilə giriş).');
+      throw SocialSignInException(
+          tr('Google ilə giriş hələ qoşulmayıb: serverdə GOOGLE_CLIENT_IDS təyin olunmalıdır (README → Google ilə giriş).'));
     }
     final g = GoogleSignIn.instance;
     if (!_googleReady) {
@@ -27,13 +28,13 @@ class SocialSignIn {
     try {
       final account = await g.authenticate(scopeHint: const ['email']);
       final token = account.authentication.idToken;
-      if (token == null) throw const SocialSignInException('Google ID token qaytarmadı.');
+      if (token == null) throw SocialSignInException(tr('Google ID token qaytarmadı.'));
       return token;
     } on GoogleSignInException catch (e) {
       if (e.code == GoogleSignInExceptionCode.canceled) return null;
       throw SocialSignInException(e.code == GoogleSignInExceptionCode.clientConfigurationError
-          ? 'Google konfiqurasiyası səhvdir (paket adı / SHA-1 / client ID). README → Google ilə giriş.'
-          : 'Google ilə giriş alınmadı: ${e.description ?? e.code.name}');
+          ? tr('Google konfiqurasiyası səhvdir (paket adı / SHA-1 / client ID). README → Google ilə giriş.')
+          : tr('Google ilə giriş alınmadı: {e}', {'e': e.description ?? e.code.name}));
     }
   }
 
@@ -43,7 +44,7 @@ class SocialSignIn {
       return c.identityToken;
     } on SignInWithAppleAuthorizationException catch (e) {
       if (e.code == AuthorizationErrorCode.canceled) return null;
-      throw SocialSignInException('Apple ilə giriş alınmadı: ${e.message}');
+      throw SocialSignInException(tr('Apple ilə giriş alınmadı: {e}', {'e': e.message}));
     }
   }
 

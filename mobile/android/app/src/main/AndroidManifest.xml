@@ -3,6 +3,8 @@
     <!-- Yalnız istifadəçi "Yaxınlığı göstər" seçəndə soruşulur; mövqe serverə göndərilmir -->
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <!-- Səsli axtarış: nitq cihazda mətnə çevrilir -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
     <application
         android:label="Vadolli"
         android:networkSecurityConfig="@xml/network_security_config"
@@ -49,6 +51,9 @@
         <intent>
             <action android:name="android.intent.action.PROCESS_TEXT"/>
             <data android:mimeType="text/plain"/>
+        </intent>
+        <intent>
+            <action android:name="android.speech.RecognitionService" />
         </intent>
     </queries>
 </manifest>

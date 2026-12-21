@@ -32,3 +32,15 @@ String radiusLabel(double km) => km < 1 ? '${(km * 1000).round()} m' : '${km.rou
 
 /// İstanbul mərkəzi (Sultanahmet–Eminönü).
 const istanbulCenter = GeoPoint(41.0136, 28.9790);
+
+/// Xəritə sahəsi serverə 2 onluq dəqiqliklə (~1 km) gedir — dəqiq baxış nöqtəsi yox.
+String roundedBbox(double south, double west, double north, double east) {
+  String f(double n, bool up) => ((up ? (n * 100).ceil() : (n * 100).floor()) / 100).toStringAsFixed(2);
+  return [f(south, false), f(west, false), f(north, true), f(east, true)].join(',');
+}
+
+/// Rayon mərkəzi ətrafında ~[km] pəncərə (səsli axtarışda "Taksimdə…").
+String areaBbox(double lat, double lon, [double km = 2]) {
+  final dLat = km / 111, dLon = km / (111 * math.cos(lat * math.pi / 180));
+  return roundedBbox(lat - dLat, lon - dLon, lat + dLat, lon + dLon);
+}

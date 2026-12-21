@@ -8,3 +8,4 @@ mobile/.dart_tool/
 mobile/build/
 mobile/.flutter-plugins*
 mobile/.packages
+mobile/android/.kotlin/

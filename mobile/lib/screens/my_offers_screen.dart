@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import '../data/api.dart';
 import '../data/app_state.dart';
 import '../data/models.dart';
+import '../l10n/l10n.dart';
 import '../theme/tokens.dart';
 import '../utils/format.dart';
 import '../widgets/common.dart';
@@ -46,7 +47,7 @@ class _MyOffersScreenState extends State<MyOffersScreen> {
     final shown = items?.where((o) => _filter == null || o.state == _filter).toList();
     int count(OfferState? s) => items?.where((o) => s == null || o.state == s).length ?? 0;
     return Scaffold(
-      appBar: AppBar(title: const Text('Elanlarım')),
+      appBar: AppBar(title: Text(tr('Elanlarım'))),
       body: Column(children: [
         SizedBox(
           height: 56,
@@ -60,7 +61,7 @@ class _MyOffersScreenState extends State<MyOffersScreen> {
                   child: ChoiceChip(
                     showCheckmark: false,
                     selected: _filter == s,
-                    label: Text('${s == null ? 'Hamısı' : stateLabels[s]} (${count(s)})',
+                    label: Text('${s == null ? tr('Hamısı') : stateLabel(s)} (${count(s)})',
                         style: TextStyle(color: _filter == s ? Theme.of(context).colorScheme.surface : null)),
                     onSelected: (_) => setState(() => _filter = s),
                   ),
@@ -76,9 +77,9 @@ class _MyOffersScreenState extends State<MyOffersScreen> {
                   ? Center(
                       child: EmptyState(
                         icon: Icons.assignment_outlined,
-                        title: 'Burada elan yoxdur',
-                        text: 'Xidmətini və ya məhsulunu əlavə et — yaxınlıqdakı alıcılar tapsın.',
-                        action: FilledButton.icon(onPressed: widget.onAdd, icon: const Icon(Icons.add), label: const Text('Elan əlavə et')),
+                        title: tr('Burada elan yoxdur'),
+                        text: tr('Xidmətini və ya məhsulunu əlavə et — yaxınlıqdakı alıcılar tapsın.'),
+                        action: FilledButton.icon(onPressed: widget.onAdd, icon: const Icon(Icons.add), label: Text(tr('Elan əlavə et'))),
                       ),
                     )
                   : RefreshIndicator(

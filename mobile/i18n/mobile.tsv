@@ -1,0 +1,40 @@
+# Yalnız mobil tətbiqin mətnləri: az<TAB>en<TAB>tr<TAB>ru. Ümumi mətnlər web/i18n/*.tsv-dədir.
+3–24 simvolluq hesab adı yaz.	Enter a username of 3–24 characters.	3–24 karakterlik bir kullanıcı adı yaz.	Введите имя пользователя из 3–24 символов.
+Adın satıcıya göstərilmir.	Your name is not shown to the seller.	Adın satıcıya gösterilmez.	Ваше имя не показывается продавцу.
+Apple ilə davam et	Continue with Apple	Apple ile devam et	Продолжить с Apple
+Apple ilə giriş alınmadı: {e}	Apple sign-in failed: {e}	Apple ile giriş başarısız: {e}	Не удалось войти через Apple: {e}
+Bu cihaz səsli axtarışı dəstəkləmir.	This device does not support voice search.	Bu cihaz sesli aramayı desteklemiyor.	Это устройство не поддерживает голосовой поиск.
+Bütün İstanbul	All of Istanbul	Tüm İstanbul	Весь Стамбул
+Davam et	Continue	Devam et	Продолжить
+Demo rejimi: server qoşulmayıb, məlumat yalnız bu cihazda saxlanılır və tətbiq bağlananda sıfırlanır. Yeni hesab admin kimi açılır — elan, moderasiya, sorğu və admin panelini sınaya bilərsən.	Demo mode: no server is connected, data stays on this device and resets when the app closes. New accounts open as admin — you can try listings, moderation, requests and the admin panel.	Demo modu: sunucu bağlı değil, veriler yalnızca bu cihazda tutulur ve uygulama kapanınca sıfırlanır. Yeni hesap yönetici olarak açılır — ilan, moderasyon, talep ve yönetici panelini deneyebilirsin.	Демо-режим: сервер не подключён, данные хранятся только на этом устройстве и сбрасываются при закрытии приложения. Новый аккаунт открывается как администратор — можно попробовать объявления, модерацию, запросы и админ-панель.
+Demo: TEST satıcısı sorğunu bir neçə saniyəyə avtomatik qəbul edəcək — bildirişə bax.	Demo: the TEST seller will auto-accept your request in a few seconds — check notifications.	Demo: TEST satıcısı talebini birkaç saniye içinde otomatik kabul edecek — bildirimlere bak.	Демо: TEST-продавец автоматически примет запрос через несколько секунд — проверьте уведомления.
+Elan gizlədilsin?	Hide this listing?	İlan gizlensin mi?	Скрыть объявление?
+Elan hamı üçün yayımdan çıxarılacaq.	The listing will be unpublished for everyone.	İlan herkes için yayından kaldırılacak.	Объявление будет снято с публикации для всех.
+GPS aktiv	GPS on	GPS açık	GPS включён
+Giriş alınmadı. Yenidən cəhd et.	Sign-in failed. Try again.	Giriş başarısız. Tekrar dene.	Не удалось войти. Попробуйте снова.
+Gizlət	Hide	Gizle	Скрыть
+Google ID token qaytarmadı.	Google did not return an ID token.	Google kimlik belirteci döndürmedi.	Google не вернул ID-токен.
+Google ilə giriş alınmadı: {e}	Google sign-in failed: {e}	Google ile giriş başarısız: {e}	Не удалось войти через Google: {e}
+Google ilə giriş hələ qoşulmayıb: serverdə GOOGLE_CLIENT_IDS təyin olunmalıdır (README → Google ilə giriş).	Google sign-in is not set up yet: GOOGLE_CLIENT_IDS must be set on the server (README → Google sign-in).	Google ile giriş henüz bağlı değil: sunucuda GOOGLE_CLIENT_IDS tanımlanmalı (README → Google ile giriş).	Вход через Google ещё не настроен: на сервере нужно задать GOOGLE_CLIENT_IDS (README → вход через Google).
+Google konfiqurasiyası səhvdir (paket adı / SHA-1 / client ID). README → Google ilə giriş.	Google configuration is wrong (package name / SHA-1 / client ID). README → Google sign-in.	Google yapılandırması hatalı (paket adı / SHA-1 / client ID). README → Google ile giriş.	Неверная настройка Google (имя пакета / SHA-1 / client ID). README → вход через Google.
+Google/Apple ilə girişdə şifrən bizə gəlmir: server yalnız provayderin təsdiqlədiyi hesab identifikatorunu yoxlayır.	With Google/Apple sign-in we never receive your password: the server only checks the account ID confirmed by the provider.	Google/Apple ile girişte şifren bize gelmez: sunucu yalnızca sağlayıcının onayladığı hesap kimliğini kontrol eder.	При входе через Google/Apple ваш пароль к нам не попадает: сервер проверяет только подтверждённый провайдером идентификатор.
+Hamısını göstər	Show all	Hepsini göster	Показать все
+Kamera	Camera	Kamera	Камера
+Limitsiz	No limit	Sınırsız	Без ограничений
+Mövqeyini göstərmək üçün yuxarıda 📍 düyməsinə bas və ya xəritədə istədiyin yerə uzun bas.	To show your position, tap 📍 above or long-press anywhere on the map.	Konumunu göstermek için yukarıdaki 📍 düğmesine bas ya da haritada bir yere uzun bas.	Чтобы показать своё положение, нажмите 📍 вверху или долго нажмите на карту.
+Məkan alınmadı.	Could not get location.	Konum alınamadı.	Не удалось определить местоположение.
+Məkan icazəsi verilmədi.	Location permission denied.	Konum izni verilmedi.	Доступ к местоположению не предоставлен.
+Məkanı unut	Forget location	Konumu unut	Забыть местоположение
+Növ	Type	Tür	Тип
+Növbə	Queue	Sıra	Очередь
+Nə qədər yaxında axtaraq?	How close should we search?	Ne kadar yakında arayalım?	Как близко искать?
+Piyada təxminən {n} dəqiqəyə qədər	Up to about {n} min on foot	Yürüyerek yaklaşık {n} dakikaya kadar	Пешком примерно до {n} мин
+Sil	Delete	Sil	Удалить
+Sıfırla	Reset	Sıfırla	Сбросить
+Təsdiq üçün lazım deyil	Not needed for approval	Onay için gerekmez	Для одобрения не требуется
+Tətbiq et	Apply	Uygula	Применить
+Xəritə sahəsi	Map area	Harita alanı	Область карты
+{n} elan	{n} listings	{n} ilan	Объявлений: {n}
+{n} elan xəritədə	{n} listings on the map	Haritada {n} ilan	На карте: {n}
+{r} radiusda	within {r}	{r} çapında	в радиусе {r}
+Şifrə ən azı 12 simvol olmalıdır.	Password must be at least 12 characters.	Şifre en az 12 karakter olmalı.	Пароль должен быть не короче 12 символов.

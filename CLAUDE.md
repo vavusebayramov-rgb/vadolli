@@ -14,6 +14,7 @@ npm test                      # build + node:test unit (test/unit/*.test.mts)
 TEST_DATABASE_URL=postgresql://vadolli:vadolli@localhost:5432/vadolli_test npm run test:e2e   # public sxemini SİLİR
 npm run typecheck
 npm run moderator:grant -- <username>
+npm run admin:grant -- <username>
 
 # Web (web/)
 npm run dev                   # :5173, /api → :3000 proxy
@@ -23,6 +24,8 @@ npm run typecheck
 # Mobile (mobile/)
 flutter analyze && flutter test
 flutter run --dart-define=API_URL=http://10.0.2.2:3000
+flutter run --dart-define=DEMO=true          # serversiz demo (lib/data/demo_backend.dart)
+python3 tool/i18n_build.py                   # web/i18n + mobile/i18n → lib/l10n/strings.dart
 ```
 
 Dəyişiklikdən sonra: backend → `npm run typecheck && npm test && npm run test:e2e`; web → `npm run build`;
@@ -44,6 +47,13 @@ mobile → `flutter analyze && flutter test`. Hamısı yaşıl olmalıdır.
   - `moderation` — növbə, qərar, şikayət həlli. Moderator öz elanına qərar verə bilməz (SQL şərtində).
   - `meta` — kateqoriyalar (bazada, `categories`), kataloq (qrup → növ → qiymət aralığı), vahidlər, sosial giriş
     client ID-ləri — müştərilər lüğətləri buradan alır.
+  - `ratings` (1–5, öz elanına 403), `requests` (rezervasiya; sahibsiz TEST elanı → 409), `notifications`
+    (`NotificationsService.notify(userId, type, data, m?)` — mətn yox, növ + data; müştəri öz dilində qurur),
+    `admin` (`@Roles('admin')`: stats, users, role).
+  - `assistant` — `parse.ts` qayda əsaslı 4 dilli təhlil (LLM yox); `POST /assistant/parse`; `mcp.controller.ts`
+    əl ilə yazılmış MCP (JSON-RPC) `POST /api/mcp`; `common/llms.ts` → `/llms.txt`. MCP-də koordinat yox, rayon adı.
+    Mobil demo üçün Dart portu: `mobile/lib/data/assistant_parser.dart` — qaydanı dəyişsən ikisini də yenilə.
+  - `common/hours.ts` ↔ `mobile/lib/utils/hours.dart` — “indi açıq” (İstanbul vaxtı); `OPEN_NOW_SQL` eyni qayda SQL-də.
   - `auth/social.ts` — Google/Apple ID token yoxlaması (`jose`, provayderin JWKS-i, issuer + audience).
     e2e testi `SocialTokenVerifier.setKeySet()` ilə lokal açar verir. Sosial hesab şifrəli hesaba e-poçtla bağlanmır.
 - **Kataloq:** tək mənbə `catalog/build-catalog.mjs` → `node catalog/build-catalog.mjs` iki eyni JSON yazır:
@@ -57,6 +67,12 @@ mobile → `flutter analyze && flutter test`. Hamısı yaşıl olmalıdır.
   yeniləyən migrasiya lazımdır.
 - **Məxfilik qaydaları (pozma):** alıcının GPS mövqeyi serverə göndərilmir (yaxınlıq sıralaması müştəridə);
   şikayətçinin kimliyi API cavablarında yoxdur; görünməyən elan üçün 404 (403 yox).
+- **Çoxdillilik (az, en, tr, ru):** açar = Azərbaycan mətni. Veb `t()` / `L()` (`web/src/lib/i18n.ts`), mobil
+  `tr()` / `loc()` (`mobile/lib/l10n/l10n.dart`). Lüğət: `web/i18n/*.tsv` (ümumi) + `mobile/i18n/mobile.tsv`.
+  Yeni mətn yazanda tərcüməsini də TSV-yə əlavə et; `npm run build` (veb) və `flutter test` (mobil) çatışmayanı tutur.
+  Backend xəta mesajları `common/i18n.ts`-də (`Accept-Language`). Kataloq tərcümələri `catalog/translations.tsv`.
+- **TEST obyektləri:** `is_demo`/`owner_id IS NULL` nümunələr hər yerdə “TEST” nişanı ilə göstərilir; onlara sorğu getmir
+  (demo rejimində mobil `DemoBackend` avtomatik qəbul edir ki, axın sınansın).
 - **Xətalar:** `{ statusCode, error }` formatı (`common/http-exception.filter.ts`). DTO mesajları Azərbaycanca.
 - **API müqaviləsi:** `backend/src/modules/offers/offer.view.ts` ↔ `web/src/lib/types.ts` ↔ `mobile/lib/data/models.dart`.
   Sahə əlavə edəndə üçünü də yenilə.

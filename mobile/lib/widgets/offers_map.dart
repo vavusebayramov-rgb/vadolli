@@ -3,6 +3,7 @@ import 'package:latlong2/latlong.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../data/models.dart';
+import '../l10n/l10n.dart';
 import '../theme/tokens.dart';
 import '../utils/format.dart';
 import '../utils/geo.dart';
@@ -21,6 +22,7 @@ class OffersMap extends StatefulWidget {
     required this.onSelect,
     required this.onPickPosition,
     required this.onOpen,
+    this.onSearchArea,
   });
 
   final List<Offer> items;
@@ -31,6 +33,8 @@ class OffersMap extends StatefulWidget {
   final ValueChanged<Offer?> onSelect;
   final ValueChanged<GeoPoint> onPickPosition;
   final ValueChanged<Offer> onOpen;
+  /// "Bu ərazidə axtar": görünən xəritə sahəsi [cənub, qərb, şimal, şərq].
+  final ValueChanged<List<double>>? onSearchArea;
 
   @override
   State<OffersMap> createState() => _OffersMapState();
@@ -40,6 +44,8 @@ class _OffersMapState extends State<OffersMap> {
   final _map = MapController();
   bool _ready = false;
   String _fittedFor = '';
+  bool _moved = false;
+  double _zoom = 12;
 
   LatLng _ll(GeoPoint p) => LatLng(p.lat, p.lon);
 
@@ -94,6 +100,15 @@ class _OffersMapState extends State<OffersMap> {
           maxZoom: 19,
           onMapReady: () { _ready = true; _fit(force: true); },
           onTap: (_, _) => widget.onSelect(null),
+          onPositionChanged: (cam, hasGesture) {
+            final z = cam.zoom.roundToDouble();
+            if (z != _zoom || (hasGesture && !_moved)) {
+              setState(() {
+                _zoom = z;
+                if (hasGesture) _moved = true;
+              });
+            }
+          },
           onLongPress: (_, p) => widget.onPickPosition(GeoPoint(p.latitude, p.longitude)),
         ),
         children: [
@@ -120,14 +135,13 @@ class _OffersMapState extends State<OffersMap> {
               ),
             ]),
           MarkerLayer(markers: [
-            for (final o in widget.items)
-              if (o.hasLocation && o.id != sel?.id) _marker(o, false),
+            ..._clustered(sel),
             if (sel != null && sel.hasLocation) _marker(sel, true),
             if (pos != null)
               Marker(
                 point: _ll(pos), width: 26, height: 26,
                 child: Semantics(
-                  label: 'Sənin mövqeyin',
+                  label: tr('Sən buradasan'),
                   child: Container(decoration: BoxDecoration(
                     color: const Color(0xFF2F6FED), shape: BoxShape.circle,
                     border: Border.all(color: Colors.white, width: 3),
@@ -149,6 +163,21 @@ class _OffersMapState extends State<OffersMap> {
           ),
         ),
       ),
+      if (_moved && widget.onSearchArea != null && sel == null)
+        Positioned(
+          top: VSpace.s3, left: 0, right: 0,
+          child: Center(
+            child: FilledButton.tonalIcon(
+              onPressed: () {
+                final b = _map.camera.visibleBounds;
+                setState(() => _moved = false);
+                widget.onSearchArea!([b.south, b.west, b.north, b.east]);
+              },
+              icon: const Icon(Icons.travel_explore_rounded),
+              label: Text(tr('Bu ərazidə axtar')),
+            ),
+          ),
+        ),
       if (pos != null && sel != null && sel.hasLocation)
         Positioned(
           top: VSpace.s3, left: 0, right: 0,
@@ -158,7 +187,7 @@ class _OffersMapState extends State<OffersMap> {
         right: VSpace.s3, bottom: sel == null ? VSpace.s6 : 172,
         child: FloatingActionButton.small(
           heroTag: 'fit',
-          tooltip: 'Hamısını göstər',
+          tooltip: tr('Hamısını göstər'),
           onPressed: () => _fit(force: true),
           child: const Icon(Icons.fit_screen_rounded),
         ),
@@ -171,6 +200,47 @@ class _OffersMapState extends State<OffersMap> {
     ]);
   }
 
+  /// Sadə şəbəkə klasterləşməsi: yaxın markerlər zuma görə bir dairədə birləşir (toxunanda yaxınlaşır).
+  List<Marker> _clustered(Offer? sel) {
+    final pts = [for (final o in widget.items) if (o.hasLocation && o.id != sel?.id) o];
+    if (_zoom >= 16 || pts.length < 30) return [for (final o in pts) _marker(o, false)];
+    final cell = 360 / (1 << _zoom.toInt()) / 4; // ~64px xana
+    final cells = <String, List<Offer>>{};
+    for (final o in pts) {
+      cells.putIfAbsent('${(o.lat! / cell).floor()}:${(o.lon! / cell).floor()}', () => []).add(o);
+    }
+    final scheme = Theme.of(context).colorScheme;
+    return [
+      for (final g in cells.values)
+        if (g.length == 1)
+          _marker(g.first, false)
+        else
+          () {
+            final c = LatLng(g.map((o) => o.lat!).reduce((a, b) => a + b) / g.length, g.map((o) => o.lon!).reduce((a, b) => a + b) / g.length);
+            final size = g.length < 10 ? 40.0 : (g.length < 50 ? 48.0 : 56.0);
+            return Marker(
+              point: c, width: size, height: size,
+              child: Semantics(
+                button: true,
+                label: tr('{n} elan', {'n': g.length}),
+                child: GestureDetector(
+                  onTap: () => _map.move(c, (_zoom + 2).clamp(9, 18)),
+                  child: Container(
+                    alignment: Alignment.center,
+                    decoration: BoxDecoration(
+                      color: scheme.primary, shape: BoxShape.circle,
+                      border: Border.all(color: scheme.surface, width: 3),
+                      boxShadow: const [BoxShadow(color: Color(0x33000000), blurRadius: 6, offset: Offset(0, 2))],
+                    ),
+                    child: Text('${g.length}', style: TextStyle(color: scheme.onPrimary, fontWeight: FontWeight.w800)),
+                  ),
+                ),
+              ),
+            );
+          }(),
+    ];
+  }
+
   Marker _marker(Offer o, bool selected) {
     final scheme = Theme.of(context).colorScheme;
     final icon = categoryIcon(widget.meta?.category(o.category)?.icon);
@@ -181,7 +251,7 @@ class _OffersMapState extends State<OffersMap> {
       alignment: Alignment.topCenter,
       child: Semantics(
         button: true,
-        label: '${o.name}, ${o.service}, ${formatPrice(o.price, o.currency)}',
+        label: '${o.isDemo ? 'TEST, ' : ''}${o.name}, ${widget.meta?.serviceLabel(o) ?? o.service}, ${formatPrice(o.price, o.currency)}',
         child: GestureDetector(
           onTap: () => widget.onSelect(o),
           child: Container(
@@ -203,7 +273,7 @@ class _OffersMapState extends State<OffersMap> {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: VSpace.s3, vertical: 6),
       decoration: BoxDecoration(color: scheme.inverseSurface, borderRadius: BorderRadius.circular(VRadius.full)),
-      child: Text('${formatDistance(m)} · ~${walkMinutes(m)} dəq piyada',
+      child: Text('${formatDistance(m)} · ${tr('~{n} dəq piyada', {'n': walkMinutes(m)})}',
           style: TextStyle(color: scheme.onInverseSurface, fontWeight: FontWeight.w700)),
     );
   }
@@ -233,20 +303,23 @@ class _SelectedCard extends StatelessWidget {
           child: Row(children: [
             Expanded(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
-                Text(offer.name, style: t.titleMedium, maxLines: 1, overflow: TextOverflow.ellipsis),
-                Text(offer.service, style: t.bodyMedium?.copyWith(color: scheme.onSurfaceVariant), maxLines: 1, overflow: TextOverflow.ellipsis),
+                Row(children: [
+                  if (offer.isDemo) ...[const TestBadge(), const SizedBox(width: 6)],
+                  Expanded(child: Text(offer.name, style: t.titleMedium, maxLines: 1, overflow: TextOverflow.ellipsis)),
+                ]),
+                Text(meta?.serviceLabel(offer) ?? offer.service, style: t.bodyMedium?.copyWith(color: scheme.onSurfaceVariant), maxLines: 1, overflow: TextOverflow.ellipsis),
                 const SizedBox(height: 4),
                 Wrap(spacing: VSpace.s3, crossAxisAlignment: WrapCrossAlignment.center, children: [
                   Text('${formatPrice(offer.price, offer.currency)} ${unitLabel(offer.unit)}', style: t.titleSmall?.copyWith(fontWeight: FontWeight.w800)),
-                  if (d != null) Text('${formatDistance(d)} · ~${walkMinutes(d)} dəq', style: TextStyle(color: scheme.primary, fontWeight: FontWeight.w700)),
+                  if (d != null) Text('${formatDistance(d)} · ~${walkMinutes(d)} ${tr('dəq')}', style: TextStyle(color: scheme.primary, fontWeight: FontWeight.w700)),
                 ]),
               ]),
             ),
             Column(mainAxisSize: MainAxisSize.min, children: [
-              IconButton(tooltip: 'Bağla', onPressed: onClose, icon: const Icon(Icons.close_rounded)),
+              IconButton(tooltip: tr('Bağla'), onPressed: onClose, icon: const Icon(Icons.close_rounded)),
               if (offer.hasLocation)
                 IconButton.filledTonal(
-                  tooltip: 'Yol göstər',
+                  tooltip: tr('Yol göstər'),
                   onPressed: () => launchUrl(directionsUri(offer.lat!, offer.lon!), mode: LaunchMode.externalApplication),
                   icon: const Icon(Icons.directions_walk_rounded),
                 ),

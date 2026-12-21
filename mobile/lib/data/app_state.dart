@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import '../l10n/l10n.dart';
 import '../utils/geo.dart';
 import 'api.dart';
 import 'social_sign_in.dart';
@@ -13,6 +14,7 @@ class AppState extends ChangeNotifier {
   final SharedPreferences _prefs;
   static const _tokenKey = 'vadolli.token';
   static const _favKey = 'vadolli.fav';
+  static const _langKey = 'vadolli.lang';
 
   Meta? meta;
   AppUser? user;
@@ -22,8 +24,20 @@ class AppState extends ChangeNotifier {
   String? metaError;
   int revision = 0; // siyahıların yenilənməsi üçün
   late List<String> favorites = _prefs.getStringList(_favKey) ?? [];
+  /// Oxunmamış bildirişlərin sayı (hesaba daxil olanda).
+  int unread = 0;
+
+  String get lang => currentLang;
+
+  /// Dil: cihazın dili (az/en/tr/ru) və ya əvvəl seçilən. Kataloq adları da bu dilə keçir.
+  Future<void> setLang(String l) async {
+    currentLang = l;
+    await _prefs.setString(_langKey, currentLang);
+    bump();
+  }
 
   Future<void> init() async {
+    currentLang = _prefs.getString(_langKey) ?? WidgetsBinding.instance.platformDispatcher.locale.languageCode;
     api.token = _prefs.getString(_tokenKey);
     try {
       meta = await api.meta();
@@ -38,7 +52,22 @@ class AppState extends ChangeNotifier {
         if (e.status == 401) await _setToken(null);
       }
     }
+    await refreshUnread();
     notifyListeners();
+  }
+
+  Future<void> refreshUnread() async {
+    if (user == null) {
+      unread = 0;
+      return;
+    }
+    try {
+      final n = await api.unread();
+      if (n != unread) {
+        unread = n;
+        notifyListeners();
+      }
+    } on ApiException {/* növbəti dəfə */}
   }
 
   Future<void> _setToken(String? t) async {
@@ -67,6 +96,7 @@ class AppState extends ChangeNotifier {
       await SocialSignIn.signOut();
     } catch (_) {/* Google sessiyası yoxdursa problem deyil */}
     user = null;
+    unread = 0;
     bump();
   }
 

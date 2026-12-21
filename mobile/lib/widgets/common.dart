@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
+import '../data/app_state.dart';
 import '../data/models.dart';
+import '../l10n/l10n.dart';
 import '../theme/tokens.dart';
 import '../utils/format.dart';
 
@@ -37,7 +39,7 @@ class StatusBadge extends StatelessWidget {
       OfferState.rejected => (VColors.dangerBg, VColors.danger),
       OfferState.hidden => (VColors.neutralBg, VColors.neutral),
     };
-    return Pill(label: stateLabels[state]!, background: bg, foreground: fg);
+    return Pill(label: stateLabel(state), background: bg, foreground: fg);
   }
 }
 
@@ -162,9 +164,9 @@ class PriceRangeNote extends StatelessWidget {
     final scheme = Theme.of(context).colorScheme;
     final v = price == null ? null : item.verdict(price!);
     final (label, bg, fg) = switch (v) {
-      -1 => ('Adi aralıqdan ucuzdur', VColors.successBg, VColors.success),
-      1 => ('Adi aralıqdan bahadır', VColors.warningBg, VColors.warning),
-      0 => ('Adi aralıqdadır', scheme.surface, scheme.onSurfaceVariant),
+      -1 => (tr('Adi aralıqdan ucuzdur'), VColors.successBg, VColors.success),
+      1 => (tr('Adi aralıqdan bahadır'), VColors.warningBg, VColors.warning),
+      0 => (tr('Adi aralıqdadır'), scheme.surface, scheme.onSurfaceVariant),
       _ => ('', scheme.surface, scheme.onSurfaceVariant),
     };
     return Container(
@@ -173,9 +175,9 @@ class PriceRangeNote extends StatelessWidget {
       child: Wrap(spacing: VSpace.s2, runSpacing: VSpace.s1, crossAxisAlignment: WrapCrossAlignment.center, children: [
         Icon(Icons.insights_rounded, size: 18, color: scheme.primary),
         Text.rich(TextSpan(children: [
-          const TextSpan(text: 'İstanbulda adi qiymət: '),
+          TextSpan(text: '${tr('İstanbulda adi qiymət:')} '),
           TextSpan(text: '${formatPrice(item.min, 'TRY')} – ${formatPrice(item.max, 'TRY')}', style: const TextStyle(fontWeight: FontWeight.w800)),
-          if (item.unit.isNotEmpty) TextSpan(text: ' / ${item.unit}'),
+          if (item.unit.isNotEmpty) TextSpan(text: ' ${unitLabel(item.unit)}'),
         ])),
         if (label.isNotEmpty)
           Container(
@@ -187,3 +189,87 @@ class PriceRangeNote extends StatelessWidget {
     );
   }
 }
+
+/// Sınaq obyekti nişanı: real satıcı deyil.
+class TestBadge extends StatelessWidget {
+  const TestBadge({super.key});
+  @override
+  Widget build(BuildContext context) => Tooltip(
+        message: tr('Sınaq məlumatı: real satıcı deyil'),
+        child: const Pill(label: 'TEST', background: Color(0xFFFFE8B0), foreground: Color(0xFF6B4A00), icon: Icons.science_outlined),
+      );
+}
+
+/// İndi açıqdır / bağlıdır (iş saatı İstanbul vaxtı ilə).
+class OpenBadge extends StatelessWidget {
+  const OpenBadge(this.open, {super.key});
+  final bool open;
+  @override
+  Widget build(BuildContext context) => open
+      ? Pill(label: tr('Açıqdır'), background: VColors.successBg, foreground: VColors.success, icon: Icons.schedule_rounded)
+      : Pill(label: tr('Bağlıdır'), background: VColors.neutralBg, foreground: VColors.neutral, icon: Icons.schedule_rounded);
+}
+
+class RatingBadge extends StatelessWidget {
+  const RatingBadge({super.key, required this.avg, required this.count});
+  final double avg;
+  final int count;
+  @override
+  Widget build(BuildContext context) => Semantics(
+        label: tr('Reytinq {avg} / 5 ({n} rəy)', {'avg': avg.toStringAsFixed(1), 'n': count}),
+        child: ExcludeSemantics(
+          child: Row(mainAxisSize: MainAxisSize.min, children: [
+            const Icon(Icons.star_rounded, size: 16, color: Color(0xFFE8A200)),
+            const SizedBox(width: 2),
+            Text(avg.toStringAsFixed(1), style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 13)),
+            Text(' ($count)', style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant, fontSize: 12)),
+          ]),
+        ),
+      );
+}
+
+/// Ulduz seçimi / göstərilməsi.
+class StarsRow extends StatelessWidget {
+  const StarsRow({super.key, required this.value, this.onChanged, this.size = 20});
+  final int value;
+  final ValueChanged<int>? onChanged;
+  final double size;
+  @override
+  Widget build(BuildContext context) => Row(mainAxisSize: MainAxisSize.min, children: [
+        for (var i = 1; i <= 5; i++)
+          onChanged == null
+              ? Icon(i <= value ? Icons.star_rounded : Icons.star_outline_rounded, size: size, color: const Color(0xFFE8A200))
+              : IconButton(
+                  tooltip: tr('{n} ulduz', {'n': i}),
+                  onPressed: () => onChanged!(i),
+                  icon: Icon(i <= value ? Icons.star_rounded : Icons.star_outline_rounded, size: size, color: const Color(0xFFE8A200)),
+                ),
+      ]);
+}
+
+/// Dil seçimi (az · en · tr · ru).
+Future<void> showLanguageSheet(BuildContext context) => showModalBottomSheet(
+      context: context,
+      builder: (ctx) {
+        final app = AppScope.read(context);
+        return SafeArea(
+          child: Column(mainAxisSize: MainAxisSize.min, children: [
+            Padding(
+              padding: const EdgeInsets.all(VSpace.s4),
+              child: Text(tr('Dil'), style: Theme.of(ctx).textTheme.titleMedium),
+            ),
+            for (final (code, name, flag) in kLangs)
+              ListTile(
+                leading: Text(flag, style: const TextStyle(fontSize: 24)),
+                title: Text(name),
+                trailing: app.lang == code ? Icon(Icons.check_rounded, color: Theme.of(ctx).colorScheme.primary) : null,
+                onTap: () {
+                  Navigator.pop(ctx);
+                  app.setLang(code);
+                },
+              ),
+            const SizedBox(height: VSpace.s2),
+          ]),
+        );
+      },
+    );

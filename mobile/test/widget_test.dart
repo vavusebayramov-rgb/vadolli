@@ -51,7 +51,7 @@ void main() {
       });
 
   Future<AppState> pumpApp(WidgetTester tester) async {
-    SharedPreferences.setMockInitialValues({});
+    SharedPreferences.setMockInitialValues({'vadolli.lang': 'az'});
     requests = [];
     final state = AppState(VadolliApi(baseUrl: 'http://test', client: fakeServer()), await SharedPreferences.getInstance());
     await state.init();
@@ -89,6 +89,25 @@ void main() {
     expect(find.text('Qiymət müqayisəsi'), findsOneWidget);
     expect(find.text('Ən ucuz'), findsOneWidget);
     expect(find.text('Kadıköy dönərçisi'), findsOneWidget);
+  });
+
+  testWidgets('dil dəyişir: ingiliscə və rusca', (tester) async {
+    final state = await pumpApp(tester);
+    expect(find.text('Kəşf et'), findsOneWidget);
+    expect(find.text('TEST'), findsWidgets); // nümunə obyekt nişanı
+    await tester.tap(find.byTooltip('Dil: AZ'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('English'));
+    await tester.pumpAndSettle();
+    expect(state.lang, 'en');
+    expect(find.text('Explore'), findsOneWidget);
+    expect(find.text('2 results'), findsOneWidget);
+    expect(requests.last.queryParameters.containsKey('q'), isFalse);
+    await state.setLang('ru');
+    await tester.pumpAndSettle();
+    expect(find.text('Kəşf et'), findsNothing);
+    await state.setLang('az');
+    await tester.pumpAndSettle();
   });
 
   testWidgets('elan əlavə etmək girişi tələb edir', (tester) async {

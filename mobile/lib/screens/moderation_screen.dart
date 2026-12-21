@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import '../data/api.dart';
 import '../data/app_state.dart';
+import '../l10n/l10n.dart';
 import '../data/models.dart';
 import '../theme/tokens.dart';
 import '../utils/format.dart';
@@ -45,11 +46,11 @@ class _ModerationScreenState extends State<ModerationScreen> {
       final ok = await showDialog<bool>(
         context: context,
         builder: (ctx) => AlertDialog(
-          title: const Text('Elan gizlədilsin?'),
-          content: const Text('Elan hamı üçün yayımdan çıxarılacaq.'),
+          title: Text(tr('Elan gizlədilsin?')),
+          content: Text(tr('Elan hamı üçün yayımdan çıxarılacaq.')),
           actions: [
-            TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('Ləğv et')),
-            FilledButton(onPressed: () => Navigator.pop(ctx, true), child: const Text('Gizlət')),
+            TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(tr('Ləğv et'))),
+            FilledButton(onPressed: () => Navigator.pop(ctx, true), child: Text(tr('Gizlət'))),
           ],
         ),
       );
@@ -60,7 +61,7 @@ class _ModerationScreenState extends State<ModerationScreen> {
     try {
       await app.api.decideReport(r.id, decision);
       app.bump();
-      if (mounted) showMessage(context, decision == 'hide' ? 'Elan gizlədildi.' : 'Şikayət bağlandı.');
+      if (mounted) showMessage(context, decision == 'hide' ? tr('Elan gizlədildi.') : tr('Şikayət bağlandı.'));
       _load();
     } on ApiException catch (e) {
       if (mounted) showMessage(context, e.message, error: true);
@@ -80,22 +81,22 @@ class _ModerationScreenState extends State<ModerationScreen> {
       length: 3,
       child: Scaffold(
         appBar: AppBar(
-          title: const Text('Moderasiya'),
+          title: Text(tr('Moderasiya')),
           bottom: TabBar(isScrollable: true, tabAlignment: TabAlignment.start, tabs: [
-            tab('Növbə', _queue?.length ?? 0),
-            tab('Şikayətlər', openReports),
-            const Tab(text: 'Son qərarlar'),
+            tab(tr('Növbə'), _queue?.length ?? 0),
+            tab(tr('Şikayətlər'), openReports),
+            Tab(text: tr('Son qərarlar')),
           ]),
         ),
         body: _error != null
             ? Center(child: Padding(padding: const EdgeInsets.all(VSpace.s4), child: InfoNote(_error!, error: true)))
             : TabBarView(children: [
                 _list(_queue, (o) => _QueueItem(offer: o, onDone: () { AppScope.read(context).bump(); _load(); }),
-                    const EmptyState(icon: Icons.done_all_rounded, title: 'Növbə boşdur', text: 'Yoxlama gözləyən elan yoxdur.')),
+                    EmptyState(icon: Icons.done_all_rounded, title: tr('Növbə boşdur'), text: tr('Yoxlama gözləyən elan yoxdur.'))),
                 _list(_reports, (r) => _ReportTile(item: r, onResolve: _resolve),
-                    const EmptyState(icon: Icons.inbox_outlined, title: 'Şikayət yoxdur')),
+                    EmptyState(icon: Icons.inbox_outlined, title: tr('Şikayət yoxdur'))),
                 _list(_history, (h) => _HistoryTile(entry: h),
-                    const EmptyState(icon: Icons.history_rounded, title: 'Hələ qərar yoxdur')),
+                    EmptyState(icon: Icons.history_rounded, title: tr('Hələ qərar yoxdur'))),
               ]),
       ),
     );
@@ -137,12 +138,12 @@ class _QueueItemState extends State<_QueueItem> {
 
   Future<void> _decide(String decision) async {
     if (decision == 'rejected' && _reason.text.trim().isEmpty) {
-      return setState(() => _error = 'İmtina səbəbini yaz — satıcı onu görəcək.');
+      return setState(() => _error = tr('İmtina səbəbini yaz — satıcı onu görəcək.'));
     }
     setState(() { _busy = true; _error = null; });
     try {
       await AppScope.read(context).api.decide(widget.offer.id, decision, _reason.text.trim());
-      if (mounted) showMessage(context, decision == 'approved' ? 'Elan təsdiqləndi.' : 'Elan rədd edildi.');
+      if (mounted) showMessage(context, decision == 'approved' ? tr('Elan təsdiqləndi.') : tr('Elan rədd edildi.'));
       widget.onDone();
     } on ApiException catch (e) {
       setState(() { _error = e.message; _busy = false; });
@@ -161,7 +162,7 @@ class _QueueItemState extends State<_QueueItem> {
         Padding(
           padding: const EdgeInsets.all(VSpace.s4),
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text('${cat?.name ?? o.category} · ${o.kind} · ${formatDate(o.createdAt)}', style: TextStyle(color: scheme.onSurfaceVariant, fontSize: 12)),
+            Text('${cat?.label ?? o.category} · ${kindLabel(o.kind)} · ${formatDate(o.createdAt)}', style: TextStyle(color: scheme.onSurfaceVariant, fontSize: 12)),
             const SizedBox(height: VSpace.s1),
             Text(o.name, style: Theme.of(context).textTheme.titleMedium),
             Text('${o.service} — ${formatPrice(o.price, o.currency)} ${unitLabel(o.unit)}'),
@@ -172,19 +173,19 @@ class _QueueItemState extends State<_QueueItem> {
               controller: _reason,
               maxLength: 250,
               maxLines: 2,
-              decoration: const InputDecoration(labelText: 'İmtina səbəbi', helperText: 'Təsdiq üçün lazım deyil'),
+              decoration: InputDecoration(labelText: tr('İmtina səbəbi'), helperText: tr('Təsdiq üçün lazım deyil')),
             ),
             if (_error != null) InfoNote(_error!, error: true, icon: Icons.error_outline),
             const SizedBox(height: VSpace.s2),
             Row(children: [
-              Expanded(child: FilledButton.icon(onPressed: _busy ? null : () => _decide('approved'), icon: const Icon(Icons.check), label: const Text('Təsdiqlə'))),
+              Expanded(child: FilledButton.icon(onPressed: _busy ? null : () => _decide('approved'), icon: const Icon(Icons.check), label: Text(tr('Təsdiqlə')))),
               const SizedBox(width: VSpace.s2),
               Expanded(
                 child: OutlinedButton.icon(
                   style: OutlinedButton.styleFrom(foregroundColor: scheme.error),
                   onPressed: _busy ? null : () => _decide('rejected'),
                   icon: const Icon(Icons.close),
-                  label: const Text('Rədd et'),
+                  label: Text(tr('Rədd et')),
                 ),
               ),
             ]),
@@ -195,7 +196,7 @@ class _QueueItemState extends State<_QueueItem> {
   }
 }
 
-const _reportLabels = {'open': 'Açıq', 'dismissed': 'Bağlandı', 'hidden': 'Elan gizlədildi', 'withdrawn': 'Elan silinib'};
+final _reportLabels = {'open': 'Açıq', 'dismissed': 'Bağlandı', 'hidden': 'Elan gizlədildi', 'withdrawn': 'Elan silinib'};
 
 class _ReportTile extends StatelessWidget {
   const _ReportTile({required this.item, required this.onResolve});
@@ -212,7 +213,7 @@ class _ReportTile extends StatelessWidget {
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Row(children: [
             Pill(
-              label: _reportLabels[item.status] ?? item.status,
+              label: _reportLabels.containsKey(item.status) ? tr(_reportLabels[item.status]!) : item.status,
               background: open ? VColors.warningBg : (item.status == 'hidden' ? VColors.dangerBg : VColors.neutralBg),
               foreground: open ? VColors.warning : (item.status == 'hidden' ? VColors.danger : VColors.neutral),
             ),
@@ -224,20 +225,20 @@ class _ReportTile extends StatelessWidget {
           if (item.offerService.isNotEmpty) Text(item.offerService, style: TextStyle(color: scheme.onSurfaceVariant)),
           const SizedBox(height: VSpace.s1),
           Text.rich(TextSpan(children: [
-            TextSpan(text: item.category, style: const TextStyle(fontWeight: FontWeight.w700)),
+            TextSpan(text: tr(item.category), style: const TextStyle(fontWeight: FontWeight.w700)),
             if (item.detail.isNotEmpty) TextSpan(text: ' — ${item.detail}'),
           ])),
           if (open) ...[
             const SizedBox(height: VSpace.s3),
             Row(children: [
-              Expanded(child: OutlinedButton(onPressed: () => onResolve(item, 'dismiss'), child: const Text('Şikayəti bağla'))),
+              Expanded(child: OutlinedButton(onPressed: () => onResolve(item, 'dismiss'), child: Text(tr('Şikayəti bağla')))),
               const SizedBox(width: VSpace.s2),
               Expanded(
                 child: OutlinedButton.icon(
                   style: OutlinedButton.styleFrom(foregroundColor: scheme.error),
                   onPressed: () => onResolve(item, 'hide'),
                   icon: const Icon(Icons.visibility_off_outlined),
-                  label: const Text('Gizlət'),
+                  label: Text(tr('Gizlət')),
                 ),
               ),
             ]),
@@ -257,7 +258,7 @@ class _HistoryTile extends StatelessWidget {
     return Card(
       child: ListTile(
         leading: Pill(
-          label: approved ? 'Təsdiq' : 'Rədd',
+          label: approved ? tr('Təsdiq') : tr('Rədd'),
           background: approved ? VColors.successBg : VColors.dangerBg,
           foreground: approved ? VColors.success : VColors.danger,
         ),

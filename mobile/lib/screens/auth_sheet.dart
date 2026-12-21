@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import '../data/api.dart';
 import '../data/app_state.dart';
+import '../l10n/l10n.dart';
 import '../data/social_sign_in.dart';
 import '../theme/tokens.dart';
 import '../widgets/common.dart';
@@ -53,7 +54,7 @@ class _AuthSheetState extends State<AuthSheet> {
       await AppScope.read(context).signIn(register: _register, username: _user.text.trim(), password: _pass.text);
       if (!mounted) return;
       Navigator.pop(context);
-      showMessage(context, 'Xoş gəldin, ${_user.text.trim().toLowerCase()}!');
+      showMessage(context, tr('Xoş gəldin, {u}!', {'u': _user.text.trim().toLowerCase()}));
     } on ApiException catch (e) {
       setState(() { _error = e.message; _busy = false; });
     }
@@ -73,13 +74,13 @@ class _AuthSheetState extends State<AuthSheet> {
       await app.signInSocial(provider, token);
       if (!mounted) return;
       Navigator.pop(context);
-      showMessage(context, 'Xoş gəldin, ${app.user?.username}!');
+      showMessage(context, tr('Xoş gəldin, {u}!', {'u': app.user?.username ?? ''}));
     } on SocialSignInException catch (e) {
       if (mounted) setState(() { _error = e.message; _busy = false; });
     } on ApiException catch (e) {
       if (mounted) setState(() { _error = e.message; _busy = false; });
     } catch (_) {
-      if (mounted) setState(() { _error = 'Giriş alınmadı. Yenidən cəhd et.'; _busy = false; });
+      if (mounted) setState(() { _error = tr('Giriş alınmadı. Yenidən cəhd et.'); _busy = false; });
     }
   }
 
@@ -90,7 +91,7 @@ class _AuthSheetState extends State<AuthSheet> {
       child: Form(
         key: _form,
         child: ListView(shrinkWrap: true, padding: const EdgeInsets.fromLTRB(VSpace.s5, 0, VSpace.s5, VSpace.s5), children: [
-          Text(_register ? 'Hesab yarat' : 'Daxil ol', style: Theme.of(context).textTheme.titleLarge),
+          Text(_register ? tr('Hesab yarat') : tr('Daxil ol'), style: Theme.of(context).textTheme.titleLarge),
           const SizedBox(height: VSpace.s3),
           if (widget.reason != null) ...[InfoNote(widget.reason!), const SizedBox(height: VSpace.s3)],
           if (SocialSignIn.googleSupported)
@@ -98,7 +99,7 @@ class _AuthSheetState extends State<AuthSheet> {
               style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(52)),
               onPressed: _busy ? null : () => _social('google'),
               icon: const _GoogleG(),
-              label: const Text('Google ilə davam et'),
+              label: Text(tr('Google ilə davam et')),
             ),
           if (SocialSignIn.appleSupported) ...[
             const SizedBox(height: VSpace.s2),
@@ -106,7 +107,7 @@ class _AuthSheetState extends State<AuthSheet> {
               style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(52), backgroundColor: Colors.black, foregroundColor: Colors.white),
               onPressed: _busy ? null : () => _social('apple'),
               icon: const Icon(Icons.apple, size: 22),
-              label: const Text('Apple ilə davam et'),
+              label: Text(tr('Apple ilə davam et')),
             ),
           ],
           if (SocialSignIn.googleSupported || SocialSignIn.appleSupported) ...[
@@ -114,14 +115,14 @@ class _AuthSheetState extends State<AuthSheet> {
             Row(children: [
               Expanded(child: Divider(color: scheme.outlineVariant)),
               Padding(padding: const EdgeInsets.symmetric(horizontal: VSpace.s3),
-                  child: Text('və ya hesab adı ilə', style: TextStyle(color: scheme.onSurfaceVariant, fontSize: 13))),
+                  child: Text(tr('və ya hesab adı ilə'), style: TextStyle(color: scheme.onSurfaceVariant, fontSize: 13))),
               Expanded(child: Divider(color: scheme.outlineVariant)),
             ]),
-            const SizedBox(height: VSpace.s4),
+            SizedBox(height: VSpace.s4),
           ],
           SegmentedButton<bool>(
             showSelectedIcon: false,
-            segments: const [ButtonSegment(value: false, label: Text('Daxil ol')), ButtonSegment(value: true, label: Text('Yeni hesab'))],
+            segments: [ButtonSegment(value: false, label: Text(tr('Daxil ol'))), ButtonSegment(value: true, label: Text(tr('Yeni hesab')))],
             selected: {_register},
             onSelectionChanged: (s) => setState(() => _register = s.first),
           ),
@@ -131,8 +132,8 @@ class _AuthSheetState extends State<AuthSheet> {
             autofillHints: const [AutofillHints.username],
             textInputAction: TextInputAction.next,
             maxLength: 24,
-            decoration: const InputDecoration(labelText: 'Hesab adı', helperText: '3–24 simvol: hərf, rəqəm, alt xətt', counterText: ''),
-            validator: (v) => RegExp(r'^[a-zA-Z0-9_]{3,24}$').hasMatch(v ?? '') ? null : '3–24 simvolluq hesab adı yaz.',
+            decoration: InputDecoration(labelText: tr('Hesab adı'), helperText: tr('3–24 simvol: hərf, rəqəm, alt xətt'), counterText: ''),
+            validator: (v) => RegExp(r'^[a-zA-Z0-9_]{3,24}$').hasMatch(v ?? '') ? null : tr('3–24 simvolluq hesab adı yaz.'),
           ),
           const SizedBox(height: VSpace.s3),
           TextFormField(
@@ -141,21 +142,21 @@ class _AuthSheetState extends State<AuthSheet> {
             autofillHints: [_register ? AutofillHints.newPassword : AutofillHints.password],
             onFieldSubmitted: (_) => _submit(),
             decoration: InputDecoration(
-              labelText: 'Şifrə',
-              helperText: 'Ən azı 12 simvol. Başqa xidmətlərdəki şifrəni istifadə etmə.',
+              labelText: tr('Şifrə'),
+              helperText: tr('Ən azı 12 simvol. Başqa xidmətlərdəki şifrəni istifadə etmə.'),
               suffixIcon: IconButton(
-                tooltip: _obscure ? 'Şifrəni göstər' : 'Şifrəni gizlət',
+                tooltip: _obscure ? tr('Şifrəni göstər') : tr('Şifrəni gizlət'),
                 onPressed: () => setState(() => _obscure = !_obscure),
                 icon: Icon(_obscure ? Icons.visibility_outlined : Icons.visibility_off_outlined),
               ),
             ),
-            validator: (v) => (v ?? '').length >= 12 ? null : 'Şifrə ən azı 12 simvol olmalıdır.',
+            validator: (v) => (v ?? '').length >= 12 ? null : tr('Şifrə ən azı 12 simvol olmalıdır.'),
           ),
           if (_error != null) ...[const SizedBox(height: VSpace.s3), InfoNote(_error!, error: true, icon: Icons.error_outline)],
           const SizedBox(height: VSpace.s4),
-          FilledButton(onPressed: _busy ? null : _submit, child: Text(_register ? 'Hesab yarat' : 'Daxil ol')),
+          FilledButton(onPressed: _busy ? null : _submit, child: Text(_register ? tr('Hesab yarat') : tr('Daxil ol'))),
           const SizedBox(height: VSpace.s3),
-          const InfoNote('Google/Apple ilə girişdə şifrən bizə gəlmir: server yalnız provayderin təsdiqlədiyi hesab identifikatorunu yoxlayır.',
+          InfoNote(tr('Google/Apple ilə girişdə şifrən bizə gəlmir: server yalnız provayderin təsdiqlədiyi hesab identifikatorunu yoxlayır.'),
               icon: Icons.verified_user_outlined),
         ]),
       ),
