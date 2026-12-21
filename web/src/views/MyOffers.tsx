@@ -4,6 +4,7 @@ import { api } from '../lib/api';
 import type { Meta, Offer, OfferState } from '../lib/types';
 import { Empty } from '../components/Empty';
 import { OfferCard, SkeletonCard } from '../components/OfferCard';
+import { t } from '../lib/i18n';
 
 interface Props { meta: Meta | null; reloadKey: number; isFav: (id: string) => boolean; onFav: (id: string) => void; onOpen: (o: Offer) => void; onAdd: () => void }
 
@@ -20,22 +21,22 @@ export function MyOffers({ meta, reloadKey, isFav, onFav, onOpen, onAdd }: Props
   return (
     <div className="container">
       <header className="page-head">
-        <h1>Elanlarım</h1>
-        <button className="btn btn-primary" onClick={onAdd}><Plus /> Yeni elan</button>
-        <p>Yeni elan moderator təsdiqindən sonra başqalarına görünür.</p>
+        <h1>{t('Elanlarım')}</h1>
+        <button className="btn btn-primary" onClick={onAdd}><Plus /> {t('Yeni elan')}</button>
+        <p>{t('Yeni elan moderator təsdiqindən sonra başqalarına görünür.')}</p>
       </header>
-      <div className="tabs" role="tablist" aria-label="Status">
+      <div className="tabs" role="tablist" aria-label={t('Status')}>
         {FILTERS.map(([s, label]) => (
           <button key={s} role="tab" aria-selected={filter === s} onClick={() => setFilter(s)}>
-            {label} {items && <span style={{ color: 'var(--muted)', fontWeight: 500 }}>({count(s)})</span>}
+            {t(label)} {items && <span style={{ color: 'var(--muted)', fontWeight: 500 }}>({count(s)})</span>}
           </button>
         ))}
       </div>
       <div style={{ paddingTop: 'var(--s-4)' }}>
         {error && <p className="notice error">{error}</p>}
         {!shown ? <div className="grid"><SkeletonCard /><SkeletonCard /></div> : shown.length === 0 ? (
-          <Empty icon={<ClipboardList />} title="Burada elan yoxdur" text="Xidmətini və ya məhsulunu əlavə et — yaxınlıqdakı alıcılar tapsın."
-            action={<button className="btn btn-primary" onClick={onAdd}><Plus /> Elan əlavə et</button>} />
+          <Empty icon={<ClipboardList />} title={t('Burada elan yoxdur')} text={t('Xidmətini və ya məhsulunu əlavə et — yaxınlıqdakı alıcılar tapsın.')}
+            action={<button className="btn btn-primary" onClick={onAdd}><Plus /> {t('Elan əlavə et')}</button>} />
         ) : (
           <div className="grid">
             {shown.map((o) => (

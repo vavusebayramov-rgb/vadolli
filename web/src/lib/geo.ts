@@ -1,3 +1,4 @@
+import { t } from './i18n';
 /** Alıcının mövqeyi yalnız brauzerdə qalır — serverə göndərilmir (məxfilik prinsipi, 0.7-dən). */
 export interface Point { lat: number; lon: number }
 
@@ -12,12 +13,18 @@ export function formatDistance(m: number): string {
   return m >= 1000 ? `${(m / 1000).toFixed(1).replace('.', ',')} km` : `${m} m`;
 }
 
+/** Xəritə pəncərəsi serverə ~1 km dəqiqliklə (2 onluq) göndərilir: dəqiq mövqe sızmır. */
+export function roundedBbox(b: { south: number; west: number; north: number; east: number }): string {
+  const f = (n: number, up: boolean) => ((up ? Math.ceil(n * 100) : Math.floor(n * 100)) / 100).toFixed(2);
+  return [f(b.south, false), f(b.west, false), f(b.north, true), f(b.east, true)].join(',');
+}
+
 export function currentPosition(): Promise<Point> {
   return new Promise((resolve, reject) => {
-    if (!navigator.geolocation) return reject(new Error('Bu brauzer GPS-i dəstəkləmir.'));
+    if (!navigator.geolocation) return reject(new Error(t('Bu brauzer GPS-i dəstəkləmir.')));
     navigator.geolocation.getCurrentPosition(
       (p) => resolve({ lat: p.coords.latitude, lon: p.coords.longitude }),
-      () => reject(new Error('Məkan alınmadı. İcazəni və təhlükəsiz (HTTPS) bağlantını yoxla.')),
+      () => reject(new Error(t('Məkan alınmadı. İcazəni və təhlükəsiz (HTTPS) bağlantını yoxla.'))),
       { timeout: 15000, maximumAge: 60000 },
     );
   });

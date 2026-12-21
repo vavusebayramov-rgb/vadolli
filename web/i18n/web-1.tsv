@@ -1,0 +1,135 @@
+porsiya	portion	porsiyon	порция
+ədəd	piece	adet	шт.
+kq	kg	kg	кг
+litr	litre	litre	литр
+xidmət	service	hizmet	услуга
+gecə	night	gece	ночь
+gün	day	gün	день
+ay	month	ay	месяц
+saat	hour	saat	час
+nəfər	person	kişi	чел.
+bilet	ticket	bilet	билет
+paket	pack	paket	пакет
+km	km	km	км
+Sabit	Fixed shop	Sabit dükkân	Стационарная точка
+Səyyar	Mobile vendor	Seyyar	Выездной / передвижной
+Fərdi	Individual	Bireysel	Частное лицо
+Evdən	Home-based	Evden	На дому
+24 saat	24 hours	24 saat	Круглосуточно
+Razılaşma ilə	By arrangement	Anlaşmaya göre	По договорённости
+Yanlış məlumat	Wrong information	Yanlış bilgi	Неверная информация
+Qayda pozuntusu	Rule violation	Kural ihlali	Нарушение правил
+Digər	Other	Diğer	Другое
+Hamısı	All	Tümü	Все
+Gözləyir	Pending	Bekliyor	Ожидают
+Yayımda	Live	Yayında	Опубликовано
+Rədd	Rejected	Reddedildi	Отклонено
+Gizli	Hidden	Gizli	Скрыто
+Açıq	Open	Açık	Открыта
+Bağlandı	Closed	Kapatıldı	Закрыта
+Elan gizlədildi	Listing hidden	İlan gizlendi	Объявление скрыто
+Elan silinib	Listing deleted	İlan silindi	Объявление удалено
+Bu bölmə üçün daxil ol.	Sign in to open this section.	Bu bölüm için giriş yap.	Войдите, чтобы открыть этот раздел.
+GPS aktivdir. Məkanın serverə göndərilmir.	GPS is on. Your location is not sent to the server.	GPS açık. Konumun sunucuya gönderilmez.	GPS включён. Ваше местоположение не отправляется на сервер.
+Elan silinsin? Bu əməliyyat geri qaytarılmır.	Delete this listing? This cannot be undone.	İlan silinsin mi? Bu işlem geri alınamaz.	Удалить объявление? Это действие нельзя отменить.
+Elan silindi.	Listing deleted.	İlan silindi.	Объявление удалено.
+Hesabdan çıxdın.	You signed out.	Çıkış yaptın.	Вы вышли из аккаунта.
+Elan əlavə etmək üçün daxil ol və ya hesab yarat.	Sign in or create an account to add a listing.	İlan eklemek için giriş yap veya hesap oluştur.	Войдите или создайте аккаунт, чтобы добавить объявление.
+Kəşf et	Explore	Keşfet	Обзор
+Seçilmişlər	Favourites	Favoriler	Избранное
+Elanlarım	My listings	İlanlarım	Мои объявления
+Sorğular	Requests	Talepler	Запросы
+Moderasiya	Moderation	Moderasyon	Модерация
+Admin	Admin	Yönetici	Админ
+Əsas məzmuna keç	Skip to main content	Ana içeriğe geç	Перейти к содержимому
+SINAQ VERSİYASI · “TEST” işarəli obyektlər nümunədir, real satıcı deyil	TEST VERSION · places marked “TEST” are samples, not real sellers	TEST SÜRÜMÜ · “TEST” işaretli yerler örnektir, gerçek satıcı değildir	ТЕСТОВАЯ ВЕРСИЯ · объекты с меткой «TEST» — примеры, а не реальные продавцы
+Vadolli — ana səhifə	Vadolli — home	Vadolli — ana sayfa	Vadolli — главная
+Əsas naviqasiya	Main navigation	Ana gezinme	Основная навигация
+Dil: {l}	Language: {l}	Dil: {l}	Язык: {l}
+Bildirişlər ({n} oxunmamış)	Notifications ({n} unread)	Bildirimler ({n} okunmamış)	Уведомления ({n} непрочитанных)
+Elan əlavə et	Add listing	İlan ekle	Добавить объявление
+Hesab: {u}	Account: {u}	Hesap: {u}	Аккаунт: {u}
+Daxil ol	Sign in	Giriş yap	Войти
+Məkan unudulub.	Location forgotten.	Konum unutuldu.	Местоположение сброшено.
+Mövqe xəritədən seçildi (yalnız bu cihazda).	Position picked on the map (on this device only).	Konum haritadan seçildi (yalnızca bu cihazda).	Позиция выбрана на карте (только на этом устройстве).
+Vadolli 1.2 · Sınaq versiyası · TEST obyektləri real deyil · Məkanın cihazında qalır	Vadolli 1.2 · Test version · TEST places are not real · Your location stays on your device	Vadolli 1.2 · Test sürümü · TEST yerler gerçek değil · Konumun cihazında kalır	Vadolli 1.2 · Тестовая версия · объекты TEST не настоящие · Местоположение остаётся на устройстве
+AI assistentlər üçün	For AI assistants	Yapay zekâ asistanları için	Для ИИ-ассистентов
+Alt naviqasiya	Bottom navigation	Alt gezinme	Нижняя навигация
+Əlavə et	Add	Ekle	Добавить
+Hesab	Account	Hesap	Аккаунт
+Şikayət göndərmək üçün daxil ol.	Sign in to send a report.	Şikâyet göndermek için giriş yap.	Войдите, чтобы отправить жалобу.
+Sorğu göndərmək üçün hesabına daxil ol.	Sign in to send a request.	Talep göndermek için giriş yap.	Войдите, чтобы отправить запрос.
+Xoş gəldin, {u}!	Welcome, {u}!	Hoş geldin, {u}!	Добро пожаловать, {u}!
+Dəyişiklik göndərildi. Moderator təsdiqindən sonra yenidən görünəcək.	Changes sent. The listing will be visible again after moderator approval.	Değişiklik gönderildi. Moderatör onayından sonra yeniden görünecek.	Изменения отправлены. Объявление снова появится после проверки модератором.
+Elan göndərildi. Moderator təsdiqindən sonra hamıya görünəcək.	Listing sent. It will be visible to everyone after moderator approval.	İlan gönderildi. Moderatör onayından sonra herkese görünecek.	Объявление отправлено. Оно станет видно всем после проверки модератором.
+Dil	Language	Dil	Язык
+Çıxış	Sign out	Çıkış	Выйти
+Moderator	Moderator	Moderatör	Модератор
+İstifadəçi	User	Kullanıcı	Пользователь
+Bildirişlər	Notifications	Bildirimler	Уведомления
+Satıcı profilim	My seller profile	Satıcı profilim	Мой профиль продавца
+Moderasiya paneli	Moderation panel	Moderasyon paneli	Панель модерации
+Admin paneli	Admin panel	Yönetim paneli	Панель администратора
+3–24 simvolluq hesab adı və ən azı 12 simvolluq şifrə yaz.	Enter a 3–24 character username and a password of at least 12 characters.	3–24 karakterlik kullanıcı adı ve en az 12 karakterlik şifre gir.	Введите имя пользователя (3–24 символа) и пароль не короче 12 символов.
+Hesab yarat	Create account	Hesap oluştur	Создать аккаунт
+Google ilə davam et	Continue with Google	Google ile devam et	Продолжить с Google
+və ya hesab adı ilə	or with a username	veya kullanıcı adıyla	или по имени пользователя
+Rejim	Mode	Mod	Режим
+Yeni hesab	New account	Yeni hesap	Новый аккаунт
+Hesab adı	Username	Kullanıcı adı	Имя пользователя
+3–24 simvol: hərf, rəqəm, alt xətt	3–24 characters: letters, digits, underscore	3–24 karakter: harf, rakam, alt çizgi	3–24 символа: буквы, цифры, подчёркивание
+Şifrə	Password	Şifre	Пароль
+Şifrəni gizlət	Hide password	Şifreyi gizle	Скрыть пароль
+Şifrəni göstər	Show password	Şifreyi göster	Показать пароль
+Ən azı 12 simvol. Başqa xidmətlərdəki şifrəni istifadə etmə.	At least 12 characters. Don't reuse a password from other services.	En az 12 karakter. Başka hizmetlerdeki şifreni kullanma.	Не меньше 12 символов. Не используйте пароль от других сервисов.
+Google ilə girişdə şifrən bizə gəlmir: yalnız Google-un təsdiqlədiyi hesab identifikatoru yoxlanır.	With Google sign-in we never see your password: only the account ID confirmed by Google is checked.	Google ile girişte şifren bize gelmez: yalnızca Google'ın doğruladığı hesap kimliği kontrol edilir.	При входе через Google ваш пароль к нам не попадает: проверяется только подтверждённый Google идентификатор.
+Google ilə giriş serverdə GOOGLE_CLIENT_IDS təyin olunanda görünəcək (README → Google ilə giriş).	Google sign-in appears once GOOGLE_CLIENT_IDS is set on the server (README → Google sign-in).	Google ile giriş, sunucuda GOOGLE_CLIENT_IDS ayarlanınca görünür (README → Google ile giriş).	Вход через Google появится, когда на сервере задан GOOGLE_CLIENT_IDS (README → вход через Google).
+Qiymət müqayisəsi	Price comparison	Fiyat karşılaştırması	Сравнение цен
+Bu vahid üzrə ikinci təklif hələ yoxdur.	There is no second offer for this unit yet.	Bu birim için henüz ikinci teklif yok.	Второго предложения для этой единицы пока нет.
+Qiymətlər	Prices	Fiyatlar	Цены
+Saat göstərilməyib	Hours not given	Saat belirtilmemiş	Часы не указаны
+Ən ucuz	Cheapest	En ucuz	Самое дешёвое
+Yalnız İstanbul TEST nümunələri göstərilir.	Only Istanbul TEST samples are shown.	Yalnızca İstanbul TEST örnekleri gösteriliyor.	Показаны только тестовые примеры по Стамбулу.
+Yalnız moderatorun təsdiqlədiyi elanlar göstərilir.	Only listings approved by a moderator are shown.	Yalnızca moderatörün onayladığı ilanlar gösteriliyor.	Показаны только объявления, одобренные модератором.
+Eyni xidmət, eyni vahid: {c} / {u} · ucuzdan bahaya	Same service, same unit: {c} / {u} · cheapest first	Aynı hizmet, aynı birim: {c} / {u} · ucuzdan pahalıya	Та же услуга, та же единица: {c} / {u} · от дешёвых к дорогим
+dəq	min	dk	мин
+Sən buradasan	You are here	Buradasın	Вы здесь
+Xəritə: elanlar və sənin mövqeyin	Map: listings and your position	Harita: ilanlar ve konumun	Карта: объявления и ваше местоположение
+~{n} dəq piyada	~{n} min walk	~{n} dk yürüme	~{n} мин пешком
+Bağla	Close	Kapat	Закрыть
+“{name}” elanın təsdiqləndi və yayımdadır.	Your listing “{name}” was approved and is live.	“{name}” ilanın onaylandı ve yayında.	Ваше объявление «{name}» одобрено и опубликовано.
+“{name}” elanın rədd edildi: {reason}	Your listing “{name}” was rejected: {reason}	“{name}” ilanın reddedildi: {reason}	Ваше объявление «{name}» отклонено: {reason}
+@{who} “{name}” üçün sorğu göndərdi.	@{who} sent a request for “{name}”.	@{who}, “{name}” için talep gönderdi.	@{who} отправил(а) запрос на «{name}».
+“{name}” sorğusu: {status} (@{who}).	Request for “{name}”: {status} (@{who}).	“{name}” talebi: {status} (@{who}).	Запрос на «{name}»: {status} (@{who}).
+@{who} “{name}” elanına {n} ulduz verdi.	@{who} gave “{name}” {n} stars.	@{who}, “{name}” ilanına {n} yıldız verdi.	@{who} поставил(а) «{name}» {n} зв.
+Bildiriş yoxdur	No notifications	Bildirim yok	Уведомлений нет
+Elanın təsdiqlənəndə, sorğu və ya rəy gələndə burada görünəcək.	You'll see them here when a listing is approved or a request or review arrives.	İlanın onaylandığında, talep veya yorum geldiğinde burada görünür.	Здесь появятся уведомления об одобрении, запросах и отзывах.
+Açıqdır	Open now	Açık	Открыто
+Bağlıdır	Closed	Kapalı	Закрыто
+Sınaq məlumatı: real satıcı deyil	Test data: not a real seller	Test verisi: gerçek satıcı değil	Тестовые данные: не реальный продавец
+Seçilmişlərdən çıxar	Remove from favourites	Favorilerden çıkar	Удалить из избранного
+Seçilmişlərə əlavə et	Add to favourites	Favorilere ekle	Добавить в избранное
+Reytinq {avg} / 5 ({n} rəy)	Rating {avg} / 5 ({n} reviews)	Puan {avg} / 5 ({n} yorum)	Рейтинг {avg} / 5 ({n} отзывов)
+Seçilib	Saved	Kaydedildi	В избранном
+Seçilmişlərə	Save	Kaydet	В избранное
+Qiymətləri müqayisə et	Compare prices	Fiyatları karşılaştır	Сравнить цены
+Sınaq obyekti: real satıcı deyil. Qiymət İstanbul üçün təxmini aralıqdan götürülüb.	Test place: not a real seller. The price is taken from the typical Istanbul range.	Test yeri: gerçek satıcı değil. Fiyat İstanbul için tahmini aralıktan alınmıştır.	Тестовый объект: не реальный продавец. Цена взята из типичного диапазона для Стамбула.
+İstanbulda adi qiymət:	Typical price in Istanbul:	İstanbul'da olağan fiyat:	Обычная цена в Стамбуле:
+Kateqoriya	Category	Kategori	Категория
+Fəaliyyət	Type	Faaliyet	Тип
+Ərazi	Area	Bölge	Район
+Məsafə	Distance	Mesafe	Расстояние
+(düz xətt · ~{n} dəq piyada)	(straight line · ~{n} min walk)	(kuş uçuşu · ~{n} dk yürüme)	(по прямой · ~{n} мин пешком)
+İş saatları	Opening hours	Çalışma saatleri	Часы работы
+Göstərilməyib	Not specified	Belirtilmemiş	Не указано
+Satıcı	Seller	Satıcı	Продавец
+bütün elanları	all listings	tüm ilanları	все объявления
+Zəng et	Call	Ara	Позвонить
+Sayt	Website	Web sitesi	Сайт
+Rezervasiya / sifariş	Book / order	Rezervasyon / sipariş	Бронь / заказ
+Yol göstər	Directions	Yol tarifi	Маршрут
+Xəritədə aç	Open in map	Haritada aç	Открыть на карте
+Şikayət et	Report	Şikâyet et	Пожаловаться
+Redaktə et	Edit	Düzenle	Редактировать
+Elanı sil	Delete listing	İlanı sil	Удалить объявление
+Yenilənib: {d}. Məlumatın düzgünlüyünə satıcı cavabdehdir.	Updated: {d}. The seller is responsible for the accuracy of this information.	Güncellendi: {d}. Bilgilerin doğruluğundan satıcı sorumludur.	Обновлено: {d}. За точность сведений отвечает продавец.

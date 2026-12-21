@@ -4,6 +4,7 @@ import { loadGoogle } from '../lib/google';
 import { api, setToken } from '../lib/api';
 import type { User } from '../lib/types';
 import { Sheet } from './Sheet';
+import { getLang, t } from '../lib/i18n';
 
 interface Props { open: boolean; reason?: string; googleClientId?: string | null; onClose: () => void; onAuth: (u: User) => void }
 
@@ -30,7 +31,7 @@ export function AuthSheet({ open, reason, googleClientId, onClose, onAuth }: Pro
           catch (err) { setError((err as Error).message); } finally { setBusy(false); }
         },
       });
-      g.renderButton(gRef.current, { theme: 'outline', size: 'large', shape: 'pill', text: 'continue_with', locale: 'az', width: 320 });
+      g.renderButton(gRef.current, { theme: 'outline', size: 'large', shape: 'pill', text: 'continue_with', locale: getLang(), width: 320 });
     }).catch((e) => alive && setError(e.message));
     return () => { alive = false; };
   }, [open, googleClientId]); // eslint-disable-line
@@ -40,7 +41,7 @@ export function AuthSheet({ open, reason, googleClientId, onClose, onAuth }: Pro
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
-    if (!nameOk || !passOk) return setError('3–24 simvolluq hesab adı və ən azı 12 simvolluq şifrə yaz.');
+    if (!nameOk || !passOk) return setError(t('3–24 simvolluq hesab adı və ən azı 12 simvolluq şifrə yaz.'));
     setBusy(true); setError('');
     try {
       const s = mode === 'login' ? await api.login(username, password) : await api.register(username, password);
@@ -51,39 +52,39 @@ export function AuthSheet({ open, reason, googleClientId, onClose, onAuth }: Pro
   }
 
   return (
-    <Sheet open={open} title={mode === 'login' ? 'Daxil ol' : 'Hesab yarat'} onClose={onClose}
-      footer={<button form="auth-form" className="btn btn-primary btn-lg" disabled={busy}>{mode === 'login' ? 'Daxil ol' : 'Hesab yarat'}</button>}>
+    <Sheet open={open} title={mode === 'login' ? t('Daxil ol') : t('Hesab yarat')} onClose={onClose}
+      footer={<button form="auth-form" className="btn btn-primary btn-lg" disabled={busy}>{mode === 'login' ? t('Daxil ol') : t('Hesab yarat')}</button>}>
       <form id="auth-form" onSubmit={submit} className="form-section" noValidate>
         {reason && <p className="notice">{reason}</p>}
         {googleClientId && (<>
-          <div ref={gRef} className="gbtn" aria-label="Google ilə davam et" />
-          <div className="divider">və ya hesab adı ilə</div>
+          <div ref={gRef} className="gbtn" aria-label={t('Google ilə davam et')} />
+          <div className="divider">{t('və ya hesab adı ilə')}</div>
         </>)}
-        <div className="segmented" role="tablist" aria-label="Rejim">
-          <button type="button" role="tab" aria-selected={mode === 'login'} aria-pressed={mode === 'login'} onClick={() => setMode('login')}>Daxil ol</button>
-          <button type="button" role="tab" aria-selected={mode === 'register'} aria-pressed={mode === 'register'} onClick={() => setMode('register')}>Yeni hesab</button>
+        <div className="segmented" role="tablist" aria-label={t('Rejim')}>
+          <button type="button" role="tab" aria-selected={mode === 'login'} aria-pressed={mode === 'login'} onClick={() => setMode('login')}>{t('Daxil ol')}</button>
+          <button type="button" role="tab" aria-selected={mode === 'register'} aria-pressed={mode === 'register'} onClick={() => setMode('register')}>{t('Yeni hesab')}</button>
         </div>
         <div className="field">
-          <label htmlFor="auth-user">Hesab adı</label>
+          <label htmlFor="auth-user">{t('Hesab adı')}</label>
           <input id="auth-user" className="input" autoComplete="username" value={username} maxLength={24}
             aria-invalid={!!username && !nameOk} onChange={(e) => setUsername(e.target.value)} />
-          <span className="hint">3–24 simvol: hərf, rəqəm, alt xətt</span>
+          <span className="hint">{t('3–24 simvol: hərf, rəqəm, alt xətt')}</span>
         </div>
         <div className="field">
-          <label htmlFor="auth-pass">Şifrə</label>
+          <label htmlFor="auth-pass">{t('Şifrə')}</label>
           <div style={{ position: 'relative' }}>
             <input id="auth-pass" className="input" type={show ? 'text' : 'password'} value={password} maxLength={128}
               autoComplete={mode === 'login' ? 'current-password' : 'new-password'} style={{ paddingRight: 52 }}
               aria-invalid={!!password && !passOk} onChange={(e) => setPassword(e.target.value)} />
             <button type="button" className="btn btn-ghost icon-btn" style={{ position: 'absolute', right: 2, top: 2 }}
-              aria-label={show ? 'Şifrəni gizlət' : 'Şifrəni göstər'} onClick={() => setShow(!show)}>{show ? <EyeOff /> : <Eye />}</button>
+              aria-label={show ? t('Şifrəni gizlət') : t('Şifrəni göstər')} onClick={() => setShow(!show)}>{show ? <EyeOff /> : <Eye />}</button>
           </div>
-          <span className="hint">Ən azı 12 simvol. Başqa xidmətlərdəki şifrəni istifadə etmə.</span>
+          <span className="hint">{t('Ən azı 12 simvol. Başqa xidmətlərdəki şifrəni istifadə etmə.')}</span>
         </div>
         {error && <p className="notice error" role="alert">{error}</p>}
         <p className="notice"><ShieldCheck aria-hidden /><span>{googleClientId
-          ? 'Google ilə girişdə şifrən bizə gəlmir: yalnız Google-un təsdiqlədiyi hesab identifikatoru yoxlanır.'
-          : 'Google ilə giriş serverdə GOOGLE_CLIENT_IDS təyin olunanda görünəcək (README → Google ilə giriş).'}</span></p>
+          ? t('Google ilə girişdə şifrən bizə gəlmir: yalnız Google-un təsdiqlədiyi hesab identifikatoru yoxlanır.')
+          : t('Google ilə giriş serverdə GOOGLE_CLIENT_IDS təyin olunanda görünəcək (README → Google ilə giriş).')}</span></p>
       </form>
     </Sheet>
   );

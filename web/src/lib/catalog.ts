@@ -1,5 +1,7 @@
 import type { CatalogGroup, CatalogItem, Meta, Offer } from './types';
 import { searchKey } from './search';
+import { formatNumber } from './format';
+import { L, t } from './i18n';
 
 export const groupsOf = (meta: Meta | null, category: string): CatalogGroup[] =>
   meta?.catalog.find((c) => c.slug === category)?.groups ?? [];
@@ -24,9 +26,17 @@ export function priceVerdict(price: number, item: CatalogItem): PriceVerdict {
   if (price > item.max * 1.1) return 'high';
   return 'normal';
 }
-export const verdictText: Record<PriceVerdict, string> = {
-  low: 'Adi aralıqdan ucuzdur',
-  normal: 'Adi aralıqdadır',
-  high: 'Adi aralıqdan bahadır',
-};
-export const money = (n: number) => `${new Intl.NumberFormat('az-AZ').format(n)} ₺`;
+export const verdictText = (v: PriceVerdict) => ({
+  low: t('Adi aralıqdan ucuzdur'),
+  normal: t('Adi aralıqdadır'),
+  high: t('Adi aralıqdan bahadır'),
+})[v];
+export const money = (n: number) => `${formatNumber(n)} ₺`;
+
+/** Xidmət adı seçilmiş dildə: kataloq növünə uyğun gəlirsə onun tərcüməsi, yoxsa satıcının yazdığı mətn. */
+let currentMeta: Meta | null = null;
+export const setCatalogMeta = (m: Meta | null) => { currentMeta = m; };
+export function serviceLabel(o: Pick<Offer, 'category' | 'sub' | 'service' | 'unit'>): string {
+  const it = itemFor(currentMeta, o);
+  return it ? L(it) : o.service;
+}

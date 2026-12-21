@@ -1,8 +1,11 @@
-import L from 'leaflet';
-import 'leaflet/dist/leaflet.css';
+import L from '../lib/leaflet';
+import 'leaflet.markercluster';
+import 'leaflet.markercluster/dist/MarkerCluster.css';
 import { useEffect, useRef } from 'react';
+import { serviceLabel } from '../lib/catalog';
 import { formatPrice, unitLabel } from '../lib/format';
 import { distanceMeters, formatDistance, walkMinutes, type Point } from '../lib/geo';
+import { L as loc, t } from '../lib/i18n';
 import type { Category, Offer } from '../lib/types';
 
 interface Props {
@@ -13,6 +16,10 @@ interface Props {
   selectedId?: string | null;
   onSelect: (o: Offer | null) => void;
   onPickPosition: (p: Point) => void;
+  /** Xəritə hərəkət edəndə görünən pəncərə (serverə ~1 km yuvarlaqlaşdırılmış göndərmək üçün). */
+  onBounds?: (b: { south: number; west: number; north: number; east: number }) => void;
+  /** Kənardan mərkəzə gətirmə (məs. səsli axtarışda rayon). */
+  focus?: { lat: number; lon: number } | null;
 }
 
 const ISTANBUL: L.LatLngTuple = [41.0136, 28.9790];
@@ -28,12 +35,14 @@ const GLYPH: Record<string, string> = {
  * Leaflet + CARTO/OSM plitələri. Alıcının mövqeyi yalnız brauzerdə istifadə olunur (marker, radius, məsafə).
  * Xəritəyə uzun basmaq / sağ klik → "mövqeyimi buradan say" (GPS olmayanda).
  */
-export function MapView({ items, position, radiusKm, catBy, selectedId, onSelect, onPickPosition }: Props) {
+export function MapView({ items, position, radiusKm, catBy, selectedId, onSelect, onPickPosition, onBounds, focus }: Props) {
   const box = useRef<HTMLDivElement>(null);
   const map = useRef<L.Map | null>(null);
-  const layer = useRef<L.LayerGroup | null>(null);
+  const layer = useRef<L.MarkerClusterGroup | null>(null);
   const me = useRef<L.LayerGroup | null>(null);
   const fitted = useRef('');
+  const onBoundsRef = useRef(onBounds);
+  onBoundsRef.current = onBounds;
 
   useEffect(() => {
     if (!box.current || map.current) return;
@@ -44,7 +53,15 @@ export function MapView({ items, position, radiusKm, catBy, selectedId, onSelect
     }).addTo(m);
     m.on('contextmenu', (e: L.LeafletMouseEvent) => onPickPosition({ lat: e.latlng.lat, lon: e.latlng.lng }));
     m.on('click', () => onSelect(null));
-    layer.current = L.layerGroup().addTo(m);
+    // Sıx ərazilərdə markerlər qruplaşdırılır (Sultanahmet, Taksim…); yaxınlaşdıqca açılır.
+    layer.current = L.markerClusterGroup({
+      showCoverageOnHover: false, maxClusterRadius: 48, spiderfyOnMaxZoom: true,
+      iconCreateFunction: (c) => L.divIcon({
+        className: '', html: `<div class="vcluster"><span>${c.getChildCount()}</span></div>`, iconSize: [44, 44], iconAnchor: [22, 22],
+      }),
+    }).addTo(m);
+    const emit = () => { const b = m.getBounds(); onBoundsRef.current?.({ south: b.getSouth(), west: b.getWest(), north: b.getNorth(), east: b.getEast() }); };
+    m.on('moveend', emit);
     me.current = L.layerGroup().addTo(m);
     map.current = m;
     return () => { m.remove(); map.current = null; };
@@ -65,7 +82,7 @@ export function MapView({ items, position, radiusKm, catBy, selectedId, onSelect
         html: `<div class="vmarker${sel ? ' sel' : ''}${o.isDemo ? ' demo' : ''}"><span>${GLYPH[cat?.icon ?? ''] ?? '📍'}</span></div>`,
         iconSize: [36, 44], iconAnchor: [18, 42],
       });
-      const mk = L.marker([o.lat, o.lon], { icon, title: `${o.name} — ${o.service}`, keyboard: true, zIndexOffset: sel ? 1000 : 0 });
+      const mk = L.marker([o.lat, o.lon], { icon, title: `${o.name} — ${serviceLabel(o)}`, keyboard: true, zIndexOffset: sel ? 1000 : 0 });
       mk.on('click', (e) => { L.DomEvent.stopPropagation(e); onSelect(o); });
       mk.addTo(g);
       pts.push([o.lat, o.lon]);
@@ -94,12 +111,16 @@ export function MapView({ items, position, radiusKm, catBy, selectedId, onSelect
       L.polyline([p, [sel.lat, sel.lon]], { color: '#F2A33A', weight: 3, dashArray: '6 8', interactive: false }).addTo(g);
       L.tooltip({ permanent: true, direction: 'center', className: 'vdist' })
         .setLatLng([(position.lat + sel.lat) / 2, (position.lon + sel.lon) / 2])
-        .setContent(`${formatDistance(d)} · ~${walkMinutes(d)} dəq`).addTo(g);
+        .setContent(`${formatDistance(d)} · ~${walkMinutes(d)} ${t('dəq')}`).addTo(g);
     }
-    L.circleMarker(p, { radius: 9, color: '#fff', weight: 3, fillColor: '#2F6FED', fillOpacity: 1 }).bindTooltip('Sən buradasan').addTo(g);
+    L.circleMarker(p, { radius: 9, color: '#fff', weight: 3, fillColor: '#2F6FED', fillOpacity: 1 }).bindTooltip(t('Sən buradasan')).addTo(g);
   }, [position, radiusKm, selectedId, items]);
 
-  return <div ref={box} className="map" role="region" aria-label="Xəritə: elanlar və sənin mövqeyin" />;
+  useEffect(() => {
+    if (focus && map.current) map.current.setView([focus.lat, focus.lon], 15);
+  }, [focus]);
+
+  return <div ref={box} className="map" role="region" aria-label={t('Xəritə: elanlar və sənin mövqeyin')} />;
 }
 
 /** Xəritənin altında seçilmiş elan kartı. */
@@ -111,14 +132,14 @@ export function MapCard({ offer, position, category, onOpen, onClose }: {
     <div className="map-card" role="dialog" aria-label={offer.name}>
       <button type="button" className="map-card-body" onClick={onOpen}>
         <strong>{offer.name}</strong>
-        <span>{offer.service}</span>
+        <span>{serviceLabel(offer)}</span>
         <span className="row">
           <b>{formatPrice(offer)} <small>{unitLabel(offer.unit)}</small></b>
-          {d !== null && <em>{formatDistance(d)} · ~{walkMinutes(d)} dəq piyada</em>}
-          {category && <small>{category.name}</small>}
+          {d !== null && <em>{formatDistance(d)} · {t('~{n} dəq piyada', { n: walkMinutes(d) })}</em>}
+          {category && <small>{loc(category)}</small>}
         </span>
       </button>
-      <button type="button" className="btn btn-ghost icon-btn" aria-label="Bağla" onClick={onClose}>✕</button>
+      <button type="button" className="btn btn-ghost icon-btn" aria-label={t('Bağla')} onClick={onClose}>✕</button>
     </div>
   );
 }

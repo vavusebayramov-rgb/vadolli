@@ -1,4 +1,5 @@
 import { X } from 'lucide-react';
+import { t } from '../lib/i18n';
 import { useEffect, useId, useRef, type ReactNode } from 'react';
 
 interface Props {
@@ -36,7 +37,7 @@ export function Sheet({ open, title, onClose, children, footer, wide }: Props) {
           <div className="sheet-grip" aria-hidden />
           <div className="sheet-head">
             <h2 id={titleId}>{title}</h2>
-            <button type="button" className="btn btn-ghost icon-btn" onClick={onClose} aria-label="Bağla">
+            <button type="button" className="btn btn-ghost icon-btn" onClick={onClose} aria-label={t('Bağla')}>
               <X />
             </button>
           </div>
