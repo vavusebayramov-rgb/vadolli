@@ -1,0 +1,33 @@
+# Brauzerdə açılan demo: Flutter web (serversiz, DEMO=true) → gh-pages budağı → GitHub Pages.
+# Ünvan: https://<istifadəçi>.github.io/<repo>/  (Settings → Pages → Branch: gh-pages, / (root))
+name: Web demo
+
+on:
+  push:
+    branches: [main]
+    paths: ['mobile/**', '.github/workflows/pages.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: mobile } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with: { flutter-version: '3.50.3', channel: stable, cache: true }
+      - run: flutter build web --release --dart-define=DEMO=true --no-web-resources-cdn --base-href "/${{ github.event.repository.name }}/"
+      - run: touch build/web/.nojekyll && cp build/web/index.html build/web/404.html
+      - uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: mobile/build/web
+          publish_branch: gh-pages
+          force_orphan: true

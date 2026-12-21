@@ -28,6 +28,19 @@ Yeni hesab **admin** kimi açılır (elan, moderasiya, sorğu, admin paneli). **
 nümunədir, real satıcı deyil; demoda TEST obyektinə göndərilən sorğu bir neçə saniyəyə avtomatik qəbul edilir. Quraşdırma: faylı aç → “Bu mənbəyə icazə ver” → **Quraşdır**
 (Play Protect xəbərdarlıq edərsə: **Yenə də quraşdır**).
 
+## 🌐 Brauzerdə, 💻 masaüstündə, 🍏 iOS-da
+
+| Platforma | Necə açılır |
+|---|---|
+| **Brauzer (link)** | https://vavusebayramov-rgb.github.io/vadolli/ — quraşdırmadan, telefonda və kompüterdə (demo) |
+| **Android** | yuxarıdakı APK |
+| **Windows / macOS / Linux** | [Releases](https://github.com/vavusebayramov-rgb/vadolli/releases) → `Vadolli-windows-x64.zip`, `Vadolli-macos.zip`, `Vadolli-linux-x64.tar.gz` |
+| **iOS** | Releases → `Vadolli-ios-simulator.zip` (Appetize.io-ya yüklə → brauzerdə iPhone kimi açılır, və ya Xcode Simulator); real iPhone üçün Apple Developer imzası + TestFlight lazımdır |
+
+Qurulmalar GitHub Actions ilə avtomatikdir: `.github/workflows/release.yml` (teq `v*` push edəndə bütün platformalar →
+GitHub Release), `pages.yml` (veb demo → `gh-pages`), `ci.yml` (testlər). Pages ilk dəfə: **Settings → Pages →
+Branch: `gh-pages` / root → Save**.
+
 ## Funksiyalar
 
 - **Axtarış** Azərbaycan hərfləri ilə və onlarsız: `shalvar qisaltma` = `Şalvar qısaltma`, söz sırası vacib deyil

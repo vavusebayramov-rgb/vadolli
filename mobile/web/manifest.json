@@ -1,11 +1,11 @@
 {
-    "name": "vadolli",
-    "short_name": "vadolli",
+    "name": "Vadolli",
+    "short_name": "Vadolli",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",
     "theme_color": "#0175C2",
-    "description": "Vadolli mobil tətbiqi",
+    "description": "Vadolli — İstanbulda turist üçün qiymət müqayisəsi və yaxınlıq axtarışı (sınaq versiyası, TEST obyektləri)",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

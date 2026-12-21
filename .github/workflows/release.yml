@@ -1,0 +1,109 @@
+# Bütün platformalar üçün demo qurulması (serversiz, --dart-define=DEMO=true) və GitHub Release.
+# İşə salma: v* teqi push et (git tag v1.2.0 && git push origin v1.2.0) və ya Actions → Release → Run workflow.
+# İmzasız qurulmalardır: macOS-da ilk açılışda sağ klik → Open; iOS .ipa yalnız imza ilə (Apple Developer) quraşdırılır,
+# iOS simulator .zip isə Appetize.io kimi xidmətlərdə brauzerdə açılır.
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  FLUTTER_VERSION: '3.50.3'
+  DEFINES: --dart-define=DEMO=true
+
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: mobile } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17' }
+      - uses: subosito/flutter-action@v2
+        with: { flutter-version: '${{ env.FLUTTER_VERSION }}', channel: stable, cache: true }
+      - run: flutter pub get && flutter test
+      - run: flutter build apk --release $DEFINES
+      - run: cp build/app/outputs/flutter-apk/app-release.apk ../Vadolli-android.apk
+      - uses: actions/upload-artifact@v4
+        with: { name: android, path: Vadolli-android.apk }
+
+  linux:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: mobile } }
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y libgtk-3-dev ninja-build clang cmake pkg-config liblzma-dev
+      - uses: subosito/flutter-action@v2
+        with: { flutter-version: '${{ env.FLUTTER_VERSION }}', channel: stable, cache: true }
+      - run: flutter build linux --release $DEFINES
+      - run: tar -C build/linux/x64/release -czf ../Vadolli-linux-x64.tar.gz bundle
+      - uses: actions/upload-artifact@v4
+        with: { name: linux, path: Vadolli-linux-x64.tar.gz }
+
+  windows:
+    runs-on: windows-latest
+    defaults: { run: { working-directory: mobile } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with: { flutter-version: '${{ env.FLUTTER_VERSION }}', channel: stable, cache: true }
+      - run: flutter build windows --release --dart-define=DEMO=true
+      - shell: pwsh
+        run: Compress-Archive -Path build/windows/x64/runner/Release/* -DestinationPath ../Vadolli-windows-x64.zip
+      - uses: actions/upload-artifact@v4
+        with: { name: windows, path: Vadolli-windows-x64.zip }
+
+  macos:
+    runs-on: macos-latest
+    defaults: { run: { working-directory: mobile } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with: { flutter-version: '${{ env.FLUTTER_VERSION }}', channel: stable, cache: true }
+      - run: flutter build macos --release $DEFINES
+      - run: ditto -c -k --keepParent build/macos/Build/Products/Release/Vadolli.app ../Vadolli-macos.zip
+      - uses: actions/upload-artifact@v4
+        with: { name: macos, path: Vadolli-macos.zip }
+
+  ios:
+    runs-on: macos-latest
+    defaults: { run: { working-directory: mobile } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with: { flutter-version: '${{ env.FLUTTER_VERSION }}', channel: stable, cache: true }
+      # 1) Simulator qurulması — Appetize.io və ya Xcode Simulator-da açılır (imza lazım deyil)
+      - run: flutter build ios --simulator --debug $DEFINES
+      - run: ditto -c -k --keepParent build/ios/iphonesimulator/Runner.app ../Vadolli-ios-simulator.zip
+      # 2) Cihaz üçün imzasız .ipa — App Store / TestFlight üçün Apple Developer imzası ilə yenidən imzalanmalıdır
+      - run: flutter build ios --release --no-codesign $DEFINES
+      - run: |
+          mkdir -p Payload && cp -R build/ios/iphoneos/Runner.app Payload/
+          zip -qry ../Vadolli-ios-unsigned.ipa Payload
+      - uses: actions/upload-artifact@v4
+        with: { name: ios, path: 'Vadolli-ios-*' }
+
+  release:
+    needs: [android, linux, windows, macos, ios]
+    if: always() && startsWith(github.ref, 'refs/tags/')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { path: dist, merge-multiple: true }
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: dist/*
+          name: Vadolli ${{ github.ref_name }} (demo)
+          body: |
+            Sınaq (demo) versiyası — server lazım deyil, məlumat cihazda saxlanılır. **TEST** işarəli obyektlər nümunədir.
+            - **Android:** Vadolli-android.apk
+            - **Windows:** Vadolli-windows-x64.zip → aç → vadolli.exe
+            - **macOS:** Vadolli-macos.zip → Vadolli.app (ilk dəfə: sağ klik → Open)
+            - **Linux:** Vadolli-linux-x64.tar.gz → bundle/vadolli
+            - **iOS:** Vadolli-ios-simulator.zip (Appetize.io / Xcode Simulator); Vadolli-ios-unsigned.ipa (imza tələb edir)
+            - **Brauzerdə:** https://vavusebayramov-rgb.github.io/vadolli/
