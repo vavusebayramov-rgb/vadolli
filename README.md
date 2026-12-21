@@ -248,3 +248,9 @@ Mövcud bazaya tətbiq etmək üçün `seedCatalog()` çağıran yeni miqrasiya 
 Onlayn ödəniş (Stripe / iyzico) · push bildirişlər (FCM/APNs) · Apple girişinin veb versiyası ·
 şəkillərin Supabase Storage-ə köçürülməsi · PostGIS ilə server tərəfli “yaxınlıq” · LLM ilə sərbəst dialoq ·
 yolüstü axtarış · yeni şəhərlər (Antalya, Bakı, Tbilisi).
+
+## Lisenziya / License
+
+Bütün hüquqlar qorunur — kod yalnız qiymətləndirmə üçün açıqdır, icazəsiz köçürmək və istifadə etmək olmaz. Ətraflı: [LICENSE](LICENSE).
+
+All rights reserved — the code is public for evaluation only. See [LICENSE](LICENSE).
